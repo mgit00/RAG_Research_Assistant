@@ -2,8 +2,8 @@
 this calls the full process of downloading and parsing a pdf 
     this requires pdf id and pdf url 
 '''
-from RAG.ingestion.downloader import Downloader
-from RAG.ingestion.parser import Parser
+from RAG.ingestion.document_processing.downloader import Downloader
+from RAG.ingestion.document_processing.parser import Parser
 # from RAG.ingestion.quality import ... 
 from RAG.app.basemodel_classes import Document
 

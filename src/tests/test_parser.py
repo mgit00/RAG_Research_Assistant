@@ -1,4 +1,4 @@
-from RAG.ingestion.parser import Parser
+from RAG.ingestion.document_processing.parser import Parser
 from pathlib import Path 
 
 from RAG.app.basemodel_classes import ParsedTextInfo

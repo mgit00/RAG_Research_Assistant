@@ -4,7 +4,7 @@ calls on openalex search
     gets pure responses from openalex 
 '''
 from RAG.app.config import config_settings 
-from RAG.ingestion.openalex import OpenAlexAPI
+from RAG.ingestion.query_openalex.openalex import OpenAlexAPI
 
 from pathlib import Path 
 import time 

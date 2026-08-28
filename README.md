@@ -1,4 +1,6 @@
 # RAG_SEC_Filing_Research_Assistant
+to use, create adjust the .env.example file in src- or add one in src. 
+
 
 # TBD 
 process st. : 
@@ -42,7 +44,11 @@ this is done with collect.py.
 collect.py calls openalex.py for api connection. 
 then, for each query, it gets the search results and places into papers.json file. 
 
-## 
+## working with pdf from the search query 
+from the query results, the pdf path is taken, and downloaded with download.py 
+then, the pdf's text is extracted (safely st it is deleted if needed)
+the text quality is judged by quality.py
+the calls to download, parser, quality are controlled by process.py  
 
 
 # command line 

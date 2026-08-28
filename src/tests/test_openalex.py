@@ -1,7 +1,7 @@
 # from RAG.app.delete import testing_func as temp_func
 # import pytest 
 
-from RAG.ingestion.openalex import search_papers
+from RAG.ingestion.query_openalex.openalex import search_papers
 
 
 # note:  test_ / testing_ ... recognized as pytest 
