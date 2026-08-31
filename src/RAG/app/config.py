@@ -1,6 +1,6 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from RAG.app.enum_classes import FilePaths
+from RAG.utils.filepaths_enum import FilePaths
 
 '''
 config_settings file 
@@ -18,7 +18,7 @@ class ConfigSettings(BaseSettings):
     user_name: str 
 
     # folderpaths 
-    filepaths: FilePaths = FilePaths.HOLD
+    filepaths: FilePaths = FilePaths.METADATA # default example
 
     # ingesting 
     openalex_api_url:str = "https://api.openalex.org/works"

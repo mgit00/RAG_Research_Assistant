@@ -3,8 +3,9 @@
     "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
     "doi": "https://doi.org/10.48550/arxiv.2312.10997",
     "year": 2023,
-    "citation_count": 708,
+    "citation_count": 711,
     "openalex_url": "https://openalex.org/W4389984066",
+    "first_pdf_url": "https://arxiv.org/pdf/2312.10997",
     "locations": [
         {
             "id": "pmh:oai:arXiv.org:2312.10997",
@@ -77,8 +78,9 @@
     "title": "Active Retrieval Augmented Generation",
     "doi": "https://doi.org/10.18653/v1/2023.emnlp-main.495",
     "year": 2023,
-    "citation_count": 424,
+    "citation_count": 426,
     "openalex_url": "https://openalex.org/W4389519118",
+    "first_pdf_url": "https://aclanthology.org/2023.emnlp-main.495.pdf",
     "locations": [
         {
             "id": "doi:10.18653/v1/2023.emnlp-main.495",

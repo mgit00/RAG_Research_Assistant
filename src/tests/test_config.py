@@ -8,3 +8,5 @@ python -m tests.test_config
 
 print ( json.dumps(config_settings.__dict__, indent= 4 )) 
 
+
+

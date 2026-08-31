@@ -1,5 +1,6 @@
 '''
 this file connects to openalex api 
+responds with search results for query 
 '''
 
 from RAG.app.config import config_settings
