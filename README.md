@@ -1,4 +1,6 @@
 # RAG_SEC_Filing_Research_Assistant
+to use, create adjust the .env.example file in src- or add one in src. 
+
 
 # TBD 
 process st. : 
@@ -18,6 +20,10 @@ Eventually our metadata should look approximately like:
 
 
 # directory 
+
+
+
+
 - src 
     - contains data, RAG, tests 
 
@@ -35,14 +41,6 @@ data
     - processed pdfs 
 
 
-# ingestion 
-## getting search query data 
-to ingest files, i have to connect to openalex. 
-this is done with collect.py. 
-collect.py calls openalex.py for api connection. 
-then, for each query, it gets the search results and places into papers.json file. 
-
-## 
 
 
 # command line 
@@ -50,7 +48,7 @@ command line runs from src
 
 ### python command 
 python -m RAG.app.del
-python -m RAG.ingestion.openalex
+python -m tests.test_ingest
 
 ### pytest 
 python -m pytest tests/test_del.py

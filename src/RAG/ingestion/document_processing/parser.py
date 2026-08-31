@@ -1,32 +1,32 @@
 '''
-this contains the parser for the raw pdf document
+this parses and extracts text from the downloaded pdf 
 ''' 
 from RAG.app.config import config_settings
-from RAG.app.basemodel_classes import ParsedTextInfo
+from RAG.utils.ingestion_basemodel import ParsedTextInfo
+from RAG.utils.filepaths_enum import FilePaths
 
 from pydantic import validate_call 
 from pathlib import Path 
 from pypdf import PdfReader
 import secrets 
-from pydantic import BaseModel 
+import json 
 
 class Parser: 
     def __init__(self):
-        # make folder if it doesn't exist 
-        self.path = config_settings.filepaths.PROCESSED_PDFS.value
-        Path(self.path).mkdir(parents=True, exist_ok=True)
+        self.path = FilePaths.PROCESSED_PDFS.value
+
 
         # max sizes 
         self.max_page_length = 100 # prevent infinite page dos  
 
 
     @validate_call
-    def parsing(self, pdf_path: Path ) -> tuple[str|ParsedTextInfo] |None : 
+    def parsing(self, pdf_path: Path ) -> tuple[str,ParsedTextInfo] |None : 
         '''
-        main call to parse the given Path of pdf 
+        main call to get text when given Path of pdf 
         '''
          # extract text from the bytes 
-        cleaned_text, pdfreader= self.extract_text_safely(pdf_path)
+        cleaned_text, pdfreader= self.try_extract_text_safely(pdf_path)
         if not cleaned_text: 
             print('no extracted text ')
             self.remove_pdf(pdf_path)
@@ -60,7 +60,7 @@ class Parser:
 
         read_file = PdfReader(filepath) # gets metadata and lays out pdf 
 
-        print('metadata', read_file.metadata)
+        # print('metadata', read_file.metadata)
         if len(read_file.pages) > self.max_page_length: 
             print("Extract Text stopped, too long of a file")
 
@@ -96,3 +96,21 @@ class Parser:
         filepath.unlink(missing_ok = True) # if the file is missing, thats ok too 
         return 
 
+
+
+    def save_document(self, paper_id: str, fulltext: str)-> str : 
+        paper_id = paper_id.split('/')[-1] # just the id number 
+        pdf_path = self.path +'/' + f'{paper_id}.txt'
+        pdf_path = Path(pdf_path)
+
+        with open(pdf_path, "w", encoding="utf-8") as f:
+            f.write(fulltext)
+
+        # pdf_path = self.path +'/' + f'{paper_id}.json' # id number extracted 
+        # pdf_path = Path(pdf_path)
+
+
+        # with open(pdf_path, "w", encoding="utf-8") as f:
+        #     json.dump(fulltext, f, ensure_ascii=False, indent=2)
+        
+        return str(pdf_path)

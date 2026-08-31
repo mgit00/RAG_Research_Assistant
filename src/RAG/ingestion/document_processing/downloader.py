@@ -2,7 +2,8 @@
 this downloads the pdfs from the path given 
     pdf paths are taken from collect.py which calls on openalex.py 
 '''
-from RAG.app.config import config_settings
+# from RAG.app.config import config_settings
+from RAG.utils.filepaths_enum import FilePaths
 
 from pathlib import Path
 import requests
@@ -34,11 +35,8 @@ class Downloader:
     '''
 
     def __init__(self):
-        # check if path for downloaded docs exists 
-        self.path = config_settings.filepaths.RAW_PDFS.value
-        Path(self.path).mkdir(parents=True, exist_ok=True)
-        # path is guaranteed now 
-
+        self.path = FilePaths.RAW_PDFS.value
+      
         # max sizes 
         self.max_file_size = 15 * 1024 * 1024 # 15 mb limit 
         
@@ -46,11 +44,7 @@ class Downloader:
 
     def downloading(self,  paper_id: str, url: str) -> None|Path  : 
         '''
-        main call to download pdf to directory 
-
-        makes the file if it exists
-        destroys the file if it not a proper pdf
-        deals with writing and unlinking/erasing from disk 
+        main call to write bytes to directory
         '''
         paper_id = paper_id.split('/')[-1] # just the id number 
         pdf_path = self.path +'/' + f'{paper_id}.pdf' # id number extracted 
@@ -58,13 +52,14 @@ class Downloader:
 
         # check if it exists in directory already 
         if pdf_path.exists(): 
-            print('pdf has been downloaded already')
-            return 
+            print('pdf has been downloaded already', paper_id)
+            return pdf_path
     
 
         # download pdf first 
         pdf_bytes= self.try_download_pdf(url) # bytes or none 
-        if not pdf_bytes: return   # none 
+        if not pdf_bytes: 
+            return   # none 
         print('pdf_downloaded now ')
 
 
@@ -88,6 +83,10 @@ class Downloader:
     
     @validate_call
     def download_pdf(self, url: str) -> bytes | None : 
+        '''
+        called from downloading
+        gets bytes from the network connection 
+        '''
 
         # can also do : "User-Agent": "ResearchRAG/0.1"
             # usually, when Python visits a website, its default identity is "python-requests/2.x"
@@ -125,8 +124,8 @@ class Downloader:
 
 
 
-            print('content_type', content_type)
-            print('content_length', content_length)
+            # print('content_type', content_type)
+            # print('content_length', content_length)
             
             
             return bytes(body)

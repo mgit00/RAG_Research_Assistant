@@ -1,4 +1,4 @@
-from RAG.ingestion.downloader import Downloader
+from RAG.ingestion.document_processing.downloader import Downloader
 
 downloader = Downloader()
 

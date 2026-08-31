@@ -17,6 +17,7 @@ class OpenAlexPaper(BaseModel):
     year: int 
     citation_count: int 
     openalex_url : str 
+    first_pdf_url: str 
     locations: list |None = None 
 
 class ParsedTextInfo(BaseModel): 
@@ -30,18 +31,13 @@ class ParsedTextInfo(BaseModel):
     pdf_header : str 
 
 
-class Document(BaseModel): 
+class Document(OpenAlexPaper, ParsedTextInfo): 
     '''
     can be used on process.py 
     each document with this strcutre in data/processed/'paperid'.pdf
     '''
-    paper_id: str 
-    title: str 
-    year: int 
-    authors: str|list  # from metadata 
-    doi: str 
-    num_pages: int 
-    text: str 
+    full_text: str 
+    full_processed_pdf_path: str 
 
 
 
