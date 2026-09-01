@@ -1,0 +1,76 @@
+'''
+this file collects the api responses from the set of queries
+calls on openalex search 
+    gets pure responses from openalex 
+    saved to papers.jsonl
+'''
+
+from src.api_connections.openalex import OpenAlexAPI
+from src.utils.ingestion_basemodel import OpenAlexPaper 
+from src.utils.filepaths_enum import FilePaths
+
+import logging
+import json 
+from pydantic import validate_call 
+
+
+class Collect: 
+    def __init__(self ): 
+        self.papers_filepath = FilePaths.METADATA.value+ '/papers.jsonl'
+        self.logger = logging.getLogger('main_logger')
+    
+    @validate_call
+    # def collect_papers(self, queries) -> list[OpenAlexPaper]: # saves to self.papers_filepath
+    def get_responses(self, queries:list[str]) -> list[OpenAlexPaper]: # saves to self.papers_filepath 
+        ''' 
+        applies the query to the openalex api
+        can handle multiple queries if wanted
+            this gives more flexibility for the type of calls 
+        '''
+        all_papers = []
+
+        for query in queries:
+            search_results = OpenAlexAPI.search_papers(query)
+
+            self.logger.debug('api querying: '+ query)
+
+            for paper in search_results['results']: 
+                paper_info = {
+                    "paper_id": paper.get('id') ,
+                    "title": paper.get("display_name"),
+                    "doi": paper.get("doi"),
+                    "year": paper.get("publication_year"),
+                    "citation_count": paper.get("cited_by_count", 0),
+                    "openalex_url": paper.get('id') ,
+                    "first_pdf_url": self.get_url(paper.get("locations", [])), # get the first pdf url- will be used for downloading pdf 
+                    "source": 'openalex'
+                    # "locations": paper.get("locations", []),
+                }
+                
+
+                all_papers.append(OpenAlexPaper(**paper_info)) 
+
+
+        return all_papers
+
+    
+    @validate_call
+    def get_url(self, locations) -> str|None  : 
+        ''' called in get_responses'''
+        for location in locations: 
+            if location['pdf_url']: 
+                return location['pdf_url']
+
+        self.logger.error('no url found')
+        return None 
+    
+    def write_collected_papers(self, all_papers: list[OpenAlexPaper]) -> None : 
+        ''' writes the retrieved data from the api into metadata.jsonl'''
+        with open(self.papers_filepath, 'w', encoding = 'utf-8') as file: # write wipes exisitng info, otherwise use append 'a'
+            for paper in all_papers: 
+                file.write(json.dumps(paper.__dict__, indent = 4) + '\n\n\n')
+
+        return 
+
+
+# python -m src.ingestion.document_loading
