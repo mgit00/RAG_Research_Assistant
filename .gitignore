@@ -3,6 +3,8 @@
 *.DS_Store
 *.env
 src_redo/src/.env.example
+*.txt
+*.pdf
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
