@@ -2,7 +2,7 @@
 this parses and extracts text from the downloaded pdf 
 ''' 
 from src.config import config_settings
-from src.utils.ingestion_basemodel import ParsedTextInfo
+from src.utils.ingestion_basemodel import ParsedText
 from src.utils.filepaths_enum import FilePaths
 
 
@@ -25,26 +25,34 @@ class Parser:
 
 
     @validate_call
-    def parsing(self, pdf_path: Path ) -> tuple[str,ParsedTextInfo] |None : 
+    def parsing(self, pdf_path: Path ) -> ParsedText | None: 
+    # def parsing(self, pdf_path: Path ) -> tuple[str,ParsedPaper] |None : 
         '''
         main call to get text when given Path of pdf 
+        saves parsed text to proper file if text can be parsed 
+
+        returns document info in dictionary form 
         '''
         self.logger.debug(f'parsing {pdf_path}')
          # extract text from the bytes 
-        cleaned_text, pdfreader= self.extract_text_safely(pdf_path)
-        if not cleaned_text: 
+        parsed_text, pdfreader= self.extract_text_safely(pdf_path)
+        if not parsed_text: 
             self.logger.info('no extracted text, remove it ')
             self.remove_pdf(pdf_path)
             return  
         
         self.logger.debug('cleaned text from pdf taken now')
 
-        # make ParsedText object from app/basemodel_classes 
-        parsed_text_instance= ParsedTextInfo(full_pdf_path = str(pdf_path), 
-                                         metadata= pdfreader.metadata, 
-                                         pages= len(pdfreader.pages), 
-                                         pdf_header= pdfreader.pdf_header)
-        return cleaned_text, parsed_text_instance
+        res = {
+            'metadata': pdfreader.metadata, 
+            'pages' : len(pdfreader.pages), 
+            'pdf_header' : pdfreader.pdf_header, 
+            'parsed_text': parsed_text
+        }
+
+
+        return ParsedText(**res) 
+
 
 
    
@@ -60,7 +68,8 @@ class Parser:
 
             # print('metadata', read_file.metadata)
             if len(read_file.pages) > self.max_page_length: 
-                print("Extract Text stopped, too long of a file")
+                self.logger.debug("extract text stopped, too long of a file")
+                return 
 
             extracted =[]
             for page in read_file.pages: 
@@ -79,9 +88,10 @@ class Parser:
             self.logger.info(f'parsing issue, or security issue, cannot extract text from {str(filepath)}')
             return 
 
+    @validate_call 
     def remove_pdf(self, filepath)-> None : 
         '''
-        either unlink or write over file with 0s and 1s 
+        either unlink or write over raw pdf file with 0s and 1s 
         '''
         if config_settings.secure_ingestion: 
             try: 
@@ -101,22 +111,4 @@ class Parser:
 
 
 
-    def save_document(self, paper_id: str, fulltext: str)-> str :
-        ''' this can be called seperately''' 
-        paper_id = paper_id.split('/')[-1] # just the id number 
-        pdf_path = self.path +'/' + f'{paper_id}.txt'
-        pdf_path = Path(pdf_path)
-
-        with open(pdf_path, "w", encoding="utf-8") as f:
-            f.write(fulltext)
-
-        self.logger.debug(f'document {paper_id} is saved to {str(pdf_path)}')
-
-        # pdf_path = self.path +'/' + f'{paper_id}.json' # id number extracted 
-        # pdf_path = Path(pdf_path)
-
-
-        # with open(pdf_path, "w", encoding="utf-8") as f:
-        #     json.dump(fulltext, f, ensure_ascii=False, indent=2)
-        
-        return str(pdf_path)
+  

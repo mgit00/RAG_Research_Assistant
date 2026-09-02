@@ -18,7 +18,7 @@ class OpenAlexAPI:
             - results contains paper info 
         '''
         params = {
-            # "api_key": config_settings.openalex_api_key, # API_KEY = os.getenv("OPENALEX_API_KEY")
+            "api_key": config_settings.openalex_api_key, # API_KEY = os.getenv("OPENALEX_API_KEY")
             "search": query, # "search.semantic": query
             "per_page": per_page,
             "filter": "open_access.is_oa:true,has_content.pdf:true", # filter to content so that there is existing pdf guanteed 

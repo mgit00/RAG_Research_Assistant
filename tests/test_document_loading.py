@@ -12,6 +12,8 @@ from src.ingestion.document_loading.downloader import Downloader
 
 from src.pipeline.get_documents import GetDocuments
 
+from src.pipeline.logger import make_logger
+
 # # use parametrize for queries 
 # @pytest.mark.parametrize(
 #         'query', 
@@ -87,6 +89,8 @@ from src.pipeline.get_documents import GetDocuments
 def test_get_documents(): 
     query_list = ["retrieval augmented generation"]
 
+    # set up logger first 
+    make_logger()
     GetDocuments().driver(query_list)
 
     assert True 
@@ -94,7 +98,7 @@ def test_get_documents():
 
 
 
-
+test_get_documents()
 
 
 
@@ -105,3 +109,4 @@ def test_get_documents():
 
 
 # python -m pytest tests/test_document_loading.py -s
+# python -m tests.test_document_loading 

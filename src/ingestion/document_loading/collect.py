@@ -43,17 +43,17 @@ class Collect:
                     "citation_count": paper.get("cited_by_count", 0),
                     "openalex_url": paper.get('id') ,
                     "first_pdf_url": self.get_url(paper.get("locations", [])), # get the first pdf url- will be used for downloading pdf 
-                    "source": 'openalex'
-                    # "locations": paper.get("locations", []),
+                    "source": 'openalex',
+                    "locations": paper.get("locations", []),
                 }
                 
-
+ 
                 all_papers.append(OpenAlexPaper(**paper_info)) 
 
 
         return all_papers
 
-    
+     
     @validate_call
     def get_url(self, locations) -> str|None  : 
         ''' called in get_responses'''

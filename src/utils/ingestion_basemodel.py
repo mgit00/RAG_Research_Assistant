@@ -19,26 +19,33 @@ class OpenAlexPaper(BaseModel):
     openalex_url : str 
     first_pdf_url: str 
     source: str 
-    # locations: list |None = None 
+    locations: list |None = None 
 
-class ParsedTextInfo(BaseModel): 
-    '''used in parser.py'''
-    full_pdf_path : str # raw pdf 
 
-    # attributes from PdfReader 
-        # note: default factory, otherwise the empty mutable dict can be shared across each instance created 
-    metadata: dict[str, Any ] = Field(default_factory= dict) 
+class Document(OpenAlexPaper): 
+    '''
+    contains all info about paper after parsing 
+    '''
+    # from download 
+    directory_raw_pdf: str 
+
+    # from parser
+    metadata: dict[str, Any ] |None  = Field(default_factory= dict) 
     pages : int 
     pdf_header : str 
+    directory_processed_pdf: str 
 
-
-class Document(OpenAlexPaper, ParsedTextInfo): 
-    '''
-    can be used on process.py 
-    each document with this strcutre in data/processed/'paperid'.pdf
-    '''
+    # from quality check 
     full_text: str 
-    full_processed_pdf_path: str 
+
+
+class ParsedText(BaseModel):
+    '''used in parser.py '''
+    metadata: dict[str, Any ]= Field(default_factory= dict) 
+    pages : int 
+    pdf_header : str 
+    parsed_text: str 
+
 
 
 
