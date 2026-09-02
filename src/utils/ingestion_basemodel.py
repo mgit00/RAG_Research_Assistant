@@ -1,0 +1,51 @@
+'''
+holds all the pydantic base model classes for src 
+'''
+from typing import Any 
+from pydantic import BaseModel , Field 
+
+
+
+class OpenAlexPaper(BaseModel): 
+    '''
+    can be used in collect.py
+    each paper with this structure in data/metadata/papers.jsonl 
+    '''
+    paper_id: str 
+    title : str 
+    doi: str 
+    year: int 
+    citation_count: int 
+    openalex_url : str 
+    first_pdf_url: str 
+    source: str 
+    locations: list |None = None 
+
+
+class Document(OpenAlexPaper): 
+    '''
+    contains all info about paper after parsing 
+    '''
+    # from download 
+    directory_raw_pdf: str 
+
+    # from parser
+    metadata: dict[str, Any ] |None  = Field(default_factory= dict) 
+    pages : int 
+    pdf_header : str 
+    directory_processed_pdf: str 
+
+    # from quality check 
+    full_text: str 
+
+
+class ParsedText(BaseModel):
+    '''used in parser.py '''
+    metadata: dict[str, Any ]= Field(default_factory= dict) 
+    pages : int 
+    pdf_header : str 
+    parsed_text: str 
+
+
+
+

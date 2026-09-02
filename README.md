@@ -1,4 +1,41 @@
 # RAG_SEC_Filing_Research_Assistant
+RAG has 2 phases: 
+ingestion 
+inference 
+
+### ingestion 
+document loading 
+chunking 
+vector embedding 
+storage in vector database 
+
+### inference 
+query embedding 
+vector retrieval (search) - R
+reranking 
+promp augmentation -A
+generation -G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 to use, create adjust the .env.example file in src- or add one in src. 
 
 
