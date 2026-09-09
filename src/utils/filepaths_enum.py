@@ -16,3 +16,4 @@ class FilePaths(str,Enum): # inherit str to make environment string parsing erro
     METADATA= 'data/metadata'
     RAW_PDFS= 'data/raw'
     PROCESSED_PDFS = 'data/processed'
+    CHUNKS = 'data/chunks'

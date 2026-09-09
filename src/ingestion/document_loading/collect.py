@@ -44,7 +44,7 @@ class Collect:
                     "openalex_url": paper.get('id') ,
                     "first_pdf_url": self.get_url(paper.get("locations", [])), # get the first pdf url- will be used for downloading pdf 
                     "source": 'openalex',
-                    "locations": paper.get("locations", []),
+                    # "locations": paper.get("locations", []),
                 }
                 
  

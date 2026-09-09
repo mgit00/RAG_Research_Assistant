@@ -1,10 +1,12 @@
 '''
-holds all the pydantic base model classes for src 
+holds all the pydantic base model classes for the ingestion pipeline  
 '''
 from typing import Any 
 from pydantic import BaseModel , Field 
 
-
+'''
+document_loading 
+'''
 
 class OpenAlexPaper(BaseModel): 
     '''
@@ -25,6 +27,7 @@ class OpenAlexPaper(BaseModel):
 class Document(OpenAlexPaper): 
     '''
     contains all info about paper after parsing 
+    final info from document_loading 
     '''
     # from download 
     directory_raw_pdf: str 
@@ -33,7 +36,7 @@ class Document(OpenAlexPaper):
     metadata: dict[str, Any ] |None  = Field(default_factory= dict) 
     pages : int 
     pdf_header : str 
-    directory_processed_pdf: str 
+    directory_processed_pdf: str |None =None 
 
     # from quality check 
     full_text: str 
@@ -49,3 +52,13 @@ class ParsedText(BaseModel):
 
 
 
+'''
+chunking
+'''
+class Chunk(BaseModel): 
+    chunk_id: str 
+    paper_id: str 
+    title: str 
+    year: int | None = None 
+    chunk_index: int 
+    text: str 

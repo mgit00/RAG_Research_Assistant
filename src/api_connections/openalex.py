@@ -9,7 +9,7 @@ import requests
 
 class OpenAlexAPI: 
     @staticmethod
-    def search_papers(query: str, per_page: int = 2):
+    def search_papers(query: str, per_page: int = config_settings.response_count):
         '''
         search = query 
         applied to openalex api 
@@ -17,6 +17,7 @@ class OpenAlexAPI:
         response.json() has 3 keys: ['meta', 'results', 'group_by']
             - results contains paper info 
         '''
+
         params = {
             "api_key": config_settings.openalex_api_key, # API_KEY = os.getenv("OPENALEX_API_KEY")
             "search": query, # "search.semantic": query

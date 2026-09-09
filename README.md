@@ -17,6 +17,14 @@ promp augmentation -A
 generation -G
 
 
+# NOTES 
+## current parsing quality 
+PDF extraction: good
+Section headings: very good
+Two-column ordering: poor 
+References: noisy
+
+
 
 
 

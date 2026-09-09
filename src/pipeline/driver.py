@@ -5,6 +5,8 @@ from src.pipeline.logger import make_logger
 from src.pipeline.get_documents import GetDocuments 
 import logging 
 from src.utils.create_filepaths import make_filepaths
+from src.ingestion.chunking import Chunking
+
 
 QUERIES= [
             "retrieval augmented generation",
@@ -44,10 +46,13 @@ class Driver:
         logger.debug('do document ingestion')
 
         logger.debug('load documents')
-        # call get_documents
+        # get response from api, get raw pdf, and then process pdf 
         GetDocuments().driver(QUERIES) #.... 
 
         logger.debug('chunk text')
+        # chunk the processed pdfs 
+        Chunking().driver()
+
 
         logger.debug('vector embedding ')
         logger.debug('storage in vector database ')

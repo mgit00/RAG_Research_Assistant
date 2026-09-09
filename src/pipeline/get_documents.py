@@ -7,12 +7,13 @@ from src.ingestion.document_loading.collect import Collect
 from src.ingestion.document_loading.downloader import Downloader
 from src.ingestion.document_loading.parser import Parser
 from src.ingestion.document_loading.quality import Quality 
-from src.utils.helper import save_processed_text 
+from src.utils.helper import save_processed_text , save_processed_document
 
 
 from src.utils.ingestion_basemodel import Document
 
 import logging 
+from tqdm import tqdm 
 
 
 
@@ -41,19 +42,21 @@ class GetDocuments:
             downloader to local directory 
             parser raw pdf 
             quality check for parsed text 
-            create document object 
+            create document object and saves it
         '''
 
-
+        '''collect the papers for the queries'''
         # collect 
         papers_list= self.collect.get_responses(queries)
         self.collect.write_collected_papers(papers_list)
 
+
         # download and parse 
-        
-        
-        for paper in papers_list: 
+        for paper in tqdm(papers_list): 
+            ''' for each paper, get the document'''
             self.logger.warning(f'current paper {paper.paper_id}')
+
+            '''download paper from network'''
             # openalex paper 
             downloaded_pdf_path = self.download.downloading(paper_id=paper.paper_id, url= paper.first_pdf_url )
 
@@ -63,7 +66,7 @@ class GetDocuments:
                 self.logger.debug(f'failed to download {paper.paper_id}')
                 continue # to next paper in list
 
-
+            ''' parse pdf '''
             # now parse the pdf
             parsed_text = self.parser.parsing(downloaded_pdf_path)
             if not parsed_text: 
@@ -72,6 +75,7 @@ class GetDocuments:
             else: 
                 self.logger.debug('pdf can be parsed now')
 
+            ''' quality check of parsing '''
             # improve/ check quality of the parsed text 
             cleaned_text = self.quality.clean_text(parsed_text.parsed_text)
             worth_saving= self.quality.good_quality(cleaned_text) # True= yes, False= no 
@@ -83,8 +87,10 @@ class GetDocuments:
             else: 
                 self.logger.debug('good quality text, keep for vector DB')
 
-            # save the paper to .../processed/ 
-            directory_processed_pdf= save_processed_text(paper_id = paper.paper_id, text = cleaned_text)
+
+            ''' create document- contains text as well as metadata'''
+            # # save the paper to .../processed/ 
+            # directory_processed_pdf= save_processed_text(paper_id = paper.paper_id, text = cleaned_text)
 
             #--- push all info into Document wrapper for ease of code 
             document = Document(**paper.model_dump(), # faster than paper.dict() for pydantic 
@@ -92,9 +98,11 @@ class GetDocuments:
                                 metadata=parsed_text.metadata, 
                                 pages= parsed_text.pages, 
                                 pdf_header =parsed_text.pdf_header, 
-                                directory_processed_pdf=str(directory_processed_pdf), 
+                                # directory_processed_pdf=str(directory_processed_pdf), 
                                 full_text=cleaned_text
                                 )
+
+            save_processed_document(document=document)
 
             self.logger.info(f'document successfully created for {paper.paper_id}')
 

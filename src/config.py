@@ -17,7 +17,8 @@ class ConfigSettings(BaseSettings):
 
     # ingesting 
     openalex_api_url:str = "https://api.openalex.org/works"
-    openalex_api_key: str 
+    openalex_api_key: str
+    response_count: int = 3  
     secure_ingestion : bool = False 
 
     # embedding model 

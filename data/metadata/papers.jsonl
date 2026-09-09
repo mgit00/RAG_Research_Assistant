@@ -3,22 +3,24 @@
     "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
     "doi": "https://doi.org/10.48550/arxiv.2312.10997",
     "year": 2023,
-    "citation_count": 723,
+    "citation_count": 725,
     "openalex_url": "https://openalex.org/W4389984066",
     "first_pdf_url": "https://arxiv.org/pdf/2312.10997",
-    "source": "openalex"
+    "source": "openalex",
+    "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W4389519118",
-    "title": "Active Retrieval Augmented Generation",
-    "doi": "https://doi.org/10.18653/v1/2023.emnlp-main.495",
+    "paper_id": "https://openalex.org/W4323655724",
+    "title": "ChatGPT for good? On opportunities and challenges of large language models for education",
+    "doi": "https://doi.org/10.1016/j.lindif.2023.102274",
     "year": 2023,
-    "citation_count": 426,
-    "openalex_url": "https://openalex.org/W4389519118",
-    "first_pdf_url": "https://aclanthology.org/2023.emnlp-main.495.pdf",
-    "source": "openalex"
+    "citation_count": 6326,
+    "openalex_url": "https://openalex.org/W4323655724",
+    "first_pdf_url": "https://epub.ub.uni-muenchen.de/125071/1/ChatGPT_for_Good_v3.pdf",
+    "source": "openalex",
+    "locations": null
 }
 
 
