@@ -92,3 +92,6 @@ class Chunking:
                 start = start + chunk_size - overlap 
     
             return chunks 
+
+
+    
