@@ -14,6 +14,10 @@ import secrets
 import logging 
 
 class Parser: 
+    '''
+    takes in pdf path 
+    returns ParsedText instance 
+    ''' 
     def __init__(self):
         self.logger = logging.getLogger('main_logger')
 
@@ -25,7 +29,7 @@ class Parser:
 
 
     @validate_call
-    def parsing(self, pdf_path: Path ) -> ParsedText | None: 
+    def driver(self, pdf_path: Path ) -> ParsedText | None: 
     # def parsing(self, pdf_path: Path ) -> tuple[str,ParsedPaper] |None : 
         '''
         main call to get text when given Path of pdf 
@@ -47,7 +51,7 @@ class Parser:
             'metadata': pdfreader.metadata, 
             'pages' : len(pdfreader.pages), 
             'pdf_header' : pdfreader.pdf_header, 
-            'parsed_text': parsed_text
+            'text': parsed_text
         }
 
 

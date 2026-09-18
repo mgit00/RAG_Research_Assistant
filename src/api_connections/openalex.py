@@ -9,7 +9,7 @@ import requests
 
 class OpenAlexAPI: 
     @staticmethod
-    def search_papers(query: str, per_page: int = config_settings.response_count):
+    def search_papers(query: str, per_page: int ):
         '''
         search = query 
         applied to openalex api 
