@@ -15,6 +15,8 @@ from src.ingestion.processing_paper.quality import Quality
 from src.utils.filepaths_enum import FilePaths
 from pathlib import Path
 import json 
+from src.config import config_settings
+from src.utils.helper import save_processed_text
 
 class Process: 
     '''
@@ -79,6 +81,13 @@ class Process:
 
         # can also use write json dict from helper.py 
         with open(path, 'w', encoding = 'utf-8') as file: # write wipes exisitng info, otherwise use append 'a'
-            file.write(json.dumps(document.__dict__, indent = 4) )
+            # file.write(json.dumps(document.__dict__, indent = 4) )
+            file.write(json.dumps(document.model_dump(), indent = 4) ) # ensures preserved order 
 
+
+        if config_settings.developing_mode: 
+            # make the easily readable text files as well 
+            save_processed_text(text= document.text, 
+                                path_str= FilePaths.PROCESSED_PDFS_READABLE.value +'/'+ document.paper_id.split(sep= '/')[-1] + '.txt' )
+            self.logger.debug(f'processed {document.paper_id} saved to {str(path)}')
         return 

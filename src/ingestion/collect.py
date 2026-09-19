@@ -9,7 +9,7 @@ calls on openalex search
 get_responses 
 write collected papers 
 '''
-
+from src.settings import settings_manager 
 from src.api_connections.openalex import OpenAlexAPI
 from src.utils.ingestion_basemodel import OpenAlexPaper 
 from src.utils.filepaths_enum import FilePaths
@@ -26,7 +26,7 @@ class Collect:
     
     @validate_call
     # def collect_papers(self, queries) -> list[OpenAlexPaper]: # saves to self.papers_filepath
-    def driver(self, queries:list[str], response_count: int  ) -> list[OpenAlexPaper]: # saves to self.papers_filepath 
+    def driver(self, queries:list[str] ) -> list[OpenAlexPaper]: # saves to self.papers_filepath 
         ''' 
         takes in list of queries 
         returns OpenAlex responses 
@@ -40,9 +40,9 @@ class Collect:
         all_papers = []
 
         for query in queries:
-            search_results = OpenAlexAPI.search_papers(query, response_count)
+            search_results = OpenAlexAPI.search_papers(query)
 
-            self.logger.debug(f'api querying {response_count}: '+ query)
+            self.logger.debug(f'api querying {settings_manager.settings.response_count}: '+ query)
 
             for paper in search_results['results']: 
                 paper_info = {

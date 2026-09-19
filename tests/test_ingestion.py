@@ -3,6 +3,7 @@ import pytest
 
 from src.pipeline.ingestion import Ingestion
 from src.pipeline.logger import make_logger
+from src.utils.create_filepaths import make_filepaths
 
 '''
 test the ingestion function 
@@ -29,9 +30,10 @@ query_lists=[
 )
 def test_ingestion(queries): 
     make_logger()
+    make_filepaths()
 
     ingestion= Ingestion()
-    ingestion.driver(queries, 3)
+    ingestion.driver(queries)
 
     pass
 

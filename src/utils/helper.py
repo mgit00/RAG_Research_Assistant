@@ -11,16 +11,15 @@ import json
 
 logger = logging.getLogger('main_logger')
 
-def save_processed_text(paper_id:str, text:str) -> Path : 
-    '''can be called in get_documents for ease of reading parsed text '''
-    path = FilePaths.PROCESSED_PDFS.value +'/'+ paper_id.split(sep= '/')[-1] + '.txt'
-    path = Path (path)
+def save_processed_text(text:str, path_str: str ) -> Path : 
+    '''
+    saves readable text 
+    path is for .txt file
+    '''
+    path = Path(path_str)
 
     with open(path, 'w', encoding = 'utf-8') as file: 
-        file.write(text)
-
-    logger.debug(f'processed {paper_id} saved to {str(path)}')
-    
+        file.write(text)    
 
     return path 
 

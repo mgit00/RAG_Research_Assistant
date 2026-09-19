@@ -11,29 +11,3 @@
 }
 
 
-{
-    "paper_id": "https://openalex.org/W4389519118",
-    "title": "Active Retrieval Augmented Generation",
-    "doi": "https://doi.org/10.18653/v1/2023.emnlp-main.495",
-    "year": 2023,
-    "citation_count": 444,
-    "openalex_url": "https://openalex.org/W4389519118",
-    "first_pdf_url": "https://aclanthology.org/2023.emnlp-main.495.pdf",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4411630045",
-    "title": "RAGAs: Automated Evaluation of Retrieval Augmented Generation",
-    "doi": "https://doi.org/10.18653/v1/2024.eacl-demo.16",
-    "year": 2024,
-    "citation_count": 459,
-    "openalex_url": "https://openalex.org/W4411630045",
-    "first_pdf_url": "https://aclanthology.org/2024.eacl-demo.16.pdf",
-    "source": "openalex",
-    "locations": null
-}
-
-

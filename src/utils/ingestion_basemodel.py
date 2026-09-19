@@ -32,7 +32,8 @@ class ParsedText(BaseModel):
     text: str # changes from parsed text to quality-checked text as code progresses
 
 
-class Document(OpenAlexPaper, ParsedText): 
+class Document(ParsedText, OpenAlexPaper ): # reversed order because pydantic inheritance rules 
+    # earlier classes override later classes, so earlier classes are read last  
     '''
     contains all info about paper after parsing 
     final info from document_loading 
@@ -49,6 +50,31 @@ class Document(OpenAlexPaper, ParsedText):
 '''
 chunking
 '''
+class Chunk(BaseModel): 
+    '''
+    should have flexibility to be section aware or not
+    '''
+    chunk_id: str # paper id and chunk index 
+    chunk_index: int 
+    text_chunk: str 
+
+    # section metadata (none for section unaware chunking)
+    section: int | None = None 
+    page_start: int |None = None 
+    page_end: int |None = None 
+
+    # paper metadata 
+    paper_id: str 
+    title : str 
+    doi: str 
+    year: int 
+    citation_count: int 
+    # authors: str[list]
+
+    
+    
+
+
 # class Chunk(BaseModel): 
 #     chunk_id: str 
 #     paper_id: str 
