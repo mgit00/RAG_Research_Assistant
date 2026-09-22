@@ -3,7 +3,7 @@
 this calls the pipeline for document creation
 '''
 
-from src.ingestion.document_loading.collect import Collect
+from src.ingestion.collect import Collect
 from src.ingestion.document_loading.downloader import Downloader
 from src.ingestion.document_loading.parser import Parser
 from src.ingestion.document_loading.quality import Quality 

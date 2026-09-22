@@ -1,4 +1,4 @@
-from src.ingestion.document_loading.collect import Collect 
+from ingestion.collect import Collect 
 
 
 

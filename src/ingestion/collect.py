@@ -3,8 +3,13 @@ this file collects the api responses from the set of queries
 calls on openalex search 
     gets pure responses from openalex 
     saved to papers.jsonl
-'''
 
+
+---
+get_responses 
+write collected papers 
+'''
+from src.settings import settings_manager 
 from src.api_connections.openalex import OpenAlexAPI
 from src.utils.ingestion_basemodel import OpenAlexPaper 
 from src.utils.filepaths_enum import FilePaths
@@ -21,8 +26,13 @@ class Collect:
     
     @validate_call
     # def collect_papers(self, queries) -> list[OpenAlexPaper]: # saves to self.papers_filepath
-    def get_responses(self, queries:list[str]) -> list[OpenAlexPaper]: # saves to self.papers_filepath 
+    def driver(self, queries:list[str] ) -> list[OpenAlexPaper]: # saves to self.papers_filepath 
         ''' 
+        takes in list of queries 
+        returns OpenAlex responses 
+
+        will save response to papers.jsonl 
+        
         applies the query to the openalex api
         can handle multiple queries if wanted
             this gives more flexibility for the type of calls 
@@ -32,7 +42,7 @@ class Collect:
         for query in queries:
             search_results = OpenAlexAPI.search_papers(query)
 
-            self.logger.debug('api querying: '+ query)
+            self.logger.debug(f'api querying {settings_manager.settings.response_count}: '+ query)
 
             for paper in search_results['results']: 
                 paper_info = {
@@ -50,6 +60,7 @@ class Collect:
  
                 all_papers.append(OpenAlexPaper(**paper_info)) 
 
+        self.write_collected_papers(all_papers) # save metadata/papers.jsonl to disk 
 
         return all_papers
 
