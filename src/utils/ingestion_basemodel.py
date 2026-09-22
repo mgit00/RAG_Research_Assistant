@@ -59,9 +59,9 @@ class Chunk(BaseModel):
     text_chunk: str 
 
     # section metadata (none for section unaware chunking)
-    section: int | None = None 
-    page_start: int |None = None 
-    page_end: int |None = None 
+    section: str | None = None 
+    # page_start: int |None = None 
+    # page_end: int |None = None 
 
     # paper metadata 
     paper_id: str 
@@ -70,6 +70,7 @@ class Chunk(BaseModel):
     year: int 
     citation_count: int 
     # authors: str[list]
+    source: str 
 
     
     

@@ -12,6 +12,14 @@ from tqdm import tqdm
 import logging 
 
 class Ingestion: 
+    '''
+    this class sees through: 
+        pulling papers from openalex api 
+        downloading them 
+        processing and doing a quality check on them 
+        chunking them 
+            either with baseline or section-aware chunker 
+    '''
     def __init__(self):
         self.logger = logging.getLogger('main_logger')
         self.collect = Collect()
@@ -40,6 +48,8 @@ class Ingestion:
                 # baseline 
                 self.baseline_chunker.driver(document)
                 # section aware 
+                self.section_aware_chunker.driver(document)
+
 
                 pass 
             elif settings_manager.settings.chunking_method== ChunkingMethods.BASELINE: 
@@ -47,8 +57,10 @@ class Ingestion:
                 pass 
 
             elif settings_manager.settings.chunking_method == ChunkingMethods.SECTION_AWARE: 
+                self.section_aware_chunker.driver(document)
                 pass 
-            
+
+            self.logger.debug('chunking done for document')
 
 
 

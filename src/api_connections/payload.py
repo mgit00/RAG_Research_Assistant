@@ -25,7 +25,7 @@ class SettingsConfig(BaseModel):
     chunk_size: int = 1500
     chunk_overlap: int= 200 
 
-    chunking_method: ChunkingMethods = ChunkingMethods.ALL # instantiate with string eg. 'baseline'
+    chunking_method: ChunkingMethods = ChunkingMethods.SECTION_AWARE # instantiate with string eg. 'baseline'
 
 
 

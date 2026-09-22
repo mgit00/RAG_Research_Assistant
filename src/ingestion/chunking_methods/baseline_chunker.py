@@ -45,7 +45,8 @@ class BaselineChunker:
                 title = document.title, 
                 doi = document.doi , 
                 year = document.year, 
-                citation_count= document.citation_count
+                citation_count= document.citation_count, 
+                source = document.source
             )
 
             chunk_list.append(chunk_instance)
