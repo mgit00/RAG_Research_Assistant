@@ -2,10 +2,10 @@
 main driver 
 '''
 from src.pipeline.logger import make_logger
-from src.pipeline.get_documents import GetDocuments 
+from src.pipeline.ingestion import Ingestion
 import logging 
 from src.utils.create_filepaths import make_filepaths
-from src.ingestion.chunking import Chunking
+
 
 
 QUERIES= [
@@ -40,28 +40,33 @@ class Driver:
         make_filepaths()
 
 
-        '''
-        document ingestion
         ''' 
-        logger.debug('do document ingestion')
+        ingestion = preparation 
+        documents are chopped up, converted into numbers (embeddings), and stored in a database
+            - done beforehand 
+        '''
+        logger.info('do document ingestion')
 
-        logger.debug('load documents')
         # get response from api, get raw pdf, and then process pdf 
-        GetDocuments().driver(QUERIES) #.... 
+            # afterwards do chunking method (from settings )
+            # then embeddings are created and stored in database 
+        Ingestion().driver(QUERIES)
 
-        logger.debug('chunk text')
-        # chunk the processed pdfs 
-        Chunking().driver()
-
-
-        logger.debug('vector embedding ')
-        logger.debug('storage in vector database ')
-
-        # do inference 
         '''
-        inference
+        retrieval = search 
+        ask a question, and the system pulls the most relevant document chunks out of the database
+            - done at runtime 
         '''
+        logger.info('do retrieval')
 
-        # end 
+
+        '''
+        inference = generation 
+        system hands your question plus the retrieved documents to the LLM
+        the LLM reads both and generates the final, natural-language answer
+            - done at runtime 
+        '''
+        logger.info('do inference')
+
 
         pass 

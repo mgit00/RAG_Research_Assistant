@@ -14,6 +14,9 @@ from src.pipeline.get_documents import GetDocuments
 
 from src.pipeline.logger import make_logger
 
+'''
+tested
+'''
 # use parametrize for queries 
 @pytest.mark.parametrize(
         'query', 

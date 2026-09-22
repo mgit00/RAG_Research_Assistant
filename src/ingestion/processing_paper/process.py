@@ -20,6 +20,8 @@ from src.utils.helper import save_processed_text
 
 class Process: 
     '''
+    does process from querying to pdf text processing 
+    
     downloads paper if possible 
     parses paper if possible 
     does quality check if possible 
