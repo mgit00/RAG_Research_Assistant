@@ -43,7 +43,7 @@ class Downloader:
         
 
 
-    def downloading(self,  paper_id: str, url: str) -> None|Path  : 
+    def driver(self,  paper_id: str, url: str) -> None|Path  : 
         '''
         main call to write bytes to directory
         '''
@@ -55,13 +55,14 @@ class Downloader:
 
         # check if it exists in directory already 
         if pdf_path.exists(): 
-            self.logger.info('no need to download, already done')
+            self.logger.info(f'no need to download {paper_id}, already done')
             return pdf_path
     
 
         # download pdf first 
         pdf_bytes= self.download_pdf(url) # bytes or none 
         if not pdf_bytes: 
+            self.logger.info(f'unable to download {paper_id} raw pdf')
             return   # none 
 
         # write pdf_bytes to file 

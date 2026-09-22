@@ -5,11 +5,11 @@ responds with search results for query
 from src.config import config_settings
 import requests 
 
-
+from src.settings import settings_manager
 
 class OpenAlexAPI: 
     @staticmethod
-    def search_papers(query: str, per_page: int = 2):
+    def search_papers(query: str ):
         '''
         search = query 
         applied to openalex api 
@@ -17,6 +17,9 @@ class OpenAlexAPI:
         response.json() has 3 keys: ['meta', 'results', 'group_by']
             - results contains paper info 
         '''
+       
+        per_page = settings_manager.settings.response_count
+
         params = {
             "api_key": config_settings.openalex_api_key, # API_KEY = os.getenv("OPENALEX_API_KEY")
             "search": query, # "search.semantic": query

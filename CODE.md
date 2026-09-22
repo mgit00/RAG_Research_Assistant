@@ -35,7 +35,8 @@ call ingest.py
 # terminal commands 
 tree -I "*.pyc|__pycache__|.venv|env|venv"
 python -m pytest tests/test_setup.py -sv 
-    -s means --capture=no
+    -s means --capture=no, see print statements 
     -sv means capture=no and verbose 
+    -x means stop after first failure 
 uvicorn src.utils.api:app OR python -m uvicorn src.api_connections.api:app
 

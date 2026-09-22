@@ -33,7 +33,7 @@ class Quality:
         returns false otherwise
         '''
         no_text = not text 
-        short_text= len(text) < 2000
+        short_text= len(text) < 2000 
         too_few_chars = sum(chr.isalpha() for chr in text) < 1000
 
         if no_text or short_text or too_few_chars :
@@ -42,6 +42,6 @@ class Quality:
             return False 
         
         else: 
-            self.logger.debug('good quality parsed text')
+            self.logger.debug('good quality parsed text, worth keeping in corpus')
             return True
 

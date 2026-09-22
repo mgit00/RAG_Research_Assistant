@@ -14,10 +14,12 @@ class ConfigSettings(BaseSettings):
         # system variable overrides .env file variables (in terminal)
     
     user_name: str 
+    # mode 
+    developing_mode: bool = False 
 
     # ingesting 
     openalex_api_url:str = "https://api.openalex.org/works"
-    openalex_api_key: str 
+    openalex_api_key: str
     secure_ingestion : bool = False 
 
     # embedding model 
@@ -34,6 +36,7 @@ class ConfigSettings(BaseSettings):
         env_file_encoding='utf-8', 
         extra='ignore'
     )
+
 
 config_settings= ConfigSettings() # make instance, can be called from other files 
 
