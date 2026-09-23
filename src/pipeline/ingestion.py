@@ -8,8 +8,13 @@ from src.ingestion.chunking_methods.section_aware_chunker import SectionAwareChu
 from src.api_connections.payload import ChunkingMethods
 from src.settings import settings_manager
 
+from src.utils.ingestion_basemodel import OpenAlexPaper
+from src.utils.helper import append_json_dict
+from src.utils.filepaths_enum import FilePaths
+
 from tqdm import tqdm
 import logging 
+from pathlib import Path 
 
 class Ingestion: 
     '''
@@ -29,7 +34,11 @@ class Ingestion:
 
 
 
-    def driver(self, queries: list[str]): 
+    def driver(self, queries: list[str]) -> None : 
+        '''
+        driver for ingestion 
+        if the paper cannot be ingested properly, place metadata in dead letter queue
+        '''
         # get all the OpenAlexPapers 
         paper_responses = self.collect.driver(queries)
         for paper in tqdm(paper_responses, desc= 'Ingestion Progress'): 
@@ -37,6 +46,8 @@ class Ingestion:
             document= self.process.driver(paper)
             if not document : 
                 self.logger.warning(f'{paper.paper_id} cannot be downloaded and processsed ')
+                # add this to dead letter queue 
+                self.dead_letter_queue(paper)
                 return 
             self.logger.info(f'{paper.paper_id} is successfully downloaded and processsed to {document.directory_processed_pdf}')
 
@@ -44,19 +55,11 @@ class Ingestion:
             # chunk the text 
             self.logger.debug('chunking text')
                 # choose mode 
-            if settings_manager.settings.chunking_method == ChunkingMethods.ALL: 
-                # baseline 
-                self.baseline_chunker.driver(document)
-                # section aware 
-                self.section_aware_chunker.driver(document)
-
-
-                pass 
-            elif settings_manager.settings.chunking_method== ChunkingMethods.BASELINE: 
+            if ChunkingMethods.BASELINE in settings_manager.settings.chunking_method: 
                 self.baseline_chunker.driver(document)
                 pass 
 
-            elif settings_manager.settings.chunking_method == ChunkingMethods.SECTION_AWARE: 
+            if ChunkingMethods.SECTION_AWARE in settings_manager.settings.chunking_method: 
                 self.section_aware_chunker.driver(document)
                 pass 
 
@@ -65,3 +68,8 @@ class Ingestion:
 
 
 
+    def dead_letter_queue(self, paper: OpenAlexPaper ) -> None: 
+        ''' add paper to .jsonl file for later analysis '''
+        append_json_dict(info = paper.model_dump(), path = Path(FilePaths.DEAD_LETTER_QUEUE + '/ingestion_DLQ.jsonl'))
+        self.logger.info(f'{paper.paper_id} placed into ingestion dead letter queue')
+        return 

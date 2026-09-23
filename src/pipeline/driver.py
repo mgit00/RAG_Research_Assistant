@@ -23,7 +23,7 @@ class Driver:
         pass 
 
 
-    def start(self): 
+    def start(self, queries: list[str] = QUERIES): 
         # create logger 
         make_logger()
         # grab logger, not meant to be called through instances from the creation 
@@ -50,7 +50,7 @@ class Driver:
         # get response from api, get raw pdf, and then process pdf 
             # afterwards do chunking method (from settings )
             # then embeddings are created and stored in database 
-        Ingestion().driver(QUERIES)
+        Ingestion().driver(queries)
 
         '''
         retrieval = search 

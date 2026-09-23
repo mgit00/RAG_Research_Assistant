@@ -25,9 +25,27 @@ Two-column ordering: poor
 References: noisy
 
 
+## retrieval methods 
+retrieval is done with bm25, dense, hydrid and hydbrid+reranked 
+all are done with same eval set 
+    make eval set of 50 hand written code segments 
+        diff targets and diff difficulties 
+
+rank them all to get recall@5 , and 10 along with mrr 
+-> ranking is different file, evaluation 
+    given the method, do the evaluation for each of the 50 queries 
+build out eval code first 
+then do bm25 -- search on exact word match 
+then do embedding + vector db -- search on similarity 
 
 
 
+constructed a manually annotated 40-query retrieval benchmark across 10 research papers and evaluated lexical, dense, hybrid, and reranked retrieval using Recall@K and MRR
+    dataset construction
+    evaluation methodology
+    information retrieval
+    experimental design
+    quantitative analysis
 
 
 

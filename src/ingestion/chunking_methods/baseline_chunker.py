@@ -64,7 +64,7 @@ class BaselineChunker:
             write_json_dict(info = chunk.model_dump(), 
                             path = Path(f'{path}/{chunk.chunk_id}.jsonl') )
 
-            if config_settings.developing_mode: 
+            if config_settings.developing_mode.readable_chunks: 
                 # save the readable files as well 
                 save_processed_text(text = chunk.text_chunk, 
                                     path_str= f'{readable_path}/{chunk.chunk_id}.txt')

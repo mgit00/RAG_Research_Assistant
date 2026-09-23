@@ -40,6 +40,11 @@ def write_json_dict(info: dict, path: Path )-> None :
         file.write(json.dumps(info, indent = 4) )
     return 
 
+def append_json_dict(info: dict, path: Path )-> None : 
+    with open(path, 'a', encoding = 'utf-8') as file: # write wipes exisitng info, otherwise use append 'a'
+        file.write(json.dumps(info, indent = 4) + '\n' )
+    return 
+
 def load_document(path: str) -> Document: 
     with open(path, 'r' ) as file: 
         # laod file as dictionary 

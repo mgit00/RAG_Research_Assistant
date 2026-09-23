@@ -3,9 +3,126 @@
     "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
     "doi": "https://doi.org/10.48550/arxiv.2312.10997",
     "year": 2023,
-    "citation_count": 747,
+    "citation_count": 749,
     "openalex_url": "https://openalex.org/W4389984066",
     "first_pdf_url": "https://arxiv.org/pdf/2312.10997",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4389519118",
+    "title": "Active Retrieval Augmented Generation",
+    "doi": "https://doi.org/10.18653/v1/2023.emnlp-main.495",
+    "year": 2023,
+    "citation_count": 448,
+    "openalex_url": "https://openalex.org/W4389519118",
+    "first_pdf_url": "https://aclanthology.org/2023.emnlp-main.495.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4411630045",
+    "title": "RAGAs: Automated Evaluation of Retrieval Augmented Generation",
+    "doi": "https://doi.org/10.18653/v1/2024.eacl-demo.16",
+    "year": 2024,
+    "citation_count": 470,
+    "openalex_url": "https://openalex.org/W4411630045",
+    "first_pdf_url": "https://aclanthology.org/2024.eacl-demo.16.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4393147129",
+    "title": "Benchmarking Large Language Models in Retrieval-Augmented Generation",
+    "doi": "https://doi.org/10.1609/aaai.v38i16.29728",
+    "year": 2024,
+    "citation_count": 379,
+    "openalex_url": "https://openalex.org/W4393147129",
+    "first_pdf_url": "https://ojs.aaai.org/index.php/AAAI/article/download/29728/31250",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4402670290",
+    "title": "Benchmarking Retrieval-Augmented Generation for Medicine",
+    "doi": "https://doi.org/10.18653/v1/2024.findings-acl.372",
+    "year": 2024,
+    "citation_count": 264,
+    "openalex_url": "https://openalex.org/W4402670290",
+    "first_pdf_url": "https://aclanthology.org/2024.findings-acl.372.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4323655724",
+    "title": "ChatGPT for good? On opportunities and challenges of large language models for education",
+    "doi": "https://doi.org/10.1016/j.lindif.2023.102274",
+    "year": 2023,
+    "citation_count": 6643,
+    "openalex_url": "https://openalex.org/W4323655724",
+    "first_pdf_url": "https://epub.ub.uni-muenchen.de/125071/1/ChatGPT_for_Good_v3.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4384071683",
+    "title": "Large language models encode clinical knowledge",
+    "doi": "https://doi.org/10.1038/s41586-023-06291-2",
+    "year": 2023,
+    "citation_count": 3868,
+    "openalex_url": "https://openalex.org/W4384071683",
+    "first_pdf_url": "https://www.nature.com/articles/s41586-023-06291-2.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4319662928",
+    "title": "Performance of ChatGPT on USMLE: Potential for AI-assisted medical education using large language models",
+    "doi": "https://doi.org/10.1371/journal.pdig.0000198",
+    "year": 2023,
+    "citation_count": 3867,
+    "openalex_url": "https://openalex.org/W4319662928",
+    "first_pdf_url": "https://journals.plos.org/digitalhealth/article/file?id=10.1371/journal.pdig.0000198&type=printable",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4362515116",
+    "title": "A Survey of Large Language Models",
+    "doi": "https://doi.org/10.1007/s11704-026-60308-3",
+    "year": 2026,
+    "citation_count": 1558,
+    "openalex_url": "https://openalex.org/W4362515116",
+    "first_pdf_url": "https://link.springer.com/content/pdf/10.1007/s11704-026-60308-3.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2582743722",
+    "title": "R: A Language and Environment for Statistical Computing",
+    "doi": "https://doi.org/10.32614/r.manuals",
+    "year": 2000,
+    "citation_count": 353314,
+    "openalex_url": "https://openalex.org/W2582743722",
+    "first_pdf_url": "https://cran.r-project.org/doc/manuals/r-release/R-intro.pdf",
     "source": "openalex",
     "locations": null
 }

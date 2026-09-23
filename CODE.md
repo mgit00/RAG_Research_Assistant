@@ -1,34 +1,59 @@
 # directory set up 
-├── CODE.md : code info 
+.
+├── CODE.md
 ├── DockerFile
-├── README.md : project info 
-├── data : data folder 
+├── README.md
+├── data
+│   └── metadata
+│       └── papers.jsonl
 ├── requirements.txt
-├── src -- script files 
-│   ├── config.py: settings file 
-│   ├── inference: inference folder 
-│   ├── ingestion: ingesting documents folder 
-│   │   ├── chunking.py
-│   │   └── document_loading: load from api 
-│   │       ├── collect.py: collect urls from api 
-│   │       ├── downloader.py: download pdfs given url 
-│   │       ├── parser.py: parse downloaded pdf 
-│   │       └── quality.py: check parsed pdf quality 
-│   ├── pipeline: keeps all pipeline calling scripts 
-│   │   └── ingest.py
-│   └── utils: variable classes, others 
+├── src
+│   ├── api_connections
+│   │   ├── api.py
+│   │   ├── openalex.py
+│   │   └── payload.py
+│   ├── config.py
+│   ├── inference
+│   ├── ingestion
+│   │   ├── chunking_methods
+│   │   │   ├── baseline_chunker.py
+│   │   │   └── section_aware_chunker.py
+│   │   ├── collect.py
+│   │   ├── processing_paper
+│   │   │   ├── downloader.py
+│   │   │   ├── parser.py
+│   │   │   ├── process.py
+│   │   │   └── quality.py
+│   │   └── vector_embedding.py
+│   ├── logger.log
+│   ├── pipeline
+│   │   ├── driver.py
+│   │   ├── inference.py
+│   │   ├── ingestion.py
+│   │   ├── logger.py
+│   │   └── retrieval.py
+│   ├── retrieval
+│   ├── settings.py
+│   └── utils
+│       ├── create_filepaths.py
 │       ├── filepaths_enum.py
+│       ├── helper.py
 │       └── ingestion_basemodel.py
-            api connection .... 
-            openalex connection.... 
-│
-│
-└── tests -- files for testing 
+└── tests
+    ├── test_chunking.py
+    ├── test_collect.py
+    ├── test_document_loading.py
+    ├── test_driver.py
+    ├── test_ingestion.py
+    └── test_setup.py
 
 
 ## workflow: 
-call ingest.py 
-    calls document loading: 
+ingestion portion are mainly done 
+    gets api call 
+    downloads pdf, parses pdf, cleans/quality-checks pdf 
+    chunks pdf 
+work on embeddings now 
 
 
 

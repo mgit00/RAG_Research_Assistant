@@ -39,12 +39,13 @@ class Parser:
         '''
         self.logger.debug(f'parsing {pdf_path}')
          # extract text from the bytes 
-        parsed_text, pdfreader= self.extract_text_safely(pdf_path)
-        if not parsed_text: 
+        extract = self.extract_text_safely(pdf_path)
+        if not extract: 
             self.logger.info('no extracted text, remove it ')
             self.remove_pdf(pdf_path)
             return  
         
+        parsed_text, pdfreader= extract 
         self.logger.debug('cleaned text from pdf taken now')
 
         res = {
