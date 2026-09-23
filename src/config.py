@@ -42,6 +42,11 @@ class ConfigSettings(BaseSettings):
     developing_mode: DeveloperSettings = Field(default_factory = DeveloperSettings) 
     # spins up new DeveloperSettings instance each time ConfigSettings is called 
 
+    # user settings 
+        # controlled by api endpoint user 
+        # spin up default for initial usage, and mutate as determiend by the api endpoint user 
+    
+
     # ingesting 
     openalex_api_url:str = "https://api.openalex.org/works"
     openalex_api_key: str
