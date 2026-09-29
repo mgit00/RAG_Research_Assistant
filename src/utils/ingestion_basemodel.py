@@ -75,32 +75,3 @@ class Chunk(BaseModel):
     
     
 
-
-# class Chunk(BaseModel): 
-#     chunk_id: str 
-#     paper_id: str 
-#     title: str 
-#     # authors: str[list]
-#     year: int | None = None 
-#     chunk_index: int 
-#     text: str 
-#     # section: int 
-#     # page_start: int 
-#     # page_end: int 
-#     # chunk_index: int # same as chunk id indexing 
-#     # source: str 
-
-# class SectionAwareChunk(BaseModel): 
-#     chunk_id: str 
-#     paper_id: str 
-#     title: str 
-#     # authors: str[list]
-#     year: int | None = None 
-#     chunk_index: int 
-#     text: str 
-
-#     section: str 
-#     page_start: int 
-#     page_end: int 
-#     chunk_index: int # same as chunk id indexing 
-#     source: str 

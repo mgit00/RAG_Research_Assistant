@@ -12,7 +12,7 @@ from src.ingestion.processing_paper.downloader import Downloader
 from src.ingestion.processing_paper.parser import Parser 
 from src.ingestion.processing_paper.quality import Quality
 
-from src.utils.filepaths_enum import FilePaths
+from src.settings import FilePaths
 from pathlib import Path
 import json 
 from src.config import config_settings
@@ -87,7 +87,7 @@ class Process:
             file.write(json.dumps(document.model_dump(), indent = 4) ) # ensures preserved order 
 
 
-        if config_settings.developing_mode.readable_processed_pdf: 
+        if config_settings.developer_settings.readable_processed_pdf: 
             # make the easily readable text files as well 
             save_processed_text(text= document.text, 
                                 path_str= FilePaths.PROCESSED_PDFS_READABLE.value +'/'+ document.paper_id.split(sep= '/')[-1] + '.txt' )

@@ -4,7 +4,7 @@ from pydantic import validate_call
 
 from src.utils.ingestion_basemodel import Document, Chunk
 from src.ingestion.chunking_methods.baseline_chunker import BaselineChunker
-from src.utils.filepaths_enum import FilePaths
+from src.settings import FilePaths
 
 import re 
 
