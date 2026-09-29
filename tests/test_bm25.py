@@ -8,7 +8,7 @@ from src.retrieval.evaluation.queries import EvaluationQueries
 from src.retrieval.bm25 import RetrieverBM25
 from src.settings import ChunkingMethods
 from src.config import config_settings
-from src.utils.filepaths_enum import FilePaths
+
 
 from pathlib import Path 
 
@@ -20,9 +20,9 @@ def test_bm25():
 
     if ChunkingMethods.BASELINE in config_settings.user_settings.chunking_method: 
         # baseline 
-        files = FilePaths.CHUNKS
+        files = config_settings.developer_settings.filepaths.CHUNKS
     elif ChunkingMethods.SECTION_AWARE in config_settings.user_settings.chunking_method : # section aware chunking 
-        files = FilePaths.SECTION_AWARE_CHUNKS
+        files = config_settings.developer_settings.filepaths.SECTION_AWARE_CHUNKS
     else: 
         raise Exception('another chunking method')
 
@@ -30,8 +30,10 @@ def test_bm25():
 
     q= EvaluationQueries.eq1
 
-    r= RetrieverBM25()
-    retrieved = r.retrieve(q, 4 )
+    r= RetrieverBM25(files, 
+                     config_settings.user_settings.chunking_method, 
+                     config_settings.user_settings.tokenization_method)
+    retrieved = r.retrieve(q )
 
     for score, retrieve in retrieved: 
         print(retrieve.paper_id)

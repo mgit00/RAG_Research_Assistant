@@ -1,4 +1,4 @@
-from src.utils.filepaths_enum import FilePaths
+from src.config import config_settings
 from pathlib import Path
 
 
@@ -12,7 +12,7 @@ def make_filepaths():
     '''
     logger = logging.getLogger('main_logger')
     
-    filepaths= list(FilePaths)
+    filepaths= list(config_settings.developer_settings.filepaths)
 
     for filepath in filepaths: 
         name, path = filepath.name, filepath.value

@@ -22,7 +22,7 @@ class Tokenizer:
     #         return tokenized_list 
 
     @staticmethod
-    def apply_tokenization(method: TokenizationMethods, text: str) -> list[str]| None : 
+    def apply_tokenization(method: TokenizationMethods, text: str) -> list[str] : 
         '''
         returns list of tokenized text 
         this is done according to method specified 
@@ -30,9 +30,7 @@ class Tokenizer:
         if method == TokenizationMethods.SIMPLE: 
             return Tokenizer.simple(text)
 
-        else: 
-            raise Exception('applied tokenziation method which hasnt been implemneted yet')
-        return 
+        
             
     
     @staticmethod

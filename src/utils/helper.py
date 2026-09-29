@@ -2,7 +2,6 @@
 
 
 
-from src.utils.filepaths_enum import FilePaths
 from src.utils.ingestion_basemodel import Document
 
 from pathlib import Path 

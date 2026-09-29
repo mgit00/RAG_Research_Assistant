@@ -12,7 +12,7 @@ from src.ingestion.processing_paper.downloader import Downloader
 from src.ingestion.processing_paper.parser import Parser 
 from src.ingestion.processing_paper.quality import Quality
 
-from src.utils.filepaths_enum import FilePaths
+from src.settings import FilePaths
 from pathlib import Path
 import json 
 from src.config import config_settings

@@ -3,7 +3,7 @@ this parses and extracts text from the downloaded pdf
 ''' 
 from src.config import config_settings
 from src.utils.ingestion_basemodel import ParsedText
-from src.utils.filepaths_enum import FilePaths
+from src.settings import FilePaths
 
 
 

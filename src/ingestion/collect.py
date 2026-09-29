@@ -12,7 +12,7 @@ write collected papers
 from src.config import config_settings
 from src.api_connections.openalex import OpenAlexAPI
 from src.utils.ingestion_basemodel import OpenAlexPaper 
-from src.utils.filepaths_enum import FilePaths
+from src.settings import FilePaths
 
 import logging
 import json 
