@@ -2,7 +2,7 @@
 '''
 baseline chunker to apply to text
 '''
-from src.settings import settings_manager
+from src.config import config_settings
 
 from src.utils.ingestion_basemodel import Document, Chunk
 from src.utils.helper import write_json_dict, save_processed_text
@@ -64,7 +64,7 @@ class BaselineChunker:
             write_json_dict(info = chunk.model_dump(), 
                             path = Path(f'{path}/{chunk.chunk_id}.jsonl') )
 
-            if config_settings.developing_mode.readable_chunks: 
+            if config_settings.developer_settings.readable_chunks: 
                 # save the readable files as well 
                 save_processed_text(text = chunk.text_chunk, 
                                     path_str= f'{readable_path}/{chunk.chunk_id}.txt')
@@ -82,8 +82,8 @@ class BaselineChunker:
         chunk_size measured in words, not tokens 
             same for overlap 
         ''' 
-        chunk_size = settings_manager.settings.chunk_size
-        overlap = settings_manager.settings.chunk_overlap
+        chunk_size =config_settings.user_settings.chunk_size 
+        overlap = config_settings.user_settings.chunk_overlap
 
 
         words = text.split() # split text on whitespace, removes empty strings 

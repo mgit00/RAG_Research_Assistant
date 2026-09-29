@@ -5,8 +5,8 @@ from src.ingestion.processing_paper.process import Process
 from src.ingestion.chunking_methods.baseline_chunker import BaselineChunker 
 from src.ingestion.chunking_methods.section_aware_chunker import SectionAwareChunker 
 
-from src.api_connections.payload import ChunkingMethods
-from src.settings import settings_manager
+from src.config import config_settings
+from src.settings import ChunkingMethods
 
 from src.utils.ingestion_basemodel import OpenAlexPaper
 from src.utils.helper import append_json_dict
@@ -55,11 +55,12 @@ class Ingestion:
             # chunk the text 
             self.logger.debug('chunking text')
                 # choose mode 
-            if ChunkingMethods.BASELINE in settings_manager.settings.chunking_method: 
+        
+            if ChunkingMethods.BASELINE in config_settings.user_settings.chunking_method : 
                 self.baseline_chunker.driver(document)
                 pass 
 
-            if ChunkingMethods.SECTION_AWARE in settings_manager.settings.chunking_method: 
+            if ChunkingMethods.SECTION_AWARE in config_settings.user_settings.chunking_method : 
                 self.section_aware_chunker.driver(document)
                 pass 
 

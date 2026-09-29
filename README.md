@@ -49,6 +49,8 @@ constructed a manually annotated 40-query retrieval benchmark across 10 research
 
 
 
+# BM25 explained 
+
 
 
 

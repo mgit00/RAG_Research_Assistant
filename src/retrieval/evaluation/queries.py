@@ -33,6 +33,8 @@ class EvaluationQuery(BaseModel):
 
     note: str| None = None 
 
+
+
 class EvaluationQueries: 
     # no need to create class instance to use it, loaded only 1 time
     # this means it is same across diff instances
@@ -58,6 +60,11 @@ class EvaluationQueries:
         these chunking methods give different chunks, so the goal of evaluation is based on guessing the right paper 
             rather than different chunks of different chunking mechanisms  
     '''
+    # @staticmethod
+    # def load_queries() -> list[EvaluationQuery]:
+    #     # return list of queries 
+    #     for i in range()
+
     eq25= EvaluationQuery(
         id= 25, 
         query = 'how does multihop QA differ in performance to ASQA?', 
