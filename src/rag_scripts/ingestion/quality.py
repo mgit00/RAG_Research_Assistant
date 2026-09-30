@@ -1,7 +1,4 @@
 
-from pathlib import Path
-from schemas.ingestion_basemodel import Document
-
 import re 
 import logging 
 

@@ -9,10 +9,10 @@ calls on openalex search
 get_responses 
 write collected papers 
 '''
-from config.config_settings import config_settings
-from rag_scripts.api_connections.openalex import OpenAlexAPI
-from schemas.ingestion_basemodel import OpenAlexPaper 
-from config.user_settings import FilePaths
+from src.config.app_settings import app_settings
+from src.rag_scripts.api_connections.openalex import OpenAlexAPI
+from src.schemas.ingestion_basemodel import OpenAlexPaper 
+from src.constants.filepaths import FilePaths
 
 import logging
 import json 
@@ -42,7 +42,7 @@ class Collect:
         for query in queries:
             search_results = OpenAlexAPI.search_papers(query)
 
-            self.logger.debug(f'api querying {config_settings.user_settings.response_count}: '+ query)
+            self.logger.debug(f'api querying {app_settings.user_settings.response_count}: '+ query)
 
             for paper in search_results['results']: 
                 paper_info = {

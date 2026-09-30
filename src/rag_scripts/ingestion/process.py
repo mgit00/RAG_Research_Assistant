@@ -4,19 +4,17 @@ takes in OpenAlexPaper (from collect.py result)
 returns Document instance which contains info about paper, parsed text, and quality-checked text
 '''
 
-from schemas.ingestion_basemodel import OpenAlexPaper, Document
+from src.schemas.ingestion_basemodel import OpenAlexPaper, Document
 from pydantic import validate_call
 import logging
 
-from rag_scripts.ingestion.processing_paper.downloader import Downloader
-from rag_scripts.ingestion.processing_paper.parser import Parser 
-from rag_scripts.ingestion.processing_paper.quality import Quality
+from src.rag_scripts.ingestion.downloader import Downloader
+from src.rag_scripts.ingestion.parser import Parser 
+from src.rag_scripts.ingestion.quality import Quality
 
-from config.user_settings import FilePaths
+from src.constants.filepaths import FilePaths
 from pathlib import Path
 import json 
-from config.config_settings import config_settings
-from src.utils.helper import save_processed_text
 
 class Process: 
     '''
@@ -87,9 +85,8 @@ class Process:
             file.write(json.dumps(document.model_dump(), indent = 4) ) # ensures preserved order 
 
 
-        if config_settings.developer_settings.readable_processed_pdf: 
-            # make the easily readable text files as well 
-            save_processed_text(text= document.text, 
-                                path_str= FilePaths.PROCESSED_PDFS_READABLE.value +'/'+ document.paper_id.split(sep= '/')[-1] + '.txt' )
-            self.logger.debug(f'processed {document.paper_id} saved to {str(path)}')
+        # # make the easily readable text files as well 
+        # save_processed_text(text= document.text, 
+        #                     path_str= FilePaths.PROCESSED_PDFS_READABLE.value +'/'+ document.paper_id.split(sep= '/')[-1] + '.txt' )
+        # self.logger.debug(f'processed {document.paper_id} saved to {str(path)}')
         return 

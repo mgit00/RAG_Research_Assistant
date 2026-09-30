@@ -1,6 +1,6 @@
 
 from src.ingestion.collect import Collect
-from rag_scripts.ingestion.processing_paper.process import Process 
+from rag_scripts.ingestion.process import Process 
 
 from rag_scripts.ingestion.chunking_methods.baseline_chunker import BaselineChunker 
 from rag_scripts.ingestion.chunking_methods.section_aware_chunker import SectionAwareChunker 

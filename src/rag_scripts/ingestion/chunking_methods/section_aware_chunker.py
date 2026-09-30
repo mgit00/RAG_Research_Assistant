@@ -2,9 +2,9 @@
 import logging 
 from pydantic import validate_call
 
-from schemas.ingestion_basemodel import Document, Chunk
-from rag_scripts.ingestion.chunking_methods.baseline_chunker import BaselineChunker
-from config.user_settings import FilePaths
+from src.schemas.ingestion_basemodel import Document, Chunk
+from src.rag_scripts.ingestion.chunking_methods.baseline_chunker import BaselineChunker
+from src.constants.filepaths import FilePaths 
 
 import re 
 
