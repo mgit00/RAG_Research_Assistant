@@ -1,0 +1,33 @@
+from enum import Enum 
+
+
+# methods 
+from src.rag_scripts.ingestion.chunking_methods.baseline_chunker import BaselineChunker
+from src.rag_scripts.ingestion.chunking_methods.section_aware_chunker import SectionAwareChunker
+
+from src.rag_scripts.retrieval.tokenizer import Tokenizer
+
+from src.rag_scripts.retrieval.bm25 import RetrieverBM25
+
+class ChunkingMethods( Enum): 
+    '''
+    need str and enum so that serializing state/variable to json file 
+    means that the string is saved rather then object description
+    '''
+    BASELINE= BaselineChunker
+    SECTION_AWARE= SectionAwareChunker
+
+class TokenizationMethods(Enum): 
+    '''
+    note: when assigning functions directly, python can sometimes mistake them for enum methods where self is inserted 
+    eg gives 'takes 2 positional arguments but 3 were given' error 
+    so, use staticmethod(), but this can cause issues with pylance in basemodel 
+    so it is best to create different tokenizer classes for each type of tokenizer 
+    '''
+    SIMPLE= Tokenizer 
+
+class RetrievalMethods( Enum): 
+    BM25= RetrieverBM25
+    DENSE= 'dense'
+    HYBRID= 'hybrid'
+    HYBRID_RERANKER = 'hybrid+reranker' 

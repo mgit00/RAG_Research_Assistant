@@ -3,8 +3,8 @@ contains tokenizer methods
 '''
 
 import re 
-from src.utils.ingestion_basemodel import Chunk
-from src.settings import TokenizationMethods
+from schemas.ingestion_basemodel import Chunk
+from config.user_settings import TokenizationMethods
 
 class Tokenizer: 
     '''

@@ -1,16 +1,16 @@
 
 from src.ingestion.collect import Collect
-from src.ingestion.processing_paper.process import Process 
+from rag_scripts.ingestion.processing_paper.process import Process 
 
-from src.ingestion.chunking_methods.baseline_chunker import BaselineChunker 
-from src.ingestion.chunking_methods.section_aware_chunker import SectionAwareChunker 
+from rag_scripts.ingestion.chunking_methods.baseline_chunker import BaselineChunker 
+from rag_scripts.ingestion.chunking_methods.section_aware_chunker import SectionAwareChunker 
 
-from src.config import config_settings
-from src.settings import ChunkingMethods
+from config.config_settings import config_settings
+from config.user_settings import ChunkingMethods
 
-from src.utils.ingestion_basemodel import OpenAlexPaper
+from schemas.ingestion_basemodel import OpenAlexPaper
 from src.utils.helper import append_json_dict
-from src.settings import FilePaths
+from config.user_settings import FilePaths
 
 from tqdm import tqdm
 import logging 

@@ -1,9 +1,9 @@
 '''
 this parses and extracts text from the downloaded pdf 
 ''' 
-from src.config import config_settings
-from src.utils.ingestion_basemodel import ParsedText
-from src.settings import FilePaths
+from config.config_settings import config_settings
+from schemas.ingestion_basemodel import ParsedText
+from config.user_settings import FilePaths
 
 
 

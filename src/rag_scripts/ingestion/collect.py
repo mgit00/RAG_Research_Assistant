@@ -9,10 +9,10 @@ calls on openalex search
 get_responses 
 write collected papers 
 '''
-from src.config import config_settings
-from src.api_connections.openalex import OpenAlexAPI
-from src.utils.ingestion_basemodel import OpenAlexPaper 
-from src.settings import FilePaths
+from config.config_settings import config_settings
+from rag_scripts.api_connections.openalex import OpenAlexAPI
+from schemas.ingestion_basemodel import OpenAlexPaper 
+from config.user_settings import FilePaths
 
 import logging
 import json 

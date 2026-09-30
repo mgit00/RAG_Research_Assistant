@@ -4,18 +4,18 @@ takes in OpenAlexPaper (from collect.py result)
 returns Document instance which contains info about paper, parsed text, and quality-checked text
 '''
 
-from src.utils.ingestion_basemodel import OpenAlexPaper, Document
+from schemas.ingestion_basemodel import OpenAlexPaper, Document
 from pydantic import validate_call
 import logging
 
-from src.ingestion.processing_paper.downloader import Downloader
-from src.ingestion.processing_paper.parser import Parser 
-from src.ingestion.processing_paper.quality import Quality
+from rag_scripts.ingestion.processing_paper.downloader import Downloader
+from rag_scripts.ingestion.processing_paper.parser import Parser 
+from rag_scripts.ingestion.processing_paper.quality import Quality
 
-from src.settings import FilePaths
+from config.user_settings import FilePaths
 from pathlib import Path
 import json 
-from src.config import config_settings
+from config.config_settings import config_settings
 from src.utils.helper import save_processed_text
 
 class Process: 

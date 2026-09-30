@@ -1,8 +1,8 @@
-from src.config import config_settings
+from config.config_settings import config_settings
 from pathlib import Path
 
 
-from src.pipeline.logger import make_logger
+from rag_scripts.pipeline.logger import make_logger
 
 import logging 
 

@@ -3,7 +3,7 @@ this downloads the pdfs from the path given
     pdf paths are taken from collect.py which calls on openalex.py 
 '''
 # from RAG.app.config import config_settings
-from src.settings import FilePaths
+from config.user_settings import FilePaths
 
 from pathlib import Path
 import requests

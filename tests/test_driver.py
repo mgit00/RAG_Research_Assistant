@@ -2,7 +2,7 @@
 tested
 '''
 
-from src.pipeline.driver import Driver
+from rag_scripts.pipeline.driver import Driver
 
 def test_driver_file(): 
     driver = Driver().start()

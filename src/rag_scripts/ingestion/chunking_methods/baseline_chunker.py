@@ -2,17 +2,17 @@
 '''
 baseline chunker to apply to text
 '''
-from src.config import config_settings
+from config.env_config import config_settings
 
 from src.utils.ingestion_basemodel import Document, Chunk
 from src.utils.helper import write_json_dict, save_processed_text
-from src.settings import FilePaths 
+from config.user_settings import FilePaths 
 
 from pydantic import validate_call
 from pathlib import Path 
 import logging 
 
-from src.config import config_settings
+from config.env_config import config_settings
 
 class BaselineChunker: 
     '''
