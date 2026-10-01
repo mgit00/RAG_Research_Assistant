@@ -12,7 +12,7 @@ from src.ingestion.document_loading.downloader import Downloader
 
 from src.pipeline.get_documents import GetDocuments
 
-from src.pipeline.logger import make_logger
+from utils.logger import make_logger
 
 '''
 tested

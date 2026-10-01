@@ -1,9 +1,9 @@
 '''
 this parses and extracts text from the downloaded pdf 
 ''' 
-from src.config import config_settings
-from src.utils.ingestion_basemodel import ParsedText
-from src.settings import FilePaths
+from src.config.app_settings import app_settings
+from src.schemas.ingestion_basemodel import ParsedText
+from src.constants.filepaths import FilePaths
 
 
 
@@ -12,6 +12,8 @@ from pathlib import Path
 from pypdf import PdfReader
 import secrets 
 import logging 
+
+# DONE: used in document_ingestion_driver 
 
 class Parser: 
     '''
@@ -98,7 +100,7 @@ class Parser:
         '''
         either unlink or write over raw pdf file with 0s and 1s 
         '''
-        if config_settings.secure_ingestion: 
+        if app_settings.config_settings.secure_ingestion: 
             try: 
                 size = filepath.stat().st_size 
 

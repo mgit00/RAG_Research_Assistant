@@ -1,6 +1,5 @@
-from pydantic import BaseModel, Field 
+from pydantic import BaseModel 
 
-from src.settings import ChunkingMethods 
 '''
 this configures api payloads 
 
@@ -19,6 +18,4 @@ class UpdateSettings(BaseModel):
     response_count: int | None = None 
     chunk_size: int| None = None 
     chunk_overlap: int| None = None 
-    chunking_method: None | set[ChunkingMethods] = None 
-
 

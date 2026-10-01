@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from src.settings import FilePaths
+from config.user_settings import FilePaths
 
 
 for p in list(Path(FilePaths.PROCESSED_PDFS.value).glob('*.jsonl')): 

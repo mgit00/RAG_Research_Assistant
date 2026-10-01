@@ -1,26 +1,27 @@
-
 '''
-takes in OpenAlexPaper (from collect.py result)
-returns Document instance which contains info about paper, parsed text, and quality-checked text
+driver for document ingestion
 '''
 
-from src.utils.ingestion_basemodel import OpenAlexPaper, Document
+from src.schemas.ingestion_basemodel import OpenAlexPaper, Document
 from pydantic import validate_call
 import logging
 
-from src.ingestion.processing_paper.downloader import Downloader
-from src.ingestion.processing_paper.parser import Parser 
-from src.ingestion.processing_paper.quality import Quality
+from src.rag_scripts.data_ingestion.document_ingestion.downloader import Downloader
+from src.rag_scripts.data_ingestion.document_ingestion.parser import Parser 
+from src.rag_scripts.data_ingestion.document_ingestion.quality import Quality
 
-from src.settings import FilePaths
+from src.constants.filepaths import FilePaths
 from pathlib import Path
 import json 
-from src.config import config_settings
-from src.utils.helper import save_processed_text
 
-class Process: 
+# CALL: driver with OpenAlexPaper, returns Document instance 
+
+class DocumentIngestionDriver: 
     '''
-    does process from querying to pdf text processing 
+    given OpenAlexPaper instance, it follows pipleine until processed full text is extracted 
+        downloading 
+        parsing 
+        quality improvement and check 
     
     downloads paper if possible 
     parses paper if possible 
@@ -87,9 +88,8 @@ class Process:
             file.write(json.dumps(document.model_dump(), indent = 4) ) # ensures preserved order 
 
 
-        if config_settings.developer_settings.readable_processed_pdf: 
-            # make the easily readable text files as well 
-            save_processed_text(text= document.text, 
-                                path_str= FilePaths.PROCESSED_PDFS_READABLE.value +'/'+ document.paper_id.split(sep= '/')[-1] + '.txt' )
-            self.logger.debug(f'processed {document.paper_id} saved to {str(path)}')
+        # # make the easily readable text files as well 
+        # save_processed_text(text= document.text, 
+        #                     path_str= FilePaths.PROCESSED_PDFS_READABLE.value +'/'+ document.paper_id.split(sep= '/')[-1] + '.txt' )
+        # self.logger.debug(f'processed {document.paper_id} saved to {str(path)}')
         return 

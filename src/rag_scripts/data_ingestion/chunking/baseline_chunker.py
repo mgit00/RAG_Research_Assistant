@@ -2,17 +2,17 @@
 '''
 baseline chunker to apply to text
 '''
-from src.config import config_settings
+from src.config.app_settings import app_settings
 
-from src.utils.ingestion_basemodel import Document, Chunk
+from src.schemas.ingestion_basemodel import Document, Chunk
 from src.utils.helper import write_json_dict, save_processed_text
-from src.settings import FilePaths 
+from src.constants.filepaths import FilePaths 
 
 from pydantic import validate_call
 from pathlib import Path 
 import logging 
 
-from src.config import config_settings
+from src.config.app_settings import app_settings 
 
 class BaselineChunker: 
     '''
@@ -64,10 +64,9 @@ class BaselineChunker:
             write_json_dict(info = chunk.model_dump(), 
                             path = Path(f'{path}/{chunk.chunk_id}.jsonl') )
 
-            if config_settings.developer_settings.readable_chunks: 
-                # save the readable files as well 
-                save_processed_text(text = chunk.text_chunk, 
-                                    path_str= f'{readable_path}/{chunk.chunk_id}.txt')
+            # # save the readable files as well 
+            # save_processed_text(text = chunk.text_chunk, 
+            #                     path_str= f'{readable_path}/{chunk.chunk_id}.txt')
 
         return 
 
@@ -82,8 +81,8 @@ class BaselineChunker:
         chunk_size measured in words, not tokens 
             same for overlap 
         ''' 
-        chunk_size =config_settings.user_settings.chunk_size 
-        overlap = config_settings.user_settings.chunk_overlap
+        chunk_size = app_settings.user_settings.chunk_size 
+        overlap = app_settings.user_settings.chunk_overlap
 
 
         words = text.split() # split text on whitespace, removes empty strings 

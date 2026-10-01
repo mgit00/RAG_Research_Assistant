@@ -1,5 +1,6 @@
 '''
-holds all the pydantic base model classes for the ingestion pipeline  
+holds all the pydantic base model classes for the ingestion pipeline 
+holds templates which specify exactly how data must be organized, formatted, and validated 
 '''
 from typing import Any 
 from pydantic import BaseModel , Field 

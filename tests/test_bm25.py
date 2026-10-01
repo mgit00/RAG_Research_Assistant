@@ -2,12 +2,12 @@
 testing for bm25
 ''' 
 
-from src.pipeline.logger import make_logger
+from utils.logger import make_logger
 from src.utils.create_filepaths import make_filepaths
-from src.retrieval.evaluation.queries import EvaluationQueries
-from src.retrieval.bm25 import RetrieverBM25
-from src.settings import ChunkingMethods
-from src.config import config_settings
+from evaluation.queries import EvaluationQueries
+from rag_scripts.data_ingestion.vector_storage.bm25 import RetrieverBM25
+from config.user_settings import ChunkingMethods
+from config.config_settings import config_settings
 
 
 from pathlib import Path 

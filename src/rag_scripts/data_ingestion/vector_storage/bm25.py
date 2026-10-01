@@ -4,10 +4,10 @@ it matches on terms, not concepts
     as a result, it is usefule for technical literature eg. LoRA
 '''
 
-from src.retrieval.tokenizer import Tokenizer
-from src.retrieval.evaluation.queries import EvaluationQuery
-from src.utils.ingestion_basemodel import Chunk
-from src.settings import ChunkingMethods, TokenizationMethods
+from rag_scripts.data_ingestion.embedding_generation.tokenizer import Tokenizer
+from evaluation.queries import EvaluationQuery
+from schemas.ingestion_basemodel import Chunk
+from config.user_settings import ChunkingMethods, TokenizationMethods
 
 import logging
 from rank_bm25 import BM25Okapi

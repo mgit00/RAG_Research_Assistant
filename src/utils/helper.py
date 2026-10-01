@@ -2,7 +2,7 @@
 
 
 
-from src.utils.ingestion_basemodel import Document
+from schemas.ingestion_basemodel import Document
 
 from pathlib import Path 
 import logging 

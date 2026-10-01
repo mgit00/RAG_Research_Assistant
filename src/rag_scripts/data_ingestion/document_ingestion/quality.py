@@ -1,9 +1,8 @@
 
-from pathlib import Path
-from src.utils.ingestion_basemodel import Document
-
 import re 
 import logging 
+
+# DONE: used in document_ingestion_driver 
 
 class Quality: 
     '''

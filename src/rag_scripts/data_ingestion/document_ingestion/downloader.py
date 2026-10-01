@@ -3,12 +3,14 @@ this downloads the pdfs from the path given
     pdf paths are taken from collect.py which calls on openalex.py 
 '''
 # from RAG.app.config import config_settings
-from src.settings import FilePaths
+from src.constants.filepaths import FilePaths
 
 from pathlib import Path
 import requests
 from pydantic import validate_call 
 import logging
+
+# DONE: used in document_ingestion_driver 
 
 class Downloader:
     '''
