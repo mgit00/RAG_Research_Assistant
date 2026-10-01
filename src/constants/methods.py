@@ -8,12 +8,12 @@ from enum import Enum
 
 
 # methods 
-from src.rag_scripts.ingestion.chunking_methods.baseline_chunker import BaselineChunker
-from src.rag_scripts.ingestion.chunking_methods.section_aware_chunker import SectionAwareChunker
+from rag_scripts.data_ingestion.chunking.baseline_chunker import BaselineChunker
+from rag_scripts.data_ingestion.chunking.section_aware_chunker import SectionAwareChunker
 
-from src.rag_scripts.retrieval.tokenizer import Tokenizer
+from rag_scripts.data_ingestion.embedding_generation.tokenizer import Tokenizer
 
-from src.rag_scripts.retrieval.bm25 import RetrieverBM25
+from rag_scripts.data_ingestion.vector_storage.bm25 import RetrieverBM25
 
 class ChunkingMethods( Enum): 
     '''

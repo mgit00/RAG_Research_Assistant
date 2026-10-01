@@ -2,6 +2,8 @@
 import re 
 import logging 
 
+# DONE: used in document_ingestion_driver 
+
 class Quality: 
     '''
     this does the quality check for the processed/parses papers 

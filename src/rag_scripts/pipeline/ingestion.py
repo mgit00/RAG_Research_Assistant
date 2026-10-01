@@ -1,9 +1,9 @@
 
 from src.ingestion.collect import Collect
-from rag_scripts.ingestion.process import Process 
+from rag_scripts.data_ingestion.document_ingestion.process import Process 
 
-from rag_scripts.ingestion.chunking_methods.baseline_chunker import BaselineChunker 
-from rag_scripts.ingestion.chunking_methods.section_aware_chunker import SectionAwareChunker 
+from rag_scripts.data_ingestion.chunking.baseline_chunker import BaselineChunker 
+from rag_scripts.data_ingestion.chunking.section_aware_chunker import SectionAwareChunker 
 
 from config.config_settings import config_settings
 from config.user_settings import ChunkingMethods

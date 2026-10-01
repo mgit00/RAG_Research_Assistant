@@ -1,24 +1,27 @@
-
 '''
-takes in OpenAlexPaper (from collect.py result)
-returns Document instance which contains info about paper, parsed text, and quality-checked text
+driver for document ingestion
 '''
 
 from src.schemas.ingestion_basemodel import OpenAlexPaper, Document
 from pydantic import validate_call
 import logging
 
-from src.rag_scripts.ingestion.downloader import Downloader
-from src.rag_scripts.ingestion.parser import Parser 
-from src.rag_scripts.ingestion.quality import Quality
+from src.rag_scripts.data_ingestion.document_ingestion.downloader import Downloader
+from src.rag_scripts.data_ingestion.document_ingestion.parser import Parser 
+from src.rag_scripts.data_ingestion.document_ingestion.quality import Quality
 
 from src.constants.filepaths import FilePaths
 from pathlib import Path
 import json 
 
-class Process: 
+# CALL: driver with OpenAlexPaper, returns Document instance 
+
+class DocumentIngestionDriver: 
     '''
-    does process from querying to pdf text processing 
+    given OpenAlexPaper instance, it follows pipleine until processed full text is extracted 
+        downloading 
+        parsing 
+        quality improvement and check 
     
     downloads paper if possible 
     parses paper if possible 

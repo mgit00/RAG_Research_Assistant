@@ -1,5 +1,5 @@
 import pytest 
-from rag_scripts.pipeline.logger import make_logger
+from utils.logger import make_logger
 from config.config_settings import config_settings
 from pathlib import Path 
 import logging

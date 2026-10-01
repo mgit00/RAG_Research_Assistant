@@ -2,7 +2,7 @@ from config.config_settings import config_settings
 from pathlib import Path
 
 
-from rag_scripts.pipeline.logger import make_logger
+from utils.logger import make_logger
 
 import logging 
 

@@ -13,6 +13,8 @@ from pypdf import PdfReader
 import secrets 
 import logging 
 
+# DONE: used in document_ingestion_driver 
+
 class Parser: 
     '''
     takes in pdf path 

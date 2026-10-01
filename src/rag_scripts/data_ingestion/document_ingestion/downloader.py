@@ -10,6 +10,8 @@ import requests
 from pydantic import validate_call 
 import logging
 
+# DONE: used in document_ingestion_driver 
+
 class Downloader:
     '''
     downloads the pdf when the path is given 

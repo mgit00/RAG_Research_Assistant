@@ -2,10 +2,10 @@
 testing for bm25
 ''' 
 
-from rag_scripts.pipeline.logger import make_logger
+from utils.logger import make_logger
 from src.utils.create_filepaths import make_filepaths
-from rag_scripts.retrieval.evaluation.queries import EvaluationQueries
-from rag_scripts.retrieval.bm25 import RetrieverBM25
+from evaluation.queries import EvaluationQueries
+from rag_scripts.data_ingestion.vector_storage.bm25 import RetrieverBM25
 from config.user_settings import ChunkingMethods
 from config.config_settings import config_settings
 

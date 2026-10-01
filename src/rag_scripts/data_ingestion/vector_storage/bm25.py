@@ -4,8 +4,8 @@ it matches on terms, not concepts
     as a result, it is usefule for technical literature eg. LoRA
 '''
 
-from rag_scripts.retrieval.tokenizer import Tokenizer
-from rag_scripts.retrieval.evaluation.queries import EvaluationQuery
+from rag_scripts.data_ingestion.embedding_generation.tokenizer import Tokenizer
+from evaluation.queries import EvaluationQuery
 from schemas.ingestion_basemodel import Chunk
 from config.user_settings import ChunkingMethods, TokenizationMethods
 
