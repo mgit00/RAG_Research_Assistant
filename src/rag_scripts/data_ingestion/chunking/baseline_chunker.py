@@ -14,10 +14,14 @@ import logging
 
 from src.config.app_settings import app_settings 
 
+# DONE: used in data_ingestion_driver.py 
+
 class BaselineChunker: 
     '''
     given document, chunk based on text length and overlap 
     ignore sections
+
+    saves chunks in process 
     '''
     def __init__(self) -> None:
         self.logger = logging.getLogger('main_logger') 

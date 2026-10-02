@@ -7,6 +7,7 @@ references UserSettings from settings.py as well
     the endpoint can mutate the settings 
 '''
 
+# [x] add as necessary 
 class UpdateSettings(BaseModel): 
     '''
     new info, which is used to mutate config_settings

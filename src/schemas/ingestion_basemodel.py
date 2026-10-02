@@ -9,6 +9,7 @@ from pydantic import BaseModel , Field
 document_loading 
 '''
 
+# DONE : document ingestion complete 
 class OpenAlexPaper(BaseModel): 
     '''
     can be used in collect.py
@@ -73,6 +74,8 @@ class Chunk(BaseModel):
     # authors: str[list]
     source: str 
 
+
+# TODO: can use another basemodel inheriting from Chunk to track tokenized text 
     
     
 

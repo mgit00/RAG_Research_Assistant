@@ -19,6 +19,7 @@ import json
 from pydantic import validate_call 
 
 
+# DONE : called in data_ingestion_driver
 class Collect: 
     def __init__(self ): 
         self.papers_filepath = FilePaths.METADATA.value+ '/papers.jsonl'

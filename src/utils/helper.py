@@ -2,7 +2,7 @@
 
 
 
-from schemas.ingestion_basemodel import Document
+from src.schemas.ingestion_basemodel import Document
 
 from pathlib import Path 
 import logging 
@@ -10,6 +10,7 @@ import json
 
 logger = logging.getLogger('main_logger')
 
+# [x]
 def save_processed_text(text:str, path_str: str ) -> Path : 
     '''
     saves readable text 

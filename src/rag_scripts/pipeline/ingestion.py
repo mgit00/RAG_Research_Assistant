@@ -16,6 +16,8 @@ from tqdm import tqdm
 import logging 
 from pathlib import Path 
 
+# XXX migrate code over and remove 
+
 class Ingestion: 
     '''
     this class sees through: 

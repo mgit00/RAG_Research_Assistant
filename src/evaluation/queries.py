@@ -1,7 +1,7 @@
 from pydantic import BaseModel, Field
 from enum import Enum 
 
-
+# DONE : can add more examples if wanted 
 class Categories(str, Enum): 
     ''' 
     inhert str to ensure that pydantic works properly 

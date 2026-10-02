@@ -14,6 +14,8 @@ from rank_bm25 import BM25Okapi
 import json 
 from pathlib import Path 
 
+# FIXME: connect to data_ingestion_driver, change how it is initialized 
+
 class RetrieverBM25:
     '''
     creates retriever 

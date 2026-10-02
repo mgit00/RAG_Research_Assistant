@@ -9,7 +9,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from enum import Enum 
 
 
-
+# DONE : reads from env.settings 
 class UserSettings(BaseSettings): 
     '''
     configuration setttings from the user 

@@ -3,7 +3,7 @@ constant types for the model
 ''' 
 
 from enum import Enum 
-
+# [x] may add more as needed
 class FilePaths(str,Enum): # inherit str to make environment string parsing error-free 
     '''
     tracks all the filepaths in an easily accessible way 
@@ -24,3 +24,5 @@ class FilePaths(str,Enum): # inherit str to make environment string parsing erro
     CHUNKS_READABLE = 'data/chunks/readable'
     SECTION_AWARE_CHUNKS = 'data/section_chunks'
     SECTION_AWARE_CHUNKS_READABLE = 'data/section_chunks/readable'
+
+    RETRIEVERS= 'retrievers' 

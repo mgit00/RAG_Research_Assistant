@@ -6,6 +6,7 @@ import re
 from schemas.ingestion_basemodel import Chunk
 from config.user_settings import TokenizationMethods
 
+# FIXME : adjust calls of this class 
 class Tokenizer: 
     '''
     splits text based on tokens 

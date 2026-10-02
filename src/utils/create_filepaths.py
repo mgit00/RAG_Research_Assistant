@@ -6,6 +6,7 @@ from utils.logger import make_logger
 
 import logging 
 
+# DONE: call in main driver 
 def make_filepaths(): 
     '''
     makes all filepaths given in filepaths_enum.py

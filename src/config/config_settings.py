@@ -1,6 +1,6 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-
+# DONE: reads from env 
 '''
 config_settings file 
 reads .env from directory 

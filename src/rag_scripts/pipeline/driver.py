@@ -7,7 +7,7 @@ import logging
 from src.utils.create_filepaths import make_filepaths
 
 
-
+# XXX migrate code over and remove 
 QUERIES= [
             "retrieval augmented generation",
             "large language models",
