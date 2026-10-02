@@ -7,14 +7,6 @@ dont use in other methods, as it may cause circular import issues
 from enum import Enum 
 
 
-# methods 
-from src.rag_scripts.data_ingestion.chunking.baseline_chunker import BaselineChunker
-from src.rag_scripts.data_ingestion.chunking.section_aware_chunker import SectionAwareChunker
-
-from src.rag_scripts.data_ingestion.embedding_generation.tokenizer import Tokenizer
-
-from src.rag_scripts.data_ingestion.vector_storage.bm25 import RetrieverBM25
-
 # TODO: build out retrieval methods   
 
 class ChunkingMethods( Enum): 
@@ -22,8 +14,11 @@ class ChunkingMethods( Enum):
     need str and enum so that serializing state/variable to json file 
     means that the string is saved rather then object description
     '''
-    BASELINE= BaselineChunker
-    SECTION_AWARE= SectionAwareChunker
+    # BASELINE= BaselineChunker
+    # SECTION_AWARE= SectionAwareChunker
+    BASELINE= 'baseline'
+    SECTION_AWARE= 'section_aware'
+    
 
 class TokenizationMethods(Enum): 
     '''
@@ -32,10 +27,12 @@ class TokenizationMethods(Enum):
     so, use staticmethod(), but this can cause issues with pylance in basemodel 
     so it is best to create different tokenizer classes for each type of tokenizer 
     '''
-    SIMPLE= Tokenizer 
+    # SIMPLE= SimpleTokenizer
+    SIMPLE= 'simple'
+    COMPLEX= 'complex' # [ ] complex tokenizer 
 
-class RetrievalMethods( Enum): 
-    BM25= RetrieverBM25
-    DENSE= 'dense'
-    HYBRID= 'hybrid'
-    HYBRID_RERANKER = 'hybrid+reranker' 
+# class RetrievalMethods( Enum): 
+#     BM25= RetrieverBM25
+#     DENSE= 'dense'
+#     HYBRID= 'hybrid'
+#     HYBRID_RERANKER = 'hybrid+reranker' 
