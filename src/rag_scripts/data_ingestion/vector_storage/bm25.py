@@ -9,10 +9,14 @@ it matches on terms, not concepts
 # from src.schemas.ingestion_basemodel import Chunk
 # from config.user_settings import ChunkingMethods, TokenizationMethods
 
+from src.constants.filepaths import FilePaths 
+from src.schemas.retrievers_basemodel import BM25Bundle
+
 import logging
 from rank_bm25 import BM25Okapi
-import json 
+import pickle 
 from pathlib import Path 
+
 
 # FIXME: connect to data_ingestion_driver, change how it is initialized 
 # CALL: should be called only once ??? 
@@ -20,6 +24,8 @@ class RetrieverBM25:
     '''
     creates retriever 
     initialization creates the ranker 
+
+    note there is no dynamic adding to bm25 retriever, so this has to be more carefully managed 
     ''' 
   
     def __init__(self) -> None:
@@ -27,9 +33,55 @@ class RetrieverBM25:
         ranker to be made at initialization 
         '''
         self.logger = logging.getLogger('main_logger')
+        self.filename = f'{FilePaths.RETRIEVERS}/BM25.pkl'
 
-        # # lateint from create_bm25 
-        # self.bm25, self.all_chunks, self.tokenized_texts= self.create_bm25(corpus_path, chunking_method, tokenization_method)
+        self.current_retriever = self.get_init_retriever()
+
+        # [x]: initialize the retriever, ensure it is saved 
+        # [ ]: as batchs of tokenized chunks come in, add them to the retriever<- requires reading and writing back into same file 
+        # [x]: track associated queries along with bundle 
+            # bundle the model, corpus, and queries 
+
+    def get_init_retriever(self)-> BM25Bundle : 
+        ''' creates retriever if needed'''
+        if Path(self.filename).is_file(): 
+            return self.load_retriver() 
+        else: 
+            # create empty retriver 
+            bundle = BM25Bundle(model= BM25Okapi([]), 
+                                tokenized_corpus=[], 
+                                associated_queries=[])
+            # save the empty retriever 
+            self.save_retriever(bundle)
+            return bundle 
+
+    ### helper functions 
+    def save_retriever(self, bundle: BM25Bundle) -> None :
+        with open(self.filename, 'wb') as retriever_file: 
+            pickle.dump(bundle, retriever_file) 
+        return 
+
+    def load_retriver(self) -> BM25Bundle: 
+        with open(self.filename, 'rb') as retriver_file: 
+            bundle = pickle.load(retriver_file)
+
+        return bundle  
+
+    
+
+    ### processing functions 
+    def ingestion_reindex(self, new_tokenized_chunks: list[list[str]], new_queries: list[str]) -> None: 
+        '''
+        grabs the existing bm25 retriver and adds data to it 
+        since this is a part of the ingestion phase, the amended/reindexed ranker is resaved each time more data is added in 
+            however, since the saving is being done at each reindexing
+            and there is no other scipt which will be interacting with the ranker
+            there is no chance of the file being out of sync with current state of 
+        '''
+        bundle = self.load_retriver()
+
+        new_ranker = BM25Okapi(bundle.tokenized_corpus + new_tokenized_chunks)
+
 
     def create_bm25(self, tokenized_chunks: list[list[str]]) -> BM25Okapi: 
         # FIXME: how to add sets of toeknized chunks to existing ranker st. db grows 

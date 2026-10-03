@@ -26,8 +26,8 @@ import logging
 from pathlib import Path 
 from collections import defaultdict
 
-# TODO: retriever portion has to be done 
-# CALL: give list of queries
+# CALL: give list of queries, it will processes and add to retrievers 
+# TODO: add only the ones which havent already been ingested
 
 class DataIngestionProcess: 
     '''
@@ -65,30 +65,35 @@ class DataIngestionProcess:
         driver for ingestion 
         if the paper cannot be ingested properly, place metadata in dead letter queue
         '''
-       
+        # collect and extract fulltext of papers 
         documents = self.collect_to_fulltext(queries)
         if not documents: 
             self.logger.debug(f'no proper documents for {queries}')
             return 
 
-        '''
-        now, full text has to be processed 
-        processing can be different for each kind of reciver 
-            however, they have common steps of chunking: baseline, section aware 
-            and tokenization: simple, OTHERS tbd 
-
-        for each chunking, do each tokenization
-            how to track this easily??? 
-            past was very good, but hard to read and understand 
-            want more inuitive 
-        '''
         # chunked tokenization list for all documents, containing diff chunking and tokenize methods 
         split_documents = self.splittext(documents)
 
         # create retrievers 
-        
-        
 
+
+        
+    ### retriver creation 
+    def retriever_creation(self, tokenized_chunks: list[list[str]], chunking_method: ChunkingMethods, tokenization_method: TokenizationMethods) -> None: 
+        ''' 
+        creates every retriever specified 
+        '''
+
+        path = Path(FilePaths.RETRIEVERS)
+        new = f'{path}/{}'
+        # TODO: work on retriever creation 
+
+        for retrival_method in RetrievalMethods: 
+        pass 
+
+
+
+    ### chunking and tokenization 
     def splittext(self, documents: list[Document])-> dict[tuple[ChunkingMethods, TokenizationMethods], list[list[str]]]: # list of tokenized chunks text 
         ''' 
         chunk and tokenize texts 
@@ -138,100 +143,6 @@ class DataIngestionProcess:
         return tokenized
    
    
-    ### retriver creation 
-    def retriever_creation(self, tokenized_chunks: list[list[str]], chunking_method: ChunkingMethods, tokenization_method: TokenizationMethods) -> None: 
-        ''' 
-        this creates the retriever given INFO 
-
-        the info is bundled in such a way that it is easy to create retrivers with different configurations including 
-            different chunking, tokenization, and retrieval architectures 
-        the info contains: tokenizer, chunks specs
-            full retriever specs (ChunkingMethods, TokenizationMethods, RetrieverMethods )
-        '''
-
-        path = Path(FilePaths.RETRIEVERS)
-        new = f'{path}/{}'
-
-        for retrival_method in RetrievalMethods: 
-        pass 
-   
-   ######## 
-
-
-
-
-    #     # there are documents to be processed and placed into retrieval architecture/db 
-    #     all_processed_tokenized_chunks =self.fulltext_to_splittext(documents)
-
-    #     # pass the variously chunked and tokenized text set to retriever creation 
-    #     for method_specification, tokenized_chunk_list in all_processed_tokenized_chunks.items(): 
-    #         self.retriever_creation(tokenized_chunks=tokenized_chunk_list,
-    #                                 chunking_method = method_specification[0], 
-    #                                 tokenization_method= method_specification[1] )
-
-
-    #         self.logger.debug('chunking done for document')
-
-    # ### retriver creation 
-    # @validate_call
-    # def retriever_creation(self, tokenized_chunks: list[list[str]], chunking_method: ChunkingMethods, tokenization_method: TokenizationMethods) -> None: 
-    #     ''' 
-    #     this creates the retriever given INFO 
-
-    #     the info is bundled in such a way that it is easy to create retrivers with different configurations including 
-    #         different chunking, tokenization, and retrieval architectures 
-    #     the info contains: tokenizer, chunks specs
-    #         full retriever specs (ChunkingMethods, TokenizationMethods, RetrieverMethods )
-    #     '''
-
-    #     path = Path(FilePaths.RETRIEVERS)
-    #     new = f'{path}/{}'
-
-    #     for retrival_method in RetrievalMethods: 
-    #     pass 
-
-    # ### chunking and tokenizing 
-    # @validate_call
-    # def fulltext_to_splittext(self, documents: list[Document]) -> dict[tuple[ChunkingMethods, TokenizationMethods], list[list[str]]] : 
-    #     '''
-    #     takes in all documents and transforms them with the permuations of chunkers and tokenizers 
-    #         gives back set of lists of tokenized_chunks 
-    #         number of lists is n chunking methods * n tokenization methods 
-    #         key = a chunking method, a tokenizatoin method 
-    #         value = list of tokenized chunks 
-    #     '''
-    #     # clear tracker 
-    #     self.permuation_tracker= defaultdict(list)
-        
-    #     for document in documents: 
-    #         self.chunk_tokenize_text(document)
-
-    #     return self.permuation_tracker
-
-    
-    # def chunk_tokenize_text(self, document: Document) -> None: 
-    #     '''
-    #     this chunks and tokenized in all the ways specified by the enum classes 
-        
-    #     the resulting tokenized_text is saved in the global permuation tracker
-    #         this is to be used by the retriver creation process later on 
-        
-    #     split full text into decomposed text 
-    #         chunking = split on meaningful structures 
-    #         tokenization = split on smallest unit for retriever
-    #     '''
-    #     for chunking_method in ChunkingMethods: 
-    #         text_chunked= chunking_method.value().driver(document)
-
-    #         for chunk in text_chunked: 
-    #             for tokenizer_method in TokenizationMethods: 
-    #                 tokenized_chunk= tokenizer_method.value().tokenize(chunk.text_chunk) 
-
-    #                 # add text to global tracker now 
-    #                 self.permuation_tracker[(chunking_method, tokenizer_method)].append( tokenized_chunk) 
-
-    #     return 
-
 
     ### collecting to processed full text 
     def collect_to_fulltext(self, queries:list[str]) -> list[Document] | None : 
@@ -254,6 +165,8 @@ class DataIngestionProcess:
                 # add this to dead letter queue 
                 self.dead_letter_queue(paper)
                 continue  
+            else: 
+                self.completely_processed_papers(paper)
             self.logger.info(f'{paper.paper_id} is successfully downloaded and processsed to {document.directory_processed_pdf}')
 
             documents.append(document)
@@ -272,8 +185,6 @@ class DataIngestionProcess:
         paper metadata added to corpus dictionary
         enables to track all processed papers 
         '''
-        # TODO: connect to finished paper processing in driver of this class 
-
         append_json_dict(info = paper.model_dump(), path = Path(FilePaths.METADATA + '/corpus_dictionary.jsonl'))
         self.logger.info(f'{paper.paper_id} fully ingested, placed into corpus dictionary')
         return 

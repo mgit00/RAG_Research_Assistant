@@ -3,6 +3,9 @@ from fastapi import FastAPI
 from src.config.app_settings import app_settings 
 from src.schemas.payload import UpdateSettings
 
+# TODO: add lifecycle for api app 
+
+
 # calling from terminal is filepath: FastAPI app name --> uvicorn app.api:app 
 app = FastAPI(
     title = 'RAG for Research', 

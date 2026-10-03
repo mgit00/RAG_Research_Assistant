@@ -18,7 +18,7 @@ class ChunkingMethods( Enum):
     # SECTION_AWARE= SectionAwareChunker
     BASELINE= 'baseline'
     SECTION_AWARE= 'section_aware'
-    
+
 
 class TokenizationMethods(Enum): 
     '''
@@ -31,8 +31,8 @@ class TokenizationMethods(Enum):
     SIMPLE= 'simple'
     COMPLEX= 'complex' # [ ] complex tokenizer 
 
-# class RetrievalMethods( Enum): 
-#     BM25= RetrieverBM25
-#     DENSE= 'dense'
-#     HYBRID= 'hybrid'
-#     HYBRID_RERANKER = 'hybrid+reranker' 
+class RetrievalMethods( Enum): 
+    BM25= 'bm25'
+    DENSE= 'dense'
+    HYBRID= 'hybrid'
+    HYBRID_RERANKER = 'hybrid+reranker' 

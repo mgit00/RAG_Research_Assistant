@@ -1,3 +1,19 @@
+
+'''
+basemodel used in retriver 
+'''
+
+from pydantic import BaseModel
+from rank_bm25 import BM25Okapi
+
+class BM25Bundle(BaseModel): 
+    model: BM25Okapi
+    tokenized_corpus: list[list[str]]
+    associated_queries: list[str]
+
+
+
+
 # '''
 # basemodel used for retrieval code
 # '''

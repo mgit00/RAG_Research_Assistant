@@ -3,6 +3,19 @@ from enum import Enum
 from src.rag_scripts.data_ingestion.chunking.baseline_chunker import BaselineChunker
 from src.rag_scripts.data_ingestion.chunking.section_aware_chunker import SectionAwareChunker
 
+# FIXME: figure out how to optimize retriever for ingestoin 
+'''
+bm25 ranker how to ensure that disk object stays in sync with code 
+    can read and write at every reindexing step but this is very computationally expensive 
+    better to read from disk at start up 
+    and save to disk at the end of the code 
+
+    this requires pipeline adjustment 
+resaving to disk 
+'''
+
+
+
 # XXX delete 
 class ChunkingMethods( Enum): 
     '''

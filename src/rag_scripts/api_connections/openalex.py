@@ -5,7 +5,7 @@ responds with search results for query
 from src.config.app_settings import app_settings
 import requests 
 
-
+# DONE: used for data_ingestion from collect 
 class OpenAlexAPI: 
     @staticmethod
     def search_papers(query: str ):
