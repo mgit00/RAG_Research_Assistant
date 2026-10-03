@@ -35,7 +35,7 @@ class RetrieverBM25:
         self.logger = logging.getLogger('main_logger')
         self.filename = f'{FilePaths.RETRIEVERS}/BM25.pkl'
 
-        self.current_retriever = self.get_init_retriever()
+        self.current_retriever = self.get_init_retriever() # grabs retriver in disk when initialized 
 
         # [x]: initialize the retriever, ensure it is saved 
         # [ ]: as batchs of tokenized chunks come in, add them to the retriever<- requires reading and writing back into same file 

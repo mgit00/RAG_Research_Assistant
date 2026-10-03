@@ -4,6 +4,7 @@ from src.config.app_settings import app_settings
 from src.schemas.payload import UpdateSettings
 
 # TODO: add lifecycle for api app 
+# TODO: add command to update corpus 
 
 
 # calling from terminal is filepath: FastAPI app name --> uvicorn app.api:app 
@@ -50,8 +51,16 @@ def set_model_settings(payload :UpdateSettings):
         
     return get_model_settings()
 
+@app.post('/ingestion/update_corpus')
+def ingestion_update_corpus(queries: list[str]): 
+    '''
+    this is used for the ingestion part of the rag model 
+    normally, the rag retrivers will be periodically updated with new data
+        # TODO: periodically update corpus 
+    but i want the user to be able to manually force this update with their own queries 
+        # TODO: ? excess functionality? eventually phase this st. the updates are done with the queries in memory'''
 
-
+    
 
 # --- 
 
