@@ -29,12 +29,12 @@ class AppDriver:
         pass
 
     def driver(self): 
-        # [x] load logger 
+        # TODO load logger 
         make_logger()
         logger = logging.getLogger('main_logger')
         logger.debug('driver code started, logger created')
 
-        # [x] create filepaths 
+        # TODO create filepaths 
         make_filepaths()
         logger.debug('filepaths created')
 

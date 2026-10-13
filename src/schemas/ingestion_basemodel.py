@@ -9,7 +9,7 @@ from pydantic import BaseModel , Field
 document_loading 
 '''
 
-# DONE : document ingestion complete 
+# [x] : document ingestion complete 
 class OpenAlexPaper(BaseModel): 
     '''
     can be used in collect.py

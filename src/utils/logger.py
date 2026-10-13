@@ -1,7 +1,7 @@
 import logging 
 import pytest 
 
-# DONE: call in main driver 
+# [x]: call in main driver 
 def make_logger() -> logging.Logger: 
     '''
     creates logger 

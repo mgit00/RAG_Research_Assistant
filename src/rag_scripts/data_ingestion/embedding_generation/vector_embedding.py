@@ -2,7 +2,7 @@ from pathlib import Path
 
 from config.user_settings import FilePaths
 
-# XXX: uncessary?
+# [ ]: uncessary?
 for p in list(Path(FilePaths.PROCESSED_PDFS.value).glob('*.jsonl')): 
     print(p)
 

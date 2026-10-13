@@ -1,10 +1,14 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from typing import Literal
+from pydantic import Field
 
-# DONE: reads from env 
 '''
 config_settings file 
 reads .env from directory 
 '''
+
+# DONE 
+
 class ConfigSettings(BaseSettings): 
     '''
     configuration settings from the env 
@@ -26,8 +30,10 @@ class ConfigSettings(BaseSettings):
     embedding_model_name: str = "sentence-transformers/all-MiniLM-L6-v2"
 
     # fastapi 
+    host: Literal[ "127.0.0.1", "0.0.0.0" ] = Field( 
+        default = "127.0.0.1", 
+        description= ' options are localhost or the any address')
     port: int = 8000 
-
 
 
 
@@ -57,7 +63,7 @@ class ConfigSettings(BaseSettings):
 
 
 #---- 
-# config_settings= ConfigSettings() # make instance, can be called from other files 
+config_settings= ConfigSettings() # make instance, can be called from other files 
 
-# python -m src.config 
-# print(config_settings)
+# python -m src.config.config_settings
+print(config_settings)

@@ -16,7 +16,7 @@ resaving to disk
 
 
 
-# XXX delete 
+# [ ] delete 
 class ChunkingMethods( Enum): 
     '''
     need str and enum so that serializing state/variable to json file 

@@ -10,7 +10,7 @@ import json
 
 logger = logging.getLogger('main_logger')
 
-# [x]
+# TODO: here 
 def save_processed_text(text:str, path_str: str ) -> Path : 
     '''
     saves readable text 

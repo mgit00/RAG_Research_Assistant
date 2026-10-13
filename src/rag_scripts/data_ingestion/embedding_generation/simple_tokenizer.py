@@ -5,7 +5,7 @@ contains tokenizer methods
 import re 
 from schemas.ingestion_basemodel import Chunk
 
-# DONE: used in data_ingestion_driver.py
+# [x]: used in data_ingestion_driver.py
 class SimpleTokenizer: 
     '''
     splits text based on tokens 

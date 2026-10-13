@@ -22,7 +22,7 @@ class BM25Bundle(BaseModel):
 
 # from pydantic import BaseModel
 
-# # [x] add basemodels if needed 
+# # TODO add basemodels if needed 
 # # CALL: called by data_ingestion_driver 
 
 # class RetrieverSpecs(BaseModel): 
@@ -39,4 +39,4 @@ class BM25Bundle(BaseModel):
 
 #     chunk: Chunk 
 
-# XXX: delete 
+# [ ]: delete 

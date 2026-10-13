@@ -6,8 +6,9 @@ from src.config.user_settings import UserSettings
 
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
+# FIXME: removed from use 
 
-# DONE: binds config and user settigns 
+# [x]: binds config and user settigns 
 class AppSettings: 
     '''
     unifies the config and user settings 

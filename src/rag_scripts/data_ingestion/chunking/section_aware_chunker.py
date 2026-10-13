@@ -12,7 +12,7 @@ import re
 this deals with making section aware chunking 
 '''
 
-# DONE: used in data_ingestion_driver.py 
+# NOTE : used in data_ingestion_driver.py 
 
 class SectionAwareChunker: 
     '''

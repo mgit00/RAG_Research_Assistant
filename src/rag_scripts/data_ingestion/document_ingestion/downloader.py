@@ -10,7 +10,7 @@ import requests
 from pydantic import validate_call 
 import logging
 
-# DONE: used in document_ingestion_driver 
+# [x]: used in document_ingestion_driver 
 
 class Downloader:
     '''

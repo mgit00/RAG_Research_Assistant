@@ -14,7 +14,7 @@ import logging
 
 from src.config.app_settings import app_settings 
 
-# DONE: used in data_ingestion_driver.py 
+# [x]: used in data_ingestion_driver.py 
 
 class BaselineChunker: 
     '''
