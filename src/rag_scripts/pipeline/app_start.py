@@ -1,0 +1,66 @@
+
+
+'''
+this inherits from the abstract base class to create a base driver for the application 
+'''
+
+from src.rag_scripts.pipeline.abc_driver import ABCDriver
+
+
+from src.utils.create_filepaths import make_filepaths
+
+from src.config.config_settings import config_settings
+from src.config.rag_settings import rag_settings
+
+
+import logging 
+import uvicorn
+
+class AppStart(ABCDriver): 
+    ''' 
+    contains inheriting logger, makes files, api spin up code 
+    '''
+    # init is inherted, logger comes along with it 
+
+    def run_driver(self) -> None:
+        '''
+        spins up the start of the application 
+        logger is already made 
+        '''
+        # .env and .env.settings are already read in 
+        self.logger.info(f'.env files read into config and rag settings: \n username is {config_settings.user_name}, chunk size is {rag_settings.chunk_size}')
+
+        # make filepaths 
+        make_filepaths()
+
+        # spin up api connection 
+        # self.api_spinup()
+        # FIXME add the api.py endpoint 
+
+
+
+    def api_spinup(self) -> None: 
+        '''
+        create the endpoint that the user can use to interact with the application
+        careful with calling this function 
+        uvicorn.run() is a blocking call, code pauses here forever until the server stops
+            running other background things while the server runs is not possible unless threading is used 
+            FIXME learn more about threading.Thread or multiprocessing.Process 
+
+        # TODO: when it comes to dockerization, use CMD ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"] 
+        '''
+        self.logger.info(f'using fastapi host {config_settings.host} at port {config_settings.port} ')
+
+        uvicorn.run(
+            'src.rag_scripts.api_connections.api:app', # NOTE: this format requires that this file be called from src. ... as py module 
+            host = config_settings.host, 
+            port = config_settings.port, 
+            reload = False 
+        )
+
+    # TODO: figure out connection to ingestion driver 
+
+
+
+# d= AppStart().run_driver()
+# python -m src.rag_scripts.pipeline.app_start

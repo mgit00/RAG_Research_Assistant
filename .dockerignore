@@ -1,2 +1,7 @@
 # mine 
-*.env  
+*.env 
+*.env.settings
+*.env.example
+#  don't include .env files in image
+# put vars dynamically using a runtime command or docker-compose.yml
+# TODO: what else shoud be ignored???

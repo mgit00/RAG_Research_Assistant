@@ -93,7 +93,7 @@ class IngestionDriver:
         self.downloader = Downloader()
         self.parser = Parser()
         self.quality = Quality()
-
+ 
     def get_papers
     # TODO: save the procesed paper - doc ingestion driver 
     @validate_call
