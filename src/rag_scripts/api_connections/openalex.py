@@ -2,7 +2,8 @@
 this file connects to openalex api 
 responds with search results for query 
 '''
-from src.config.app_settings import app_settings
+from src.config.rag_settings import rag_settings
+from src.config.config_settings import config_settings
 import requests 
 
 # [x]: used for data_ingestion from collect 
@@ -17,10 +18,10 @@ class OpenAlexAPI:
             - results contains paper info 
         '''
        
-        per_page = app_settings.user_settings.response_count 
+        per_page = rag_settings.response_count 
 
         params = {
-            "api_key": app_settings.config_settings.openalex_api_key, # API_KEY = os.getenv("OPENALEX_API_KEY")
+            "api_key": config_settings.openalex_api_key, # API_KEY = os.getenv("OPENALEX_API_KEY")
             "search": query, # "search.semantic": query
             "per_page": per_page,
             "filter": "open_access.is_oa:true,has_content.pdf:true", # filter to content so that there is existing pdf guanteed 
@@ -28,7 +29,7 @@ class OpenAlexAPI:
                 # or can explicitly switch to relevance sorting instead 
         }
 
-        response = requests.get(app_settings.config_settings.openalex_api_url, params=params, timeout=10) # timeout= 30 
+        response = requests.get(config_settings.openalex_api_url, params=params, timeout=10) # timeout= 30 
         response.raise_for_status()
 
         return response.json()

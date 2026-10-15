@@ -34,7 +34,7 @@ class PaperDB:
         if self.connection: 
             return 
         # connection doesn't exist, so create it 
-        self.connection = sqlite3.connect(FilePaths.SEEN_PAPERS)
+        self.connection = sqlite3.connect(f'{FilePaths.SEEN_PAPERS}/seen_papers.db')
         return 
 
     def close_db(self): 
@@ -150,7 +150,6 @@ class PaperDB:
             # can also do HERE paper_id = :paper_id for matching with dict format cursor.execute(..., {"paper_id": target_id})
         cursor.execute(selecting_paper_id, (given_paper_id, )) # convert to tuple 
         selected = cursor.fetchone() # fetch one to save processing time
-        print(selected)
 
         cursor.close()
         return selected # example form (2, 'example_paper_id_1', 'successful', 'url 1', '12345', 2000, 12)

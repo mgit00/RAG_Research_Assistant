@@ -18,8 +18,8 @@ class FilePaths(str,Enum): # inherit str to make environment string parsing erro
     METADATA= 'data/metadata'
     RAW_PDFS= 'data/raw'
 
-    DEAD_LETTER_QUEUE= 'data/dead_letter_queue'
-    SEEN_PAPERS= 'data/metadata/seen_papers.db'
+    # DEAD_LETTER_QUEUE= 'data/dead_letter_queue'
+    SEEN_PAPERS= 'data/metadata' # /seen_papers.db, just make the file here 
 
     PROCESSED_PDFS = 'data/processed'
     PROCESSED_PDFS_READABLE= 'data/processed/readable'

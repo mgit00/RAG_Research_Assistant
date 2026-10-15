@@ -66,4 +66,3 @@ class ConfigSettings(BaseSettings):
 config_settings= ConfigSettings() # make instance, can be called from other files 
 
 # python -m src.config.config_settings
-print(config_settings)

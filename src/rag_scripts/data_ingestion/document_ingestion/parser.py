@@ -1,7 +1,7 @@
 '''
 this parses and extracts text from the downloaded pdf 
 ''' 
-from src.config.app_settings import app_settings
+from src.config.config_settings import config_settings
 from src.schemas.ingestion_basemodel import ParsedText
 from src.constants.filepaths import FilePaths
 
@@ -100,7 +100,7 @@ class Parser:
         '''
         either unlink or write over raw pdf file with 0s and 1s 
         '''
-        if app_settings.config_settings.secure_ingestion: 
+        if config_settings.secure_ingestion: 
             try: 
                 size = filepath.stat().st_size 
 

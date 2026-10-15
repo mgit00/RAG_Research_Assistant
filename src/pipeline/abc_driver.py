@@ -14,8 +14,14 @@ from src.utils.logger import make_logger
 
 class ABCDriver(ABC): 
     # all drivers share the logger, can init here 
+    # if this is done in init, then the function is called again with super()
+    # if super() is not used in init, then the self.logger is lost to subclass 
+    # then, the only option is to not have init function in subclass, which is not ideal 
+    # run function here outside of init 
+
+    make_logger()
+    
     def __init__(self) : # TODO: can add *kwargs???
-        make_logger()
         self.logger = logging.getLogger('main_logger')
 
     @abstractmethod

@@ -4,7 +4,7 @@
 this inherits from the abstract base class to create a base driver for the application 
 '''
 
-from pipeline.abc_driver import ABCDriver
+from src.pipeline.abc_driver import ABCDriver
 
 
 from src.utils.create_filepaths import make_filepaths
@@ -12,6 +12,7 @@ from src.utils.create_filepaths import make_filepaths
 from src.config.config_settings import config_settings
 from src.config.rag_settings import rag_settings
 
+from src.pipeline.ingestion import Ingestion
 
 import logging 
 import uvicorn
@@ -20,7 +21,8 @@ class AppStart(ABCDriver):
     ''' 
     contains inheriting logger, makes files, api spin up code 
     '''
-    # init is inherted, logger comes along with it 
+    # init is inherted, logger comes along with it, no need to override init here
+        # if choosing to override, use super() to get ahold of self.logger 
 
     def run_driver(self) -> None:
         '''
@@ -59,8 +61,33 @@ class AppStart(ABCDriver):
         )
 
     # TODO: figure out connection to ingestion driver 
+    def ingestion_phase(self, queries: list[str]): 
+        ingestion = Ingestion(queries)
+
+        temp = ingestion.run_driver()
+        self.logger.info('ingestion phase for queries complete')
+
+        for t in temp: 
+            print(t.paper_id)
+
+        # TODO work on placing documents in chunker 
+
+        
 
 
+QUERIES= [
+            "retrieval augmented generation",
+            "large language models",
+            # "transformers",
+            # "text embeddings",
+            # "vector databases",
+            # "LLM agents",
+            # "RAG evaluation",
+        ]
+ap= AppStart()
+ap.run_driver()
+ap.api_spinup()
+ap.ingestion_phase(QUERIES)
 
 # d= AppStart().run_driver()
-# python -m src.rag_scripts.pipeline.app_start
+# python -m src.pipeline.app_start

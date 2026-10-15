@@ -29,15 +29,14 @@ class Ingestion(ABCDriver):
     # TODO: more steps to add like chunking, tokenization, and retriver formation 
     '''
     def __init__(self, queries: list[str]) -> None:
+        # NOTE can use super().__init__() here now, fixed reinits logger issue in parent class 
         super().__init__()
-
         self.logger.info('entered the ingestion driver')
-        self.collect = Collect()
 
         self.queries = queries 
 
 
-    def run_driver(self) -> None:
+    def run_driver(self) : # TODO: set -> 
         '''
         ingestion phase is walked through here 
         '''
@@ -49,15 +48,21 @@ class Ingestion(ABCDriver):
         collect = Collect()
         paper_responses = collect.driver(self.queries) 
         collect.write_collected_papers(paper_responses) # save responses to disk at papers.jsonl
-        
+        self.logger.info(f'{len(paper_responses)} collected for queries: {self.queries}')
+
+
         # DONE there is now a list of papers which should be processed 
             # this includes: downloading, parsing, and quality check
             # from this processed, the full text will be extracted 
         documents= self.process_paper_responses(paper_responses)
+        self.logger.info(f'all full text documents extracted out of paper responses from queries set')
 
         # TODO: the full text extracteed documents now have to be chunked
+        # given list of documents, chunk the text 
+        '''
+        '''
 
-        
+        return documents # FIXME         
 
     def process_paper_responses(self, paper_responses: list[OpenAlexPaper]) -> list[Document]: 
         '''
@@ -78,7 +83,7 @@ class Ingestion(ABCDriver):
             # skip processing paper if it is already seen by rag, check if in db 
             seen= pdb.search(paper.paper_id)
             if seen != None: # so that paper has already been seen by rag 
-                self.logger.warning(f'paper {seen[1]} already seen by corpus {seen[2]}')
+                self.logger.warning(f'paper {seen[1]} already seen by corpus, status: {seen[2]}')
                 continue 
 
 
@@ -105,7 +110,8 @@ class Ingestion(ABCDriver):
                     status= 'failed', 
                     url= paper.first_pdf_url, doi= paper.doi, year= paper.year, citation_count=paper.citation_count
                 ))
-            
+
+            self.logger.debug(f'text extracted from {paper.paper_id}')
         # now, all the papers which are not previously inserted into corpus, are put through processing 
         # if possible, the full text is extracted and put into Document object 
         # either way, the success of the text extraction is noted in SeenPapersInfo object 
