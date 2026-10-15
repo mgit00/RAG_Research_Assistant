@@ -1,7 +1,7 @@
 
 import pytest 
 
-from rag_scripts.pipeline.ingestion import Ingestion
+from pipeline.ingestion import Ingestion
 from utils.logger import make_logger
 from src.utils.create_filepaths import make_filepaths
 

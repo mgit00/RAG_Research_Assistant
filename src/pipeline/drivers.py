@@ -9,7 +9,7 @@
 '''
 start with querying openalex 
 '''
-
+# FIXME del file, not needd anymore 
 from src.utils.logger import make_logger 
 from src.utils.create_filepaths import make_filepaths
 

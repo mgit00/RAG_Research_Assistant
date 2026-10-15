@@ -17,6 +17,7 @@ import json
 # [x]: called in data ingestion driver 
 # CALL: driver with OpenAlexPaper, returns Document instance 
 
+# FIXME code moved, should be deleted later 
 class DocumentIngestionDriver: 
     '''
     given OpenAlexPaper instance, it follows pipleine until processed full text is extracted 

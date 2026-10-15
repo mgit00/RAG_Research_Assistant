@@ -4,7 +4,7 @@
 this inherits from the abstract base class to create a base driver for the application 
 '''
 
-from src.rag_scripts.pipeline.abc_driver import ABCDriver
+from pipeline.abc_driver import ABCDriver
 
 
 from src.utils.create_filepaths import make_filepaths

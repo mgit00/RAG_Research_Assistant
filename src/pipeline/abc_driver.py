@@ -19,6 +19,6 @@ class ABCDriver(ABC):
         self.logger = logging.getLogger('main_logger')
 
     @abstractmethod
-    def run_driver(self) -> None: 
+    def run_driver(self) : 
         ''' the inherited class has to make this function''' 
-        pass 
+        pass  

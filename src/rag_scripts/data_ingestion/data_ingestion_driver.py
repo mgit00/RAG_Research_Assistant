@@ -17,7 +17,7 @@ from rag_scripts.data_ingestion.embedding_generation.simple_tokenizer import Sim
 # retriver 
 from rag_scripts.data_ingestion.vector_storage.bm25 import RetrieverBM25
 
-
+# FIXME code moving, should be deleted later. steps until chunking are alreadhy moved 
 
 from src.constants.filepaths import FilePaths
 

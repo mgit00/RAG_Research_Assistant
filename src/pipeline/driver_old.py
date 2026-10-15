@@ -2,10 +2,10 @@
 main driver 
 '''
 from rag_scripts.pipeline.logger import make_logger
-from rag_scripts.pipeline.ingestion import Ingestion
+from pipeline.ingestion import Ingestion
 import logging 
 from src.utils.create_filepaths import make_filepaths
-
+# FIXME delete file, not needed anymore 
 
 # [ ] migrate code over and remove 
 QUERIES= [
