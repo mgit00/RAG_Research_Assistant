@@ -8,6 +8,7 @@ from enum import Enum
 
 
 # TODO: build out retrieval methods   
+# FIXME do this seperately for ease ... 
 
 class ChunkingMethods( Enum): 
     '''
@@ -19,7 +20,7 @@ class ChunkingMethods( Enum):
     BASELINE= 'baseline'
     SECTION_AWARE= 'section_aware'
 
-
+# FIXME do this seperately for ease 
 class TokenizationMethods(Enum): 
     '''
     note: when assigning functions directly, python can sometimes mistake them for enum methods where self is inserted 

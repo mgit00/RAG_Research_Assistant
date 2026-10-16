@@ -8,13 +8,15 @@ best maintained by using sub-drivers within this ingestion driver
 '''
 
 from src.pipeline.abc_driver import ABCDriver
-from src.pipeline.ingestion_subdrivers.get_fulltext import GetFulltext
 
 from src.schemas.db_basemodel import SeenPapersInfo
 from src.schemas.ingestion_basemodel import OpenAlexPaper, Document
 
 from src.rag_scripts.data_ingestion.collect import Collect
+from src.pipeline.ingestion_subdrivers.get_fulltext import GetFulltext
 from src.utils.paper_db import PaperDB
+from src.pipeline.ingestion_subdrivers.split_text import SplitText
+
 
 from tqdm import tqdm 
 
@@ -36,7 +38,7 @@ class Ingestion(ABCDriver):
         self.queries = queries 
 
 
-    def run_driver(self) : # TODO: set -> 
+    def run_driver(self) : # type: ignore[override] # TODO: set -> 
         '''
         ingestion phase is walked through here 
         '''
@@ -51,18 +53,24 @@ class Ingestion(ABCDriver):
         self.logger.info(f'{len(paper_responses)} collected for queries: {self.queries}')
 
 
-        # DONE there is now a list of papers which should be processed 
+        # DONE there is now a list of papers which should be processed to extract full text 
             # this includes: downloading, parsing, and quality check
             # from this processed, the full text will be extracted 
         documents= self.process_paper_responses(paper_responses)
         self.logger.info(f'all full text documents extracted out of paper responses from queries set')
 
-        # TODO: the full text extracteed documents now have to be chunked
-        # given list of documents, chunk the text 
-        '''
-        '''
+        # DONE: split the fulltext based on tokenization and chunking 
+        # NOTE: the distinctions between the documents will fall away by the end of this step 
+        # however, the chunked text saved in disk will contain all metadata 
+        split_text = SplitText(documents)
+        split_text.run_driver() # chunks and tokenizes the full text 
+            # resulting data is kept in class instance 
+            # split_text.baseline_simple = list of tokenized chunks (list of str)
+
+        # TODO: give the retrivers the tokenized chunks 
 
         return documents # FIXME         
+
 
     def process_paper_responses(self, paper_responses: list[OpenAlexPaper]) -> list[Document]: 
         '''

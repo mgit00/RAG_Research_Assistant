@@ -2,7 +2,7 @@
 '''
 baseline chunker to apply to text
 '''
-from src.config.app_settings import app_settings
+from src.config.rag_settings import rag_settings
 
 from src.schemas.ingestion_basemodel import Document, Chunk
 from src.utils.helper import write_json_dict, save_processed_text
@@ -12,7 +12,6 @@ from pydantic import validate_call
 from pathlib import Path 
 import logging 
 
-from src.config.app_settings import app_settings 
 
 # [x]: used in data_ingestion_driver.py 
 
@@ -53,13 +52,12 @@ class BaselineChunker:
                 source = document.source
             )
 
-            chunk_list.append(chunk_instance)
+            chunk_list.append(chunk_instance) 
 
         self.save_chunks(chunk_list)
         self.logger.info(f'{len(chunks)} chunks made and saved for {document.paper_id}')
 
-        return chunk_list 
-
+        return chunk_list
 
     def save_chunks(self, chunks: list[Chunk], path: str= FilePaths.CHUNKS, 
                     readable_path: str = FilePaths.CHUNKS_READABLE) -> None: 
@@ -85,8 +83,8 @@ class BaselineChunker:
         chunk_size measured in words, not tokens 
             same for overlap 
         ''' 
-        chunk_size = app_settings.user_settings.chunk_size 
-        overlap = app_settings.user_settings.chunk_overlap
+        chunk_size = rag_settings.chunk_size 
+        overlap = rag_settings.chunk_overlap
 
 
         words = text.split() # split text on whitespace, removes empty strings 

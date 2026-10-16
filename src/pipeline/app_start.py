@@ -60,9 +60,10 @@ class AppStart(ABCDriver):
             reload = False 
         )
 
+
     # TODO: figure out connection to ingestion driver 
     def ingestion_phase(self, queries: list[str]): 
-        ingestion = Ingestion(queries)
+        ingestion = Ingestion(queries) # give queries to get retriver updated 
 
         temp = ingestion.run_driver()
         self.logger.info('ingestion phase for queries complete')
@@ -73,7 +74,9 @@ class AppStart(ABCDriver):
         # TODO work on placing documents in chunker 
 
         
-
+    # TODO: retrieval phase 
+    def retrieval_phase(self): 
+        pass 
 
 QUERIES= [
             "retrieval augmented generation",
