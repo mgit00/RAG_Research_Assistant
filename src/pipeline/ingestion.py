@@ -10,15 +10,18 @@ best maintained by using sub-drivers within this ingestion driver
 from src.pipeline.abc_driver import ABCDriver
 
 from src.schemas.db_basemodel import SeenPapersInfo
-from src.schemas.ingestion_basemodel import OpenAlexPaper, Document
+from src.schemas.ingestion_basemodel import OpenAlexPaper, Document, Chunk
 
 from src.rag_scripts.data_ingestion.collect import Collect
 from src.pipeline.ingestion_subdrivers.get_fulltext import GetFulltext
-from src.utils.paper_db import PaperDB
-from src.pipeline.ingestion_subdrivers.split_text import SplitText
+from src.config.data_management import data_manager
+
+from src.rag_scripts.data_ingestion.chunking.baseline_chunker import BaselineChunker
+from src.rag_scripts.data_ingestion.chunking.section_aware_chunker import SectionAwareChunker
 
 
 from tqdm import tqdm 
+from collections import defaultdict
 
 class Ingestion(ABCDriver): 
     '''
@@ -57,19 +60,70 @@ class Ingestion(ABCDriver):
             # this includes: downloading, parsing, and quality check
             # from this processed, the full text will be extracted 
         documents= self.process_paper_responses(paper_responses)
+        if not documents: 
+            self.logger.info(f'no full text extracted documents, retreivers have no update to be done')
+            return # if there are no extracted texts, exit ingestion
         self.logger.info(f'all full text documents extracted out of paper responses from queries set')
 
-        # DONE: split the fulltext based on tokenization and chunking 
+        # DONE: split the fulltext based on chunking 
         # NOTE: the distinctions between the documents will fall away by the end of this step 
         # however, the chunked text saved in disk will contain all metadata 
-        split_text = SplitText(documents)
-        split_text.run_driver() # chunks and tokenizes the full text 
-            # resulting data is kept in class instance 
-            # split_text.baseline_simple = list of tokenized chunks (list of str)
+        chunks_methods= self.chunk_text(documents)
+        self.logger.info(f'full texts are chunked in various implemented methods')
 
-        # TODO: give the retrivers the tokenized chunks 
+        # # TODO: give the retrivers the batch of tokenized chunks so that they will be updated
+        # retriever_updates = RetrieverUpdates(chunks_methods, self.queries)
+        # retriever_updates.run_driver() # update the retriver corpus 
+        # # get scores 
+        # retriever_scores = retriever_updates.scoring()
 
-        return documents # FIXME         
+        # TODO: update all retrivers copus 
+        self.update_retrievers(chunks_methods['baseline'], chunks_methods['section_aware'])
+        self.logger.info(f'implemented retrievers have been updated with chunked text')
+
+        self.logger.warning(f'ingestion step complete for queries set ')
+
+
+
+    def update_retrievers(self, baseline_chunks: list[Chunk], section_aware_chunks: list[Chunk] ) -> None : 
+        '''
+        given the chunks, the associated retrievers will be updated
+        ''' 
+        # 'baseline', 'section_aware' chunking methods are used
+        # apply these to each of the retriever types implmented 
+            # TODO: current retriever set is bm25 
+
+        # update baseline bm25 
+        data_manager.retrieverbm25_class_baseline_chunking.update_retriever(baseline_chunks, self.queries)
+        # update section aware bm25 
+        data_manager.retrieverbm25_class_section_aware_chunking.update_retriever(baseline_chunks, self.queries)
+
+
+
+
+    def chunk_text(self, documents: list[Document] ) -> dict[str, list[Chunk]]: # return dictionary of chunked text based on method of chunking 
+        '''
+        this chunks the full text 
+        returns dict, example: res['baseline] = list of list of strings 
+        '''
+        res = defaultdict(list)
+
+        # baseline chunker 
+        baseline_chunker = BaselineChunker()
+        # section aware chunker 
+        section_aware_chunker = SectionAwareChunker()
+        # TODO can add more chunking methods 
+
+        for document in tqdm(documents, desc= 'Ingestion Progress: split full text'): 
+            # DONE for each document, chunk with various methods implemented 
+            baseline = baseline_chunker.driver(document) 
+            section_aware = section_aware_chunker.driver(document)
+            # NOTE chunks saved to disk from the chunker.driver() call 
+
+            res['baseline'].extend(baseline)
+            res['section_aware'].extend(section_aware)
+
+        return res 
 
 
     def process_paper_responses(self, paper_responses: list[OpenAlexPaper]) -> list[Document]: 
@@ -82,14 +136,12 @@ class Ingestion(ABCDriver):
         # NOTE the successful or failed tag will be used in the paper_db to track seen papers 
         seen_papers = [] # 
 
-        # open and get db table 
-        pdb = PaperDB()
-        pdb.open_db()
-        pdb.get_table()
-            
-        for paper in tqdm(paper_responses, desc= 'Ingestion Progress'): 
+        # opening and getting db table is done in app_start with data_management.py 
+
+        for paper in tqdm(paper_responses, desc= 'Ingestion Progress: extract full text'): 
             # skip processing paper if it is already seen by rag, check if in db 
-            seen= pdb.search(paper.paper_id)
+            seen = data_manager.paperdb_class.search(paper.paper_id)
+
             if seen != None: # so that paper has already been seen by rag 
                 self.logger.warning(f'paper {seen[1]} already seen by corpus, status: {seen[2]}')
                 continue 
@@ -126,10 +178,8 @@ class Ingestion(ABCDriver):
         # update db with this info, and continue onto Document chunking phase 
 
         # update db with currently seen papers
-        pdb.batch_insert_papers(seen_papers)
+        data_manager.paperdb_class.batch_insert_papers(seen_papers)
 
-        # close db to free up memory 
-        pdb.close_db()
         return full_texts
 
 

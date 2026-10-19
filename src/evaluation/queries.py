@@ -60,25 +60,31 @@ class EvaluationQueries:
         these chunking methods give different chunks, so the goal of evaluation is based on guessing the right paper 
             rather than different chunks of different chunking mechanisms  
     '''
-    # @staticmethod
-    # def load_queries() -> list[EvaluationQuery]:
-    #     # return list of queries 
-    #     for i in range()
 
-    eq25= EvaluationQuery(
-        id= 25, 
+    @classmethod
+    def load_queries(cls) -> dict[str, EvaluationQuery]:
+        # cls allows to access class var itself 
+        res = {}
+        for name, object in vars(cls).items(): 
+            if isinstance(object, EvaluationQuery): 
+                res[name] = object
+        return res 
+
+    
+    eq26= EvaluationQuery(
+        id= 26, 
         query = 'how does multihop QA differ in performance to ASQA?', 
         category=Categories.COMPARE, # can also use .factual 
         difficulty = Difficulty.HARD, 
-        relevant_paper= ['W4389519118'],
+        relevant_paper= ['https://openalex.org/W4389519118'],
     )
 
-    eq24= EvaluationQuery(
-        id= 24, 
+    eq25= EvaluationQuery(
+        id= 25, 
         query = 'what is open domain summerization?', 
         category=Categories.FACT, # can also use .factual 
         difficulty = Difficulty.EASY, 
-        relevant_paper= ['W4389519118'],
+        relevant_paper= ['https://openalex.org/W4389519118'],
     )
 
     eq24= EvaluationQuery(
@@ -86,7 +92,7 @@ class EvaluationQueries:
         query = 'how do humans differ from LMs when creating content?', 
         category=Categories.COMPARE, # can also use .factual 
         difficulty = Difficulty.MEDIUM, 
-        relevant_paper= ['W4389519118'],
+        relevant_paper= ['https://openalex.org/W4389519118'],
         note= 'use the same term LM, but reverse the sentence/paragraph structure '
     )
     
@@ -95,7 +101,7 @@ class EvaluationQueries:
         query = 'what is flare?', 
         category=Categories.FACT, # can also use .factual 
         difficulty = Difficulty.EASY, 
-        relevant_paper= ['W4389519118'],
+        relevant_paper= ['https://openalex.org/W4389519118'],
     )
 
     eq22= EvaluationQuery(
@@ -103,7 +109,7 @@ class EvaluationQueries:
         query = 'how do you improve LLMs answering medical questions?', 
         category=Categories.CONCEPT, # can also use .factual 
         difficulty = Difficulty.MEDIUM, 
-        relevant_paper= ['W4384071683'],
+        relevant_paper= ['https://openalex.org/W4384071683'],
     )
 
     eq21= EvaluationQuery(
@@ -111,7 +117,7 @@ class EvaluationQueries:
         query = 'what is self consitency?', 
         category=Categories.FACT, # can also use .factual 
         difficulty = Difficulty.HARD, 
-        relevant_paper= ['W4384071683'],
+        relevant_paper= ['https://openalex.org/W4384071683'],
         note= 'there is not an explicit definition in the text, so this information has to be pieced together and inferred'
     )
 
@@ -120,7 +126,7 @@ class EvaluationQueries:
         query = 'explain the difference between pubmedgpt and flan-palm on the medQA?', 
         category=Categories.COMPARE, # can also use .factual 
         difficulty = Difficulty.EASY, 
-        relevant_paper= ['W4384071683'],
+        relevant_paper= ['https://openalex.org/W4384071683'],
     )
 
     eq19= EvaluationQuery(
@@ -128,7 +134,7 @@ class EvaluationQueries:
         query = 'what are general practices of industrial level LLMs?', 
         category=Categories.CONCEPT, # can also use .factual 
         difficulty = Difficulty.HARD, 
-        relevant_paper= ['W4362515116'],
+        relevant_paper= ['https://openalex.org/W4362515116'],
     )
 
     eq18= EvaluationQuery(
@@ -136,7 +142,7 @@ class EvaluationQueries:
         query = 'what is an attention sink?', 
         category=Categories.FACT, # can also use .factual 
         difficulty = Difficulty.EASY, 
-        relevant_paper= ['W4362515116'],
+        relevant_paper= ['https://openalex.org/W4362515116'],
     )
 
     eq17= EvaluationQuery(
@@ -144,7 +150,7 @@ class EvaluationQueries:
         query = 'what is the difference between sparse attention and attention grouping?', 
         category=Categories.CONCEPT, # can also use .factual 
         difficulty = Difficulty.HARD, 
-        relevant_paper= ['W4362515116'],
+        relevant_paper= ['https://openalex.org/W4362515116'],
     )
 
     eq16= EvaluationQuery(
@@ -152,7 +158,7 @@ class EvaluationQueries:
         query = 'what are the data preprocessing steps?', 
         category=Categories.FACT, # can also use .factual 
         difficulty = Difficulty.MEDIUM, 
-        relevant_paper= ['W4362515116'],
+        relevant_paper= ['https://openalex.org/W4362515116'],
         note= 'targets 1 section entirely'
     )
 
@@ -161,7 +167,7 @@ class EvaluationQueries:
         query = 'how much does llama allocate its tokens to mathematical resoning?', 
         category=Categories.FACT, # can also use .factual 
         difficulty = Difficulty.EASY, 
-        relevant_paper= ['W4362515116'],
+        relevant_paper= ['https://openalex.org/W4362515116'],
     )
 
     eq14= EvaluationQuery(
@@ -169,7 +175,7 @@ class EvaluationQueries:
         query = 'how do modern language models differ from older models?', 
         category=Categories.CONCEPT, # can also use .factual 
         difficulty = Difficulty.MEDIUM, 
-        relevant_paper= ['W4362515116'],
+        relevant_paper= ['https://openalex.org/W4362515116'],
     )
 
     eq13= EvaluationQuery(
@@ -177,7 +183,7 @@ class EvaluationQueries:
         query = 'what is the difference between convolution neural nets and transfomers?', 
         category=Categories.COMPARE, # can also use .factual 
         difficulty = Difficulty.EASY, 
-        relevant_paper= ['W4362515116'], 
+        relevant_paper= ['https://openalex.org/W4362515116'], 
     ) 
 
     eq12= EvaluationQuery(
@@ -185,7 +191,7 @@ class EvaluationQueries:
         query = 'what are the drawbacks to chatpgt usage?', 
         category=Categories.CONCEPT, # can also use .factual 
         difficulty = Difficulty.HARD, 
-        relevant_paper= ['W4323655724'], 
+        relevant_paper= ['https://openalex.org/W4323655724'], 
         note= 'tests high concept understanding'
     ) 
 
@@ -194,7 +200,7 @@ class EvaluationQueries:
         query = 'which city banned large language models?', 
         category=Categories.FACT, # can also use .factual 
         difficulty = Difficulty.HARD, 
-        relevant_paper= ['W4323655724'], 
+        relevant_paper= ['https://openalex.org/W4323655724'], 
         note= 'same as 10, but wht using differnt unused term - tests conceptual understanding  '
     ) 
 
@@ -204,7 +210,7 @@ class EvaluationQueries:
         query = 'which city banned chatgpt?', 
         category=Categories.FACT, # can also use .factual 
         difficulty = Difficulty.EASY, 
-        relevant_paper= ['W4323655724'], 
+        relevant_paper= ['https://openalex.org/W4323655724'], 
     ) 
 
     eq9= EvaluationQuery(
@@ -212,7 +218,7 @@ class EvaluationQueries:
         query = 'how do you deal with copyright issues?', 
         category=Categories.CONCEPT, # can also use .factual 
         difficulty = Difficulty.EASY, 
-        relevant_paper= ['W4323655724'], 
+        relevant_paper= ['https://openalex.org/W4323655724'], 
     ) 
 
     eq8= EvaluationQuery(
@@ -220,7 +226,7 @@ class EvaluationQueries:
         query = 'how does a learner use llms differently than teachers?', 
         category=Categories.COMPARE, # can also use .factual 
         difficulty = Difficulty.HARD, 
-        relevant_paper= ['W4323655724'], 
+        relevant_paper= ['https://openalex.org/W4323655724'], 
         note= 'similar to 7, but uses term: llms, which isnt directly used in text ' 
     ) 
 
@@ -229,7 +235,7 @@ class EvaluationQueries:
         query = 'how does a learner use large language models differently than teachers?', 
         category=Categories.COMPARE, # can also use .factual 
         difficulty = Difficulty.MEDIUM, 
-        relevant_paper= ['W4323655724'], 
+        relevant_paper= ['https://openalex.org/W4323655724'], 
     ) 
     
     eq6= EvaluationQuery(
@@ -237,7 +243,7 @@ class EvaluationQueries:
         query = 'what can large language models be used for?', 
         category=Categories.CONCEPT, # can also use .factual 
         difficulty = Difficulty.EASY, 
-        relevant_paper= ['W4323655724'], 
+        relevant_paper= ['https://openalex.org/W4323655724'], 
     ) 
     
     eq5= EvaluationQuery(
@@ -245,7 +251,7 @@ class EvaluationQueries:
         query = 'which company made chatgpt?', 
         category=Categories.FACT, # can also use .factual 
         difficulty = Difficulty.MEDIUM, 
-        relevant_paper= ['W4319662928'], 
+        relevant_paper= ['https://openalex.org/W4319662928'], 
     ) 
     
     eq4= EvaluationQuery(
@@ -253,7 +259,7 @@ class EvaluationQueries:
         query = 'where was chatgpt made?', 
         category=Categories.FACT, # can also use .factual 
         difficulty = Difficulty.HARD, 
-        relevant_paper= ['W4319662928'], 
+        relevant_paper= ['https://openalex.org/W4319662928'], 
     )  
     
     eq3= EvaluationQuery(
@@ -261,7 +267,7 @@ class EvaluationQueries:
         query = 'how were questions formatted?', 
         category=Categories.FACT, # can also use .factual 
         difficulty = Difficulty.HARD, 
-        relevant_paper= ['W4319662928'], 
+        relevant_paper= ['https://openalex.org/W4319662928'], 
         )  
 
     eq2= EvaluationQuery(
@@ -269,7 +275,7 @@ class EvaluationQueries:
         query = 'where can chatgpt be used?', 
         category=Categories.CONCEPT, # can also use .factual 
         difficulty = Difficulty.MEDIUM, 
-        relevant_paper= ['W4319662928'], 
+        relevant_paper= ['https://openalex.org/W4319662928'], 
     )   
 
     eq1= EvaluationQuery(
@@ -277,6 +283,6 @@ class EvaluationQueries:
         query = 'how does chatgpt compare with pubmedgpt?', 
         category=Categories.COMPARE, # can also use .factual 
         difficulty = Difficulty.EASY, 
-        relevant_paper= ['W4319662928'], 
+        relevant_paper= ['https://openalex.org/W4319662928'], 
         # relevant_chunks=[] # have to incorporate baseline and section aware, check right paper id first 
     )   

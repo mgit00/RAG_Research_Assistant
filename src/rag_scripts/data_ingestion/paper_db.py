@@ -5,6 +5,28 @@ import logging
 from src.constants.filepaths import FilePaths 
 from src.schemas.db_basemodel import SeenPapersInfo
 
+# TODO: integrate with the code lifecycle manager 
+'''
+manger start up calls
+    open df 
+    get table 
+
+passes to working code 
+    do batch update 
+    do searches 
+
+manager close up 
+
+keep PaperDB reference in mind to maintain the in memory self.connection 
+keep track of class references 
+
+track pdb = PaperDB()
+track retrieverbm25= RetrieverBM25()
+
+as long as the opening // working with db is not done in init, then it is easy to do this 
+    keep init simple
+
+'''
 class PaperDB: 
     '''
     function for dealing with seen_papers db 
@@ -23,7 +45,7 @@ class PaperDB:
         self.db_name= 'papers'
 
         self.logger = logging.getLogger('main_logger')
-        pass
+        
 
     def open_db(self): 
         '''
@@ -43,7 +65,7 @@ class PaperDB:
         '''
         self.connection = None 
 
-    # TODO: grab table 
+    # DONE: grab table 
     def get_table(self): 
         '''
         make table named: papers 
@@ -114,7 +136,7 @@ class PaperDB:
         return 
         
         
-    # TODO: read db 
+    # DONE: read db 
     def read_db(self) -> None:
         '''
         read db and print all existing values to terminal
@@ -135,7 +157,7 @@ class PaperDB:
         return 
 
 
-    # TODO: search for single paper 
+    # DONE: search for single paper 
     def search(self, given_paper_id: str) -> None| tuple: 
         ''' 
         single paper id search, returns tuple of row if paper id is found or None if paper id isnt in db 

@@ -7,6 +7,9 @@ import re
 class Tokenizer: 
     '''
     splits text based on tokens
+    note, keep the input call as simple as possible 
+        this is because the tokenizer is used in the ingestion phase with the chunked text 
+        and also with the queries which have to be tokenized before putting into the retriever 
     '''
             
     @staticmethod

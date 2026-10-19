@@ -159,7 +159,7 @@ class SectionAwareChunker:
         # check regex pattern matching 
         matching = self.pattern.match(line)
         if matching: 
-            self.logger.warning(f'section made {matching.groups()}')
+            self.logger.warning(f'section made {matching.groups()}') # FIXME comment out, can improve chunker 
             return matching.groups()[1] # groups, not group- this gives entire string 
 
         return None 
