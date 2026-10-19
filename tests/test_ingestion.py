@@ -1,8 +1,8 @@
 
 import pytest 
 
-from src.pipeline.ingestion import Ingestion
-from src.pipeline.logger import make_logger
+from pipeline.ingestion import Ingestion
+from utils.logger import make_logger
 from src.utils.create_filepaths import make_filepaths
 
 '''

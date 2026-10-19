@@ -1,20 +1,19 @@
-from src.utils.filepaths_enum import FilePaths
 from pathlib import Path
 
-
-from src.pipeline.logger import make_logger
+from src.constants.filepaths import FilePaths
+from src.utils.logger import make_logger
 
 import logging 
+
+# DONE 
 
 def make_filepaths(): 
     '''
     makes all filepaths given in filepaths_enum.py
     '''
     logger = logging.getLogger('main_logger')
-    
-    filepaths= list(FilePaths)
 
-    for filepath in filepaths: 
+    for filepath in FilePaths: 
         name, path = filepath.name, filepath.value
         Path(path).mkdir(parents=True, exist_ok=True ) # make the filepath if it doesnt exist 
 
@@ -24,3 +23,6 @@ def make_filepaths():
 # make_filepaths()
 
 # python -m src.utils.create_filepaths
+
+
+

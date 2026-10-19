@@ -1,11 +1,50 @@
 {
-    "paper_id": "https://openalex.org/W4389984066",
-    "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
-    "doi": "https://doi.org/10.48550/arxiv.2312.10997",
+    "paper_id": "https://openalex.org/W4389519118",
+    "title": "Active Retrieval Augmented Generation",
+    "doi": "https://doi.org/10.18653/v1/2023.emnlp-main.495",
     "year": 2023,
-    "citation_count": 747,
-    "openalex_url": "https://openalex.org/W4389984066",
-    "first_pdf_url": "https://arxiv.org/pdf/2312.10997",
+    "citation_count": 475,
+    "openalex_url": "https://openalex.org/W4389519118",
+    "first_pdf_url": "https://aclanthology.org/2023.emnlp-main.495.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4402670290",
+    "title": "Benchmarking Retrieval-Augmented Generation for Medicine",
+    "doi": "https://doi.org/10.18653/v1/2024.findings-acl.372",
+    "year": 2024,
+    "citation_count": 303,
+    "openalex_url": "https://openalex.org/W4402670290",
+    "first_pdf_url": "https://aclanthology.org/2024.findings-acl.372.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4362515116",
+    "title": "A Survey of Large Language Models",
+    "doi": "https://doi.org/10.1007/s11704-026-60308-3",
+    "year": 2026,
+    "citation_count": 2058,
+    "openalex_url": "https://openalex.org/W4362515116",
+    "first_pdf_url": "https://link.springer.com/content/pdf/10.1007/s11704-026-60308-3.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4391136507",
+    "title": "A Survey on Evaluation of Large Language Models",
+    "doi": "https://doi.org/10.1145/3641289",
+    "year": 2024,
+    "citation_count": 3091,
+    "openalex_url": "https://openalex.org/W4391136507",
+    "first_pdf_url": "https://arxiv.org/pdf/2307.03109",
     "source": "openalex",
     "locations": null
 }

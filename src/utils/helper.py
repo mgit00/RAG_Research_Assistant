@@ -2,8 +2,7 @@
 
 
 
-from src.utils.filepaths_enum import FilePaths
-from src.utils.ingestion_basemodel import Document
+from src.schemas.ingestion_basemodel import Document
 
 from pathlib import Path 
 import logging 
@@ -11,6 +10,7 @@ import json
 
 logger = logging.getLogger('main_logger')
 
+# TODO: here 
 def save_processed_text(text:str, path_str: str ) -> Path : 
     '''
     saves readable text 
@@ -38,6 +38,11 @@ def save_processed_text(text:str, path_str: str ) -> Path :
 def write_json_dict(info: dict, path: Path )-> None : 
     with open(path, 'w', encoding = 'utf-8') as file: # write wipes exisitng info, otherwise use append 'a'
         file.write(json.dumps(info, indent = 4) )
+    return 
+
+def append_json_dict(info: dict, path: Path )-> None : 
+    with open(path, 'a', encoding = 'utf-8') as file: # write wipes exisitng info, otherwise use append 'a'
+        file.write(json.dumps(info, indent = 4) + '\n' )
     return 
 
 def load_document(path: str) -> Document: 

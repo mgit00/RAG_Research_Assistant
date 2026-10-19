@@ -4,6 +4,9 @@
 *.env
 src_redo/src/.env.example
 data/
+WORKFLOW.md
+
+
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

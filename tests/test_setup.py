@@ -1,6 +1,6 @@
 import pytest 
-from src.pipeline.logger import make_logger
-from src.config import config_settings
+from utils.logger import make_logger
+from config.config_settings import config_settings
 from pathlib import Path 
 import logging
 
