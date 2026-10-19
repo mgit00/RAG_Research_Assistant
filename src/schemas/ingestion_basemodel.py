@@ -75,7 +75,6 @@ class Chunk(BaseModel):
     source: str 
 
 
-# TODO: can use another basemodel inheriting from Chunk to track tokenized text 
     
     
 

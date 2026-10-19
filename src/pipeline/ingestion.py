@@ -66,18 +66,11 @@ class Ingestion(ABCDriver):
         self.logger.info(f'all full text documents extracted out of paper responses from queries set')
 
         # DONE: split the fulltext based on chunking 
-        # NOTE: the distinctions between the documents will fall away by the end of this step 
-        # however, the chunked text saved in disk will contain all metadata 
         chunks_methods= self.chunk_text(documents)
         self.logger.info(f'full texts are chunked in various implemented methods')
 
-        # # TODO: give the retrivers the batch of tokenized chunks so that they will be updated
-        # retriever_updates = RetrieverUpdates(chunks_methods, self.queries)
-        # retriever_updates.run_driver() # update the retriver corpus 
-        # # get scores 
-        # retriever_scores = retriever_updates.scoring()
 
-        # TODO: update all retrivers copus 
+        # DONE: update all retrivers copus 
         self.update_retrievers(chunks_methods['baseline'], chunks_methods['section_aware'])
         self.logger.info(f'implemented retrievers have been updated with chunked text')
 

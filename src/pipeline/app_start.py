@@ -18,7 +18,6 @@ from src.config.rag_settings import rag_settings
 
 from src.pipeline.ingestion import Ingestion
 
-import logging 
 import uvicorn
 
 class AppStart(ABCDriver): 
@@ -72,18 +71,7 @@ class AppStart(ABCDriver):
         this opens all the datamodels which will be used during code 
         use the data_manager instance to do all adjustments 
         '''
-
-        # FIXME done in data_management, no need to do here 
-        # # first get the proper references and also instantiate here 
-        # pdb = PaperDB() 
-        # # ret_bm25_baseline, ret_bm25_section_aware= RetrieverBM25(), RetrieverBM25() - no need to do, don
-        # data_manager.paperdb_class= pdb
-        # data_manager.retrieverbm25_class_baseline_chunking = ret_bm25_baseline
-        # data_manager.retrieverbm25_class_section_aware_chunking = ret_bm25_section_aware
-
-
-
-        # establish connections to data holders  
+        # data_management.py, data_manager alreaded established connections to data holders  
         # open and get db table 
         data_manager.paperdb_class.open_db()
         data_manager.paperdb_class.get_table() # NOTE: this has to be done only once here, no need to do again when inputing new rows
@@ -141,8 +129,16 @@ class AppStart(ABCDriver):
         )
 
 
-    # TODO: figure out connection to ingestion driver 
+    # DONE: figure out connection to ingestion driver 
     def ingestion_phase(self, queries: list[str]): 
+        '''
+        calliing this with qqueries does the following:
+            qureies the openalex api 
+            downloads papers if not already seen 
+            extracts full text with parsing and quality check 
+            chunks text 
+            passes chunks to retreivers to update their corpus 
+        '''
         ingestion = Ingestion(queries) # give queries to get retriver updated 
 
         ingestion.run_driver()
