@@ -7,6 +7,8 @@ since ingestion requires a lot of coordination, the code is
 best maintained by using sub-drivers within this ingestion driver 
 '''
 
+
+
 from src.pipeline.abc_driver import ABCDriver
 
 from src.schemas.db_basemodel import SeenPapersInfo
@@ -22,6 +24,8 @@ from src.rag_scripts.data_ingestion.chunking.section_aware_chunker import Sectio
 
 from tqdm import tqdm 
 from collections import defaultdict
+
+# FIXME will be split into 2, deprecated class 
 
 class Ingestion(ABCDriver): 
     '''
