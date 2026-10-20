@@ -114,6 +114,7 @@ class AppStart(ABCDriver):
 
 
     ### main internal code controllers ---- 
+    ### FIXME not used anymore 
     def api_spinup(self) -> None: 
         '''
         create the endpoint that the user can use to interact with the application
@@ -133,7 +134,7 @@ class AppStart(ABCDriver):
             reload = False 
         )
 
-
+    # FIXME depricated, pass code from api directly to get_fulltext
     # DONE: figure out connection to ingestion driver 
     def ingestion_phase(self, queries: list[str]): 
         '''

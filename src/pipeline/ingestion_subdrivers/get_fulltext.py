@@ -63,7 +63,8 @@ class GetFulltext(ABCDriver):
             self.logger.info(f'no full text extracted documents, retreivers have no update to be done')
             return # if there are no extracted texts, exit ingestion
         self.logger.info(f'all full text documents extracted out of paper responses from queries set')
-        
+
+        return documents 
 
     def process_paper_responses(self, paper_responses: list[OpenAlexPaper]) -> list[Document]: 
         '''
@@ -87,7 +88,7 @@ class GetFulltext(ABCDriver):
 
 
             # since there are many steps to extracting the full text, use another driver 
-            create_document= GetFulltext(paper)
+            create_document= ProcessPaper(paper)
             document= create_document.run_driver()  
 
             if document: # ensure that a document can be processed from url link 

@@ -4,6 +4,7 @@ from src.config.rag_settings import rag_settings
 from src.schemas.payload import UpdateSettings
 
 from src.pipeline.app_start import AppStart
+from src.pipeline.ingestion_subdrivers.get_fulltext import GetFulltext
 
 from contextlib import asynccontextmanager
 
@@ -124,11 +125,23 @@ def ingestion_grow_corpus( request: Request, queries: list[str] = [
                 # "LLM agents",
                 # "RAG evaluation",
             ]): # TODO 
-    
-    app_start = request.app.state.app_start_instance 
+    '''
+    given a list of queries, get the associated documents 
+    the papers will be downloaded, parsed, and quality checked to make the full text documents 
+    return the list of newly made document ids to user 
+    '''
+    # app_start = request.app.state.app_start_instance # FIXME, the call was depricated, call fulltext directly now
+    # app_start.ingestion_phase(queries)
 
-    app_start.ingestion_phase(queries)
-    return 'ingestion phase complete'
+    res = {}
+    documents = GetFulltext(queries).run_driver()
+    if not documents: 
+        return 'all associated papers already exist in application, no need to download and process'
+   
+    for document in documents: 
+        res[document.title] = document.paper_id
+
+    return 'ingestion phase complete, the following papers were added to corpus', res 
 
 
 @app.post('/retrieval/evaluation_querying')
