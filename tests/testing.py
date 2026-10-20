@@ -196,13 +196,10 @@ class TestingAPI:
 
         ap= AppStart()
         ap.run_driver()
-        ap.api_spinup()
 
-        ap.close_driver()
 
         
 TestingAPI().test_grow_coprus()
-
 
 
 

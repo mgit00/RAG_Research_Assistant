@@ -31,7 +31,7 @@ class Ingestion(ABCDriver):
         downloads, parses, and does quality check 
         this step is further controlled by another driver for better code organization 
 
-    # TODO: more steps to add like chunking, tokenization, and retriver formation 
+    # DONE: more steps to add like chunking, tokenization, and retriver formation 
     '''
     def __init__(self, queries: list[str]) -> None:
         # NOTE can use super().__init__() here now, fixed reinits logger issue in parent class 
