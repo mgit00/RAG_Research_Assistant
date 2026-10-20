@@ -32,12 +32,12 @@ class RetrieverBM25:
     note there is no dynamic adding to bm25 retriever, so this has to be more carefully managed 
     ''' 
   
-    def __init__(self) -> None:
+    def __init__(self, retriever_name) -> None:
         '''
         ranker to be made at initialization 
         '''
         self.logger = logging.getLogger('main_logger')
-        self.retriever_file = f'{FilePaths.RETRIEVERS}/BM25.pkl'
+        self.retriever_file = f'{FilePaths.RETRIEVERS}/{retriever_name}.pkl'
 
         self.current_bundle= None # init later in get_init_retriever() in app_start.py
 

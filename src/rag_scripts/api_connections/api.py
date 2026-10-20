@@ -106,11 +106,29 @@ def retrieval_query( request: Request, query: str =  "how do humans differ from 
 
 # FIXME, figure out how to deal with muli users, error from threads: sqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. 
 @app.post('/ingestion/grow_corpus')
-def ingestion_grow_corpus( request: Request, queries: list[str] = ["retrieval augmented generation"]): # TODO 
+def ingestion_grow_corpus( request: Request, queries: list[str] = [
+                "retrieval augmented generation",
+                "large language models",
+                'W4319662928', 
+                'large language models for education',
+                # "W4389519118", 
+                'Active Retrieval Augmented Generation',
+                "W4389984066",
+                "W4393147129",
+                "W4402670290",
+                "W4411630045",
+    
+                # "transformers",
+                # "text embeddings",
+                # "vector databases",
+                # "LLM agents",
+                # "RAG evaluation",
+            ]): # TODO 
+    
     app_start = request.app.state.app_start_instance 
 
     app_start.ingestion_phase(queries)
-    return  
+    return 'ingestion phase complete'
 
 
 @app.post('/retrieval/evaluation_querying')

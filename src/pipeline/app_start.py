@@ -162,7 +162,8 @@ class AppStart(ABCDriver):
         retrieved['section_aware_bm25']= data_manager.retrieverbm25_class_section_aware_chunking.retrieve(query)
 
         # TODO: add more retrievers as implemented 
-        
+        # TODO check that retrievers exist  
+
         return retrieved
 
     def evaluation_retrieval(self) -> dict[str, dict[str,float]]: 

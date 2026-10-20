@@ -25,7 +25,7 @@ class DataManager:
 
 # keep a reference to update from app_start.py 
 data_manager = DataManager(paperdb_class=PaperDB(), 
-                           retrieverbm25_class_baseline_chunking=RetrieverBM25(), 
-                           retrieverbm25_class_section_aware_chunking=RetrieverBM25()  ) # this empty reference will eventually be written over in app_start.py 
+                           retrieverbm25_class_baseline_chunking=RetrieverBM25('BM25_Baseline'), 
+                           retrieverbm25_class_section_aware_chunking=RetrieverBM25('BM25_SectionAware')  ) # this empty reference will eventually be written over in app_start.py 
 
 
