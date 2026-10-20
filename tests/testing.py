@@ -74,6 +74,14 @@ class TestingIngestion:
     QUERIES= [
             "retrieval augmented generation",
             "large language models",
+            # 'W4319662928', 
+            # 'ChatGPT for good? On opportunities and challenges ',
+            # "W4389519118",
+            # "W4389984066",
+            # "W4393147129",
+            # "W4402670290",
+            # "W4411630045",
+
             # "transformers",
             # "text embeddings",
             # "vector databases",
@@ -89,8 +97,34 @@ class TestingIngestion:
 
         ap.close_driver()
 
+    def trial_retrieval(self): 
+        ap= AppStart()
+        ap.run_driver()
+        # ap.api_spinup()
+        # ap.ingestion_phase(self.QUERIES)
+        res = ap.retrieval_phase("What programming language do people use for AI?")
+        
+        for k, v in res.items(): 
+            print(k)
+            vals= v[:5]
+            for score, val in vals: 
+                print(score, val.text_chunk[:50])
+
+        ap.close_driver()
+
+    def trial_evaluation(self): 
+        ap= AppStart()
+        ap.run_driver()
+        # ap.api_spinup()
+        # ap.ingestion_phase(self.QUERIES)
+
+        res = ap.evaluation_retrieval()        
+        print(res)
+        ap.close_driver()
      
 # TestingIngestion().trial()
+# TestingIngestion().trial_retrieval()
+TestingIngestion().trial_evaluation()
 
 
 from src.rag_scripts.inference.retrievers.bm25 import RetrieverBM25
@@ -150,7 +184,8 @@ class TestingBM25:
         
 
 # TestingBM25().test_creation()
-TestingBM25().test_retrival()
+# TestingBM25().test_retrival()
+
 # python -m tests.testing
 
 

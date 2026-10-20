@@ -10,15 +10,17 @@ from src.pipeline.abc_driver import ABCDriver
 from src.utils.create_filepaths import make_filepaths
 from src.config.data_management import data_manager
 
-from src.rag_scripts.data_ingestion.paper_db import PaperDB
-from src.rag_scripts.inference.retrievers.bm25 import RetrieverBM25
-
 from src.config.config_settings import config_settings
 from src.config.rag_settings import rag_settings
 
 from src.pipeline.ingestion import Ingestion
 
+# retrieval 
+from src.schemas.ingestion_basemodel import Chunk
+from src.evaluation.queries import EvaluationQueries
+
 import uvicorn
+from src.evaluation.metrics import RetreivalMetrics
 
 class AppStart(ABCDriver): 
     ''' 
@@ -147,10 +149,60 @@ class AppStart(ABCDriver):
         
         
     # TODO: retrieval phase 
-    def retrieval_phase(self): 
-        pass 
+    def retrieval_phase(self, query: str) -> dict[str, list[tuple[float, Chunk]] ]: 
+        ''' takes in query, and applies all defined retrievers to it'''
 
+        retrieved = {} # key, list of sorted scored chunks 
+        # baseline bm25 
+        retrieved['baseline_bm25']= data_manager.retrieverbm25_class_baseline_chunking.retrieve(query)
+        # section bm25 
+        retrieved['section_aware_bm25']= data_manager.retrieverbm25_class_section_aware_chunking.retrieve(query)
 
+        # TODO: add more retrievers as implemented 
+        
+        return retrieved
+
+    def evaluation_retrieval(self) -> dict[str, dict[str,float]]: 
+        '''
+        applies the evaulation queries to retriever 
+        returns scores # todo create basemodel 
+        # TODO: connection to api
+        '''
+        # res final = {'baseline bm25': {recall at k: avg score, mmr: avg core}, 'section aware bm25': ... }
+        # res = {'baseline bm25': {recall at k: score, mmr: core}, 'section aware bm25': ... }
+        # res2 = {query 1: res, query 2: res ... }
+        
+        # {recall at k: score, mmr: core} returned by metrics 
+        
+        res = {'baseline_bm25': {'r@k': 0.0, 'mrr':0.0}, 
+               'section_aware_bm25': {'r@k': 0.0, 'mrr':0.0}}
+        
+        '''
+        for query in queries: 
+            get the response from each retriever 
+            for retriever response in retreiver set: 
+                score the query <- 0 multiple scores 
+
+                # score attribites: score, retiever, score type 
+        '''
+        # grab evaluation queries 
+        queries= EvaluationQueries.load_queries()
+
+        for query in queries: 
+            responses = self.retrieval_phase(query.query)
+            # the response has each retriever info, ex: baseline bm25, section aware bm25 
+            for retriever_type, response in responses.items(): 
+                # do scoring, returns from: {reacall at k : ..., mmr: .... }
+                res[retriever_type]['r@k'] = res[retriever_type]['r@k'] + RetreivalMetrics.recall_at_k(query, response)
+                res[retriever_type]['mrr'] = res[retriever_type]['mrr'] + RetreivalMetrics.mrr(query, response)
+
+        # take the averages 
+        for k1, v1 in res.items(): 
+            for k2, v2 in v1.items(): 
+                res[k1][k2] = v2 / len(queries)
+
+                
+        return res 
 
 
 # QUERIES= [
