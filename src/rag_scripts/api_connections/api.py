@@ -58,15 +58,23 @@ def update_rag_settings(payload: UpdateSettings):
 
 
 
-@app.post('/ingestion/update_corpus')
-def ingestion_update_corpus(queries: list[str]): 
+@app.post('/ingestion/grow_corpus')
+def ingestion_grow_corpus(queries: list[str] = ["retrieval augmented generation"] ): 
     '''
     this is used for the ingestion part of the rag model 
     normally, the rag retrivers will be periodically updated with new data
         # TODO: periodically update corpus 
     but i want the user to be able to manually force this update with their own queries 
-        # TODO: ? excess functionality? eventually phase this st. the updates are done with the queries in memory'''
+        # TODO: ? excess functionality? eventually phase this st. the updates are done with the queries in memory
+    '''
 
+    # given list of queries and rag_settings alredy present, call the ingestion pipeline 
+
+    print(queries)
+    
+
+    return queries 
+    
     
 
 # --- 

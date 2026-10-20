@@ -17,5 +17,4 @@ class BM25Bundle(BaseModel):
     model_config = ConfigDict(arbitrary_types_allowed=True) # used for pydantic issue of not being able to verify retriever model type 
 
 
-# class RetrieverScoring(BaseModel): 
-#     retriever: str 
+

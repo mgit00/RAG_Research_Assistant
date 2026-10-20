@@ -214,9 +214,11 @@ class AppStart(ABCDriver):
 #             # "LLM agents",
 #             # "RAG evaluation",
 #         ]
-# ap= AppStart()
-# ap.run_driver()
-# ap.api_spinup()
+
+
+ap= AppStart()
+ap.run_driver()
+ap.api_spinup()
 # ap.ingestion_phase(QUERIES)
 
 # d= AppStart().run_driver()

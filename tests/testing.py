@@ -67,6 +67,65 @@ class TestingPaperDB:
 # TestingPaperDB().trial()
 
 
+from src.rag_scripts.inference.retrievers.bm25 import RetrieverBM25
+from src.evaluation.queries import EvaluationQueries
+
+class TestingBM25: 
+    '''
+    test the retriever 
+    '''
+    # generated example is below: 
+    example_tokenized_corpus = [
+        ["python", "is", "an", "interpreted", "high-level", "programming", "language", "used", "heavily", "in", "ai", "and", "machine", "learning"],
+        ["the", "capital", "city", "of", "france", "is", "paris", "known", "for", "its", "art", "fashion", "and", "gastronomy"],
+        ["machine", "learning", "models", "require", "clean", "tokenized", "data", "to", "perform", "accurate", "text", "retrieval"],
+        ["leonardo", "da", "vinci", "painted", "the", "mona", "lisa", "in", "florence", "italy", "during", "the", "renaissance"]
+    ]
+
+    example_associated_queries = [
+        "What programming language do people use for AI?",
+        "Where is the Mona Lisa located?",
+        "How do I clean data for text retrieval?"
+    ]
+
+    def test_creation(self): 
+        '''
+        initially, do the retriever creation with the tokenized chunks
+        ''' 
+        # ap= AppStart()
+        # ap.run_driver()
+
+        ret =RetrieverBM25()
+        ret.get_init_retriever() 
+        ret.ingestion_reindex(self.example_tokenized_corpus, self.example_associated_queries)
+        ret.save_retriever()
+        print(ret.current_bundle)
+
+        # ap.close_driver()
+
+    def test_retrival(self): 
+        print('here')
+        ret =RetrieverBM25()
+        ret.get_init_retriever() 
+
+        result = ret.retrieve(self.example_associated_queries[0])
+
+        # print(ret.current_bundle)
+        # print(result)
+        for r in result: 
+            print(r[0], r[1].text_chunk[:50])
+
+    # def test_scoring(self): 
+    #     # get queries 
+        
+        
+
+
+# TestingBM25().test_creation()
+# TestingBM25().test_retrival()
+
+
+
 #---- 
 from src.pipeline.app_start import AppStart
 
@@ -124,67 +183,28 @@ class TestingIngestion:
      
 # TestingIngestion().trial()
 # TestingIngestion().trial_retrieval()
-TestingIngestion().trial_evaluation()
+# TestingIngestion().trial_evaluation()
 
 
-from src.rag_scripts.inference.retrievers.bm25 import RetrieverBM25
-from src.evaluation.queries import EvaluationQueries
 
-class TestingBM25: 
-    '''
-    test the retriever 
-    '''
-    # generated example is below: 
-    example_tokenized_corpus = [
-        ["python", "is", "an", "interpreted", "high-level", "programming", "language", "used", "heavily", "in", "ai", "and", "machine", "learning"],
-        ["the", "capital", "city", "of", "france", "is", "paris", "known", "for", "its", "art", "fashion", "and", "gastronomy"],
-        ["machine", "learning", "models", "require", "clean", "tokenized", "data", "to", "perform", "accurate", "text", "retrieval"],
-        ["leonardo", "da", "vinci", "painted", "the", "mona", "lisa", "in", "florence", "italy", "during", "the", "renaissance"]
-    ]
+class TestingAPI: 
+    def test_grow_coprus(self): 
+        queries = [
+                    "retrieval augmented generation",
+                    "large language models",
+                ]
 
-    example_associated_queries = [
-        "What programming language do people use for AI?",
-        "Where is the Mona Lisa located?",
-        "How do I clean data for text retrieval?"
-    ]
+        ap= AppStart()
+        ap.run_driver()
+        ap.api_spinup()
 
-    def test_creation(self): 
-        '''
-        initially, do the retriever creation with the tokenized chunks
-        ''' 
-        # ap= AppStart()
-        # ap.run_driver()
-
-        ret =RetrieverBM25()
-        ret.get_init_retriever() 
-        ret.ingestion_reindex(self.example_tokenized_corpus, self.example_associated_queries)
-        ret.save_retriever()
-        print(ret.current_bundle)
-
-        # ap.close_driver()
-
-    def test_retrival(self): 
-        print('here')
-        ret =RetrieverBM25()
-        ret.get_init_retriever() 
-
-        result = ret.retrieve(self.example_associated_queries[0])
-
-        # print(ret.current_bundle)
-        # print(result)
-        for r in result: 
-            print(r[0], r[1].text_chunk[:50])
-
-    # def test_scoring(self): 
-    #     # get queries 
-        
-        
-
+        ap.close_driver()
 
         
+TestingAPI().test_grow_coprus()
 
-# TestingBM25().test_creation()
-# TestingBM25().test_retrival()
+
+
 
 # python -m tests.testing
 
