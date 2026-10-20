@@ -18,7 +18,7 @@ async def rag_lifespan(app: FastAPI):
     # from calling open_data_manager with this, the data_manager is bound to this thread 
 
     app_start.run_driver()
-    # CALL ap.open_data_manager() done through run driver 
+    # CALL ap.open_data_manager() done through run_driver 
 
     # assign AppStart object to app.state so that functions can call it 
     app.state.app_start_instance= app_start 
@@ -88,8 +88,8 @@ def update_rag_settings(payload: UpdateSettings):
 
 
 # FIXME, figure out how to deal with muli users, error from threads: sqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. 
-@app.post('/ingestion/grow_corpus')
-def ingestion_grow_corpus( request: Request, queries: list[str] = [ # fixme can remove request 
+@app.post('/ingestion/grow_paper_corpus')
+def ingestion_grow_paper_corpus( request: Request, queries: list[str] = [ # fixme can remove request 
                 "retrieval augmented generation",
                 "large language models",
                 'W4319662928', 
