@@ -54,6 +54,9 @@ class EvaluationQueries:
     "paper_id": "https://openalex.org/W4402670290",
     "paper_id": "https://openalex.org/W4411630045",
 
+    # bad papers: 
+
+
 
     these are paper-level for now 
         this will allow me to better compare the baseline chunker vs section aware chunker 
@@ -62,12 +65,12 @@ class EvaluationQueries:
     '''
 
     @classmethod
-    def load_queries(cls) -> dict[str, EvaluationQuery]:
+    def load_queries(cls) ->  list[EvaluationQuery]:
         # cls allows to access class var itself 
-        res = {}
+        res = []
         for name, object in vars(cls).items(): 
             if isinstance(object, EvaluationQuery): 
-                res[name] = object
+                res.append(object) 
         return res 
 
     
@@ -186,103 +189,103 @@ class EvaluationQueries:
         relevant_paper= ['https://openalex.org/W4362515116'], 
     ) 
 
-    eq12= EvaluationQuery(
-        id= 12, 
-        query = 'what are the drawbacks to chatpgt usage?', 
-        category=Categories.CONCEPT, # can also use .factual 
-        difficulty = Difficulty.HARD, 
-        relevant_paper= ['https://openalex.org/W4323655724'], 
-        note= 'tests high concept understanding'
-    ) 
+    # eq12= EvaluationQuery(
+    #     id= 12, 
+    #     query = 'what are the drawbacks to chatpgt usage?', 
+    #     category=Categories.CONCEPT, # can also use .factual 
+    #     difficulty = Difficulty.HARD, 
+    #     relevant_paper= ['https://openalex.org/W4323655724'], 
+    #     note= 'tests high concept understanding'
+    # ) 
 
-    eq11= EvaluationQuery(
-        id= 11, 
-        query = 'which city banned large language models?', 
-        category=Categories.FACT, # can also use .factual 
-        difficulty = Difficulty.HARD, 
-        relevant_paper= ['https://openalex.org/W4323655724'], 
-        note= 'same as 10, but wht using differnt unused term - tests conceptual understanding  '
-    ) 
+    # eq11= EvaluationQuery(
+    #     id= 11, 
+    #     query = 'which city banned large language models?', 
+    #     category=Categories.FACT, # can also use .factual 
+    #     difficulty = Difficulty.HARD, 
+    #     relevant_paper= ['https://openalex.org/W4323655724'], 
+    #     note= 'same as 10, but wht using differnt unused term - tests conceptual understanding  '
+    # ) 
 
 
-    eq10= EvaluationQuery(
-        id= 10, 
-        query = 'which city banned chatgpt?', 
-        category=Categories.FACT, # can also use .factual 
-        difficulty = Difficulty.EASY, 
-        relevant_paper= ['https://openalex.org/W4323655724'], 
-    ) 
+    # eq10= EvaluationQuery(
+    #     id= 10, 
+    #     query = 'which city banned chatgpt?', 
+    #     category=Categories.FACT, # can also use .factual 
+    #     difficulty = Difficulty.EASY, 
+    #     relevant_paper= ['https://openalex.org/W4323655724'], 
+    # ) 
 
-    eq9= EvaluationQuery(
-        id= 9, 
-        query = 'how do you deal with copyright issues?', 
-        category=Categories.CONCEPT, # can also use .factual 
-        difficulty = Difficulty.EASY, 
-        relevant_paper= ['https://openalex.org/W4323655724'], 
-    ) 
+    # eq9= EvaluationQuery(
+    #     id= 9, 
+    #     query = 'how do you deal with copyright issues?', 
+    #     category=Categories.CONCEPT, # can also use .factual 
+    #     difficulty = Difficulty.EASY, 
+    #     relevant_paper= ['https://openalex.org/W4323655724'], 
+    # ) 
 
-    eq8= EvaluationQuery(
-        id= 7, 
-        query = 'how does a learner use llms differently than teachers?', 
-        category=Categories.COMPARE, # can also use .factual 
-        difficulty = Difficulty.HARD, 
-        relevant_paper= ['https://openalex.org/W4323655724'], 
-        note= 'similar to 7, but uses term: llms, which isnt directly used in text ' 
-    ) 
+    # eq8= EvaluationQuery(
+    #     id= 7, 
+    #     query = 'how does a learner use llms differently than teachers?', 
+    #     category=Categories.COMPARE, # can also use .factual 
+    #     difficulty = Difficulty.HARD, 
+    #     relevant_paper= ['https://openalex.org/W4323655724'], 
+    #     note= 'similar to 7, but uses term: llms, which isnt directly used in text ' 
+    # ) 
 
-    eq7= EvaluationQuery(
-        id= 7, 
-        query = 'how does a learner use large language models differently than teachers?', 
-        category=Categories.COMPARE, # can also use .factual 
-        difficulty = Difficulty.MEDIUM, 
-        relevant_paper= ['https://openalex.org/W4323655724'], 
-    ) 
+    # eq7= EvaluationQuery(
+    #     id= 7, 
+    #     query = 'how does a learner use large language models differently than teachers?', 
+    #     category=Categories.COMPARE, # can also use .factual 
+    #     difficulty = Difficulty.MEDIUM, 
+    #     relevant_paper= ['https://openalex.org/W4323655724'], 
+    # ) 
     
-    eq6= EvaluationQuery(
-        id= 6, 
-        query = 'what can large language models be used for?', 
-        category=Categories.CONCEPT, # can also use .factual 
-        difficulty = Difficulty.EASY, 
-        relevant_paper= ['https://openalex.org/W4323655724'], 
-    ) 
+    # eq6= EvaluationQuery(
+    #     id= 6, 
+    #     query = 'what can large language models be used for?', 
+    #     category=Categories.CONCEPT, # can also use .factual 
+    #     difficulty = Difficulty.EASY, 
+    #     relevant_paper= ['https://openalex.org/W4323655724'], 
+    # ) 
     
-    eq5= EvaluationQuery(
-        id= 5, 
-        query = 'which company made chatgpt?', 
-        category=Categories.FACT, # can also use .factual 
-        difficulty = Difficulty.MEDIUM, 
-        relevant_paper= ['https://openalex.org/W4319662928'], 
-    ) 
+    # eq5= EvaluationQuery(
+    #     id= 5, 
+    #     query = 'which company made chatgpt?', 
+    #     category=Categories.FACT, # can also use .factual 
+    #     difficulty = Difficulty.MEDIUM, 
+    #     relevant_paper= ['https://openalex.org/W4319662928'], 
+    # ) 
     
-    eq4= EvaluationQuery(
-        id= 4, 
-        query = 'where was chatgpt made?', 
-        category=Categories.FACT, # can also use .factual 
-        difficulty = Difficulty.HARD, 
-        relevant_paper= ['https://openalex.org/W4319662928'], 
-    )  
+    # eq4= EvaluationQuery(
+    #     id= 4, 
+    #     query = 'where was chatgpt made?', 
+    #     category=Categories.FACT, # can also use .factual 
+    #     difficulty = Difficulty.HARD, 
+    #     relevant_paper= ['https://openalex.org/W4319662928'], 
+    # )  
     
-    eq3= EvaluationQuery(
-        id= 3, 
-        query = 'how were questions formatted?', 
-        category=Categories.FACT, # can also use .factual 
-        difficulty = Difficulty.HARD, 
-        relevant_paper= ['https://openalex.org/W4319662928'], 
-        )  
+    # eq3= EvaluationQuery(
+    #     id= 3, 
+    #     query = 'how were questions formatted?', 
+    #     category=Categories.FACT, # can also use .factual 
+    #     difficulty = Difficulty.HARD, 
+    #     relevant_paper= ['https://openalex.org/W4319662928'], 
+    #     )  
 
-    eq2= EvaluationQuery(
-        id= 2, 
-        query = 'where can chatgpt be used?', 
-        category=Categories.CONCEPT, # can also use .factual 
-        difficulty = Difficulty.MEDIUM, 
-        relevant_paper= ['https://openalex.org/W4319662928'], 
-    )   
+    # eq2= EvaluationQuery(
+    #     id= 2, 
+    #     query = 'where can chatgpt be used?', 
+    #     category=Categories.CONCEPT, # can also use .factual 
+    #     difficulty = Difficulty.MEDIUM, 
+    #     relevant_paper= ['https://openalex.org/W4319662928'], 
+    # )   
 
-    eq1= EvaluationQuery(
-        id= 1, 
-        query = 'how does chatgpt compare with pubmedgpt?', 
-        category=Categories.COMPARE, # can also use .factual 
-        difficulty = Difficulty.EASY, 
-        relevant_paper= ['https://openalex.org/W4319662928'], 
-        # relevant_chunks=[] # have to incorporate baseline and section aware, check right paper id first 
-    )   
+    # eq1= EvaluationQuery(
+    #     id= 1, 
+    #     query = 'how does chatgpt compare with pubmedgpt?', 
+    #     category=Categories.COMPARE, # can also use .factual 
+    #     difficulty = Difficulty.EASY, 
+    #     relevant_paper= ['https://openalex.org/W4319662928'], 
+    #     # relevant_chunks=[] # have to incorporate baseline and section aware, check right paper id first 
+    # )   

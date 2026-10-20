@@ -67,32 +67,6 @@ class TestingPaperDB:
 # TestingPaperDB().trial()
 
 
-#---- 
-from src.pipeline.app_start import AppStart
-
-class TestingIngestion: 
-    QUERIES= [
-            "retrieval augmented generation",
-            "large language models",
-            # "transformers",
-            # "text embeddings",
-            # "vector databases",
-            # "LLM agents",
-            # "RAG evaluation",
-        ]
-
-    def trial(self): 
-        ap= AppStart()
-        ap.run_driver()
-        ap.api_spinup()
-        ap.ingestion_phase(self.QUERIES)
-
-        ap.close_driver()
-
-     
-# TestingIngestion().trial()
-
-
 from src.rag_scripts.inference.retrievers.bm25 import RetrieverBM25
 from src.evaluation.queries import EvaluationQueries
 
@@ -147,10 +121,106 @@ class TestingBM25:
         
 
 
-        
-
 # TestingBM25().test_creation()
-TestingBM25().test_retrival()
+# TestingBM25().test_retrival()
+
+
+
+#---- 
+from src.pipeline.app_start import AppStart
+
+class TestingIngestion: 
+    QUERIES= [
+            "retrieval augmented generation",
+            "large language models",
+            # 'W4319662928', 
+            # 'ChatGPT for good? On opportunities and challenges ',
+            # "W4389519118",
+            # "W4389984066",
+            # "W4393147129",
+            # "W4402670290",
+            # "W4411630045",
+
+            # "transformers",
+            # "text embeddings",
+            # "vector databases",
+            # "LLM agents",
+            # "RAG evaluation",
+        ]
+
+    def trial(self): 
+        ap= AppStart()
+        ap.run_driver()
+        ap.api_spinup()
+        ap.ingestion_phase(self.QUERIES)
+
+        ap.close_driver()
+
+    def trial_retrieval(self): 
+        ap= AppStart()
+        ap.run_driver()
+        # ap.api_spinup()
+        # ap.ingestion_phase(self.QUERIES)
+        res = ap.retrieval_phase("What programming language do people use for AI?")
+        
+        for k, v in res.items(): 
+            print(k)
+            vals= v[:5]
+            for score, val in vals: 
+                print(score, val.text_chunk[:50])
+
+        ap.close_driver()
+
+    def trial_evaluation(self): 
+        ap= AppStart()
+        ap.run_driver()
+        # ap.api_spinup()
+        # ap.ingestion_phase(self.QUERIES)
+
+        res = ap.evaluation_retrieval()        
+        print(res)
+        ap.close_driver()
+     
+# TestingIngestion().trial()
+# TestingIngestion().trial_retrieval()
+# TestingIngestion().trial_evaluation()
+
+
+import uvicorn 
+from src.config.config_settings import config_settings
+
+class TestingAPI: 
+    def test_grow_coprus(self): 
+        queries = [
+                    "retrieval augmented generation",
+                    "large language models",
+                ]
+
+        ap= AppStart()
+        ap.run_driver()
+    def api_lifespan(self): 
+        uvicorn.run(
+                    'src.rag_scripts.api_connections.api:app', # NOTE: this format requires that this file be called from src. ... as py module 
+                    host = config_settings.host, 
+                    port = config_settings.port, 
+                    reload = False 
+                )
+
+        
+# TestingAPI().test_grow_coprus()
+TestingAPI().api_lifespan()
+
+
+
+# from src.constants.filepaths import FilePaths
+
+# from pathlib import Path 
+
+# p = Path(FilePaths.PROCESSED_PDFS.value) 
+# fs= list(p.glob('*.jsonl'))
+# print(fs)
+
+
 # python -m tests.testing
 
 

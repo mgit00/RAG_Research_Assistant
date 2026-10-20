@@ -1,18 +1,46 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 
 from src.config.rag_settings import rag_settings
 from src.schemas.payload import UpdateSettings
 
-# TODO: add lifecycle for api app 
+from src.pipeline.app_start import AppStart
+from src.pipeline.ingestion_subdrivers.get_fulltext import GetFulltext
+from src.pipeline.ingestion_subdrivers.update_chunk_retriever import UpdateChunkRetriever
+
+from contextlib import asynccontextmanager
+
+# DONE: add lifecycle for api app 
+@asynccontextmanager
+async def rag_lifespan(app: FastAPI): 
+    print('lifespan starting ')
+
+    app_start  = AppStart() # init here to bind everything to lifespan 
+    # from calling open_data_manager with this, the data_manager is bound to this thread 
+
+    app_start.run_driver()
+    # CALL ap.open_data_manager() done through run_driver 
+
+    # assign AppStart object to app.state so that functions can call it 
+    app.state.app_start_instance= app_start 
+
+    # spin up api 
+    yield 
+
+    app_start.close_driver() # close db
+
+    print('lifespan closing ')
+
 # TODO: add command to update corpus 
 
 
-# calling from terminal is filepath: FastAPI app name --> uvicorn app.api:app 
+
+# NOTE calling from terminal is filepath: FastAPI app name --> uvicorn app.api:app 
 app = FastAPI(
     title = 'RAG for Research', 
     description=' Retrieval Augmented Generation', 
-    version= '0.1.0' # labels application, doesn't change routing
+    version= '0.1.0', # labels application, doesn't change routing
     # to change routing, use API router
+    lifespan=rag_lifespan
 )
 
 @app.get('/')
@@ -58,16 +86,97 @@ def update_rag_settings(payload: UpdateSettings):
 
 
 
-@app.post('/ingestion/update_corpus')
-def ingestion_update_corpus(queries: list[str]): 
-    '''
-    this is used for the ingestion part of the rag model 
-    normally, the rag retrivers will be periodically updated with new data
-        # TODO: periodically update corpus 
-    but i want the user to be able to manually force this update with their own queries 
-        # TODO: ? excess functionality? eventually phase this st. the updates are done with the queries in memory'''
+
+# FIXME, figure out how to deal with muli users, error from threads: sqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. 
+@app.post('/ingestion/grow_paper_corpus')
+def ingestion_grow_paper_corpus( request: Request, queries: list[str] = [ # fixme can remove request 
+                "retrieval augmented generation",
+                "large language models",
+                'W4319662928', 
+                'large language models for education',
+                # "W4389519118", 
+                'Active Retrieval Augmented Generation',
+                "W4389984066",
+                "W4393147129",
+                "W4402670290",
+                "W4411630045",
+                # 'W4384071683', 
+                'models encode clinical knowledge '
 
     
+                # "transformers",
+                # "text embeddings",
+                # "vector databases",
+                # "LLM agents",
+                # "RAG evaluation",
+            ]): # TODO 
+    '''
+    given a list of queries, get the associated documents 
+    the papers will be downloaded, parsed, and quality checked to make the full text documents 
+    return the list of newly made document ids to user 
+    '''
+    # app_start = request.app.state.app_start_instance # FIXME, the call was depricated, call fulltext directly now
+    # app_start.ingestion_phase(queries)
+
+    res = {}
+    documents = GetFulltext(queries).run_driver()
+    if not documents: 
+        return 'all associated papers already exist in application, no need to download and process'
+   
+    for document in documents: 
+        res[document.title] = document.paper_id
+
+    return 'ingestion phase complete, the following papers were added to corpus', res 
+
+
+@app.post('/ingestion/chunk_corpus_retriever_update')
+def ingestion_chunk_corpus(): 
+    '''
+    chunk the entire corpus and save to disk
+    clear out file first .... 
+    '''
+    UpdateChunkRetriever().run_driver()
+    return 'chunks created and used to update retrievers'
+
+# @app.post('/ingestion/update_retrievers')
+# def ingestion_update_retrievers(): 
+#     '''
+#     pass all the text chunks to each of the retrievers
+#     '''
+#     pass 
+# # TODO 
+
+
+
+@app.post('/retrieval/querying')
+def retrieval_query( request: Request, query: str =  "how do humans differ from LMs when creating content?"): 
+    '''
+    given a query, return the top associated chunk from each retriever
+    ''' 
+    app_start = request.app.state.app_start_instance 
+
+    all_retrievers_output = app_start.retrieval_phase(query)
+
+    # NOTE: can also do top k results posted 
+    res= {} # retriever name with top chunk result 
+
+    for retriever_name, result in all_retrievers_output.items():
+        res[retriever_name] = f'top response is: {result[0][1].text_chunk} from paper {result[0][1].paper_id} '
+        # for r in result: print(r[0], r[1].text_chunk[:50]) # for top k printing 
+   
+    return res 
+
+
+@app.post('/retrieval/evaluation_querying')
+def evaluate_queries(request: Request): 
+    '''
+    return the scoring for the retrievers from the evaluation queries 
+    '''
+    app_start = request.app.state.app_start_instance 
+    res = app_start.evaluation_retrieval()
+    return res 
+    
+
 
 # --- 
 

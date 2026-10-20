@@ -3,12 +3,11 @@ this handles the scoring of each retrieval method
 contains different benchmarks 
 '''
 
-import logging
+from src.evaluation.queries import EvaluationQuery
+from src.schemas.ingestion_basemodel import Chunk
 
 from src.config.rag_settings import rag_settings
 
-
-# TODO: implement 
 class RetreivalMetrics: 
     
     @staticmethod
@@ -19,30 +18,43 @@ class RetreivalMetrics:
         '''
         return sum(scores)/ len(scores)
 
-    @staticmethod
-    def recall_at_k(correct_papers: str, results_metadata: list[] ) : 
+
+    @staticmethod 
+    def recall_at_k(eval_query: EvaluationQuery, results_metadata: list[tuple[float, Chunk] ]) -> float: 
         ''' 
+        measures coverage
         percentage of queries for which the ground-truth relevant document is found anywhere within the top K results
         scores 1 if relevant chunk is among top k results, 0 otherwise 
         '''
-        # list of results should be # TODO 
-        if correct_papers[0] in results: 
+        # get top k 
+        results = results_metadata[:rag_settings.retrival_k]
+
+        paper_results = [ result[1].paper_id for result in results ]
+
+        if eval_query.relevant_paper[0] in paper_results: 
             return 1 
         else: 
             return 0 
-
-
-        
-
+       
 
 
     @staticmethod
-    def mmr(results: list[int]): 
+    def mrr(eval_query: EvaluationQuery, results_metadata: list[tuple[float, Chunk] ]) -> float: 
         '''
-        mean reciprocal rank 
+        mean reciprocal rank, measures quality of first occurance
         measures how deep down the list the first relevant document appear
         '''
-        pass 
+        results = [result[1].paper_id for result in results_metadata]
+
+        if eval_query.relevant_paper[0] not in results: 
+            raise ValueError(f'evaluation query paper {eval_query.model_dump()} not in corpus')
+            return 0 
+        score_raw = results.index(eval_query.relevant_paper[0]) # find first instance of paper 
+
+        return 1/ (score_raw+ 1) # for indexing, also prevents div by 0 error  
+         
+
+
 
     # TODO: precision at k : out of the K documents retrieved, how many are actually relevant
         # if you retrieve 5 docs and 2 are useful = Precision@5 is 40%

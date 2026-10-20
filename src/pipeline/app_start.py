@@ -10,15 +10,22 @@ from src.pipeline.abc_driver import ABCDriver
 from src.utils.create_filepaths import make_filepaths
 from src.config.data_management import data_manager
 
-from src.rag_scripts.data_ingestion.paper_db import PaperDB
-from src.rag_scripts.inference.retrievers.bm25 import RetrieverBM25
-
 from src.config.config_settings import config_settings
 from src.config.rag_settings import rag_settings
 
-from src.pipeline.ingestion import Ingestion
+# from src.pipeline.ingestion import Ingestion
+
+# retrieval 
+from src.schemas.ingestion_basemodel import Chunk
+from src.evaluation.queries import EvaluationQueries
 
 import uvicorn
+from src.evaluation.metrics import RetreivalMetrics
+
+import logging 
+
+
+# FIXME redo and maybe split this class so that ingestion and retrieval can be grabbed by api.py 
 
 class AppStart(ABCDriver): 
     ''' 
@@ -47,11 +54,9 @@ class AppStart(ABCDriver):
         self.logger.info('all datamodels are opened up to main code')
 
 
-
-
         # spin up api connection 
-        # self.api_spinup()
-        # FIXME add the api.py endpoint 
+        # self.api_spinup() # add the api.py endpoint
+        # NOTE only done here for code development, lifespan is now used for api  
 
     
     def close_driver(self) -> None: 
@@ -108,49 +113,101 @@ class AppStart(ABCDriver):
         # pass 
 
 
-    ### main internal code controllers ---- 
-    def api_spinup(self) -> None: 
-        '''
-        create the endpoint that the user can use to interact with the application
-        careful with calling this function 
-        uvicorn.run() is a blocking call, code pauses here forever until the server stops
-            running other background things while the server runs is not possible unless threading is used 
-            FIXME learn more about threading.Thread or multiprocessing.Process 
+    # ### main internal code controllers ---- 
+    # ### FIXME not used anymore 
+    # def api_spinup(self) -> None: 
+    #     '''
+    #     create the endpoint that the user can use to interact with the application
+    #     careful with calling this function 
+    #     uvicorn.run() is a blocking call, code pauses here forever until the server stops
+    #         running other background things while the server runs is not possible unless threading is used 
+    #         FIXME learn more about threading.Thread or multiprocessing.Process 
 
-        # TODO: when it comes to dockerization, use CMD ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"] 
-        '''
-        self.logger.info(f'using fastapi host {config_settings.host} at port {config_settings.port} ')
+    #     # TODO: when it comes to dockerization, use CMD ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"] 
+    #     '''
+    #     self.logger.info(f'using fastapi host {config_settings.host} at port {config_settings.port} ')
 
-        uvicorn.run(
-            'src.rag_scripts.api_connections.api:app', # NOTE: this format requires that this file be called from src. ... as py module 
-            host = config_settings.host, 
-            port = config_settings.port, 
-            reload = False 
-        )
+    #     uvicorn.run(
+    #         'src.rag_scripts.api_connections.api:app', # NOTE: this format requires that this file be called from src. ... as py module 
+    #         host = config_settings.host, 
+    #         port = config_settings.port, 
+    #         reload = False 
+    #     )
 
+    # # FIXME depricated, pass code from api directly to get_fulltext
+    # # DONE: figure out connection to ingestion driver 
+    # def ingestion_phase(self, queries: list[str]): 
+    #     '''
+    #     calliing this with qqueries does the following:
+    #         qureies the openalex api 
+    #         downloads papers if not already seen 
+    #         extracts full text with parsing and quality check 
+    #         chunks text 
+    #         passes chunks to retreivers to update their corpus 
+    #     '''
+    #     ingestion = Ingestion(queries) # give queries to get retriver updated 
 
-    # DONE: figure out connection to ingestion driver 
-    def ingestion_phase(self, queries: list[str]): 
-        '''
-        calliing this with qqueries does the following:
-            qureies the openalex api 
-            downloads papers if not already seen 
-            extracts full text with parsing and quality check 
-            chunks text 
-            passes chunks to retreivers to update their corpus 
-        '''
-        ingestion = Ingestion(queries) # give queries to get retriver updated 
-
-        ingestion.run_driver()
-        self.logger.info('ingestion phase for queries complete')
+    #     ingestion.run_driver()
+    #     self.logger.info('ingestion phase for queries complete')
 
         
+    # TODO: move retrievea phase and evaluation retrieval to its own class for ease 
+    # DONE: retrieval phase 
+    def retrieval_phase(self, query: str) -> dict[str, list[tuple[float, Chunk]] ]: 
+        ''' takes in query, and applies all defined retrievers to it'''
+
+        retrieved = {} # key, list of sorted scored chunks 
+        # baseline bm25 
+        retrieved['baseline_bm25']= data_manager.retrieverbm25_class_baseline_chunking.retrieve(query)
+        # section bm25 
+        retrieved['section_aware_bm25']= data_manager.retrieverbm25_class_section_aware_chunking.retrieve(query)
+
+        # TODO: add more retrievers as implemented 
+        # TODO check that retrievers exist  
+
+        return retrieved
+
+    def evaluation_retrieval(self) -> dict[str, dict[str,float]]: 
+        '''
+        applies the evaulation queries to retriever 
+        returns scores 
+        # TODO: connection to api
+        '''
+        # res final = {'baseline bm25': {recall at k: avg score, mmr: avg core}, 'section aware bm25': ... }
+        # res = {'baseline bm25': {recall at k: score, mmr: core}, 'section aware bm25': ... }
+        # res2 = {query 1: res, query 2: res ... }
         
-    # TODO: retrieval phase 
-    def retrieval_phase(self): 
-        pass 
+        # {recall at k: score, mmr: core} returned by metrics 
+        
+        res = {'baseline_bm25': {'r@k': 0.0, 'mrr':0.0}, 
+               'section_aware_bm25': {'r@k': 0.0, 'mrr':0.0}}
+        
+        '''
+        for query in queries: 
+            get the response from each retriever 
+            for retriever response in retreiver set: 
+                score the query <- 0 multiple scores 
 
+                # score attribites: score, retiever, score type 
+        '''
+        # grab evaluation queries 
+        queries= EvaluationQueries.load_queries()
 
+        for query in queries: 
+            responses = self.retrieval_phase(query.query)
+            # the response has each retriever info, ex: baseline bm25, section aware bm25 
+            for retriever_type, response in responses.items(): 
+                # do scoring, returns from: {reacall at k : ..., mmr: .... }
+                res[retriever_type]['r@k'] = res[retriever_type]['r@k'] + RetreivalMetrics.recall_at_k(query, response)
+                res[retriever_type]['mrr'] = res[retriever_type]['mrr'] + RetreivalMetrics.mrr(query, response)
+
+        # take the averages 
+        for k1, v1 in res.items(): 
+            for k2, v2 in v1.items(): 
+                res[k1][k2] = v2 / len(queries)
+
+                
+        return res 
 
 
 # QUERIES= [
@@ -162,6 +219,8 @@ class AppStart(ABCDriver):
 #             # "LLM agents",
 #             # "RAG evaluation",
 #         ]
+
+
 # ap= AppStart()
 # ap.run_driver()
 # ap.api_spinup()

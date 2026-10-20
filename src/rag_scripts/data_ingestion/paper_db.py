@@ -56,7 +56,8 @@ class PaperDB:
         if self.connection: 
             return 
         # connection doesn't exist, so create it 
-        self.connection = sqlite3.connect(f'{FilePaths.SEEN_PAPERS}/seen_papers.db')
+        self.connection = sqlite3.connect(f'{FilePaths.SEEN_PAPERS}/seen_papers.db', 
+                                          check_same_thread=False) # FIXME can address later on for multi user interactions 
         return 
 
     def close_db(self): 
