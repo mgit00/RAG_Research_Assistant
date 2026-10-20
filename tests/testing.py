@@ -186,6 +186,8 @@ class TestingIngestion:
 # TestingIngestion().trial_evaluation()
 
 
+import uvicorn 
+from src.config.config_settings import config_settings
 
 class TestingAPI: 
     def test_grow_coprus(self): 
@@ -196,10 +198,17 @@ class TestingAPI:
 
         ap= AppStart()
         ap.run_driver()
-
+    def api_lifespan(self): 
+        uvicorn.run(
+                    'src.rag_scripts.api_connections.api:app', # NOTE: this format requires that this file be called from src. ... as py module 
+                    host = config_settings.host, 
+                    port = config_settings.port, 
+                    reload = False 
+                )
 
         
-TestingAPI().test_grow_coprus()
+# TestingAPI().test_grow_coprus()
+TestingAPI().api_lifespan()
 
 
 

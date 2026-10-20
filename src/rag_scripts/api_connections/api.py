@@ -1,20 +1,44 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 
 from src.config.rag_settings import rag_settings
 from src.schemas.payload import UpdateSettings
 
-from src.pipeline.app_start import AppCalls
+from src.pipeline.app_start import AppStart
 
-# TODO: add lifecycle for api app 
+from contextlib import asynccontextmanager
+
+# DONE: add lifecycle for api app 
+@asynccontextmanager
+async def rag_lifespan(app: FastAPI): 
+    print('lifespan starting ')
+
+    app_start  = AppStart() # init here to bind everything to lifespan 
+    # from calling open_data_manager with this, the data_manager is bound to this thread 
+
+    app_start.run_driver()
+    # CALL ap.open_data_manager() done through run driver 
+
+    # assign AppStart object to app.state so that functions can call it 
+    app.state.app_start_instance= app_start 
+
+    # spin up api 
+    yield 
+
+    app_start.close_driver() # close db
+
+    print('lifespan closing ')
+
 # TODO: add command to update corpus 
 
 
-# calling from terminal is filepath: FastAPI app name --> uvicorn app.api:app 
+
+# NOTE calling from terminal is filepath: FastAPI app name --> uvicorn app.api:app 
 app = FastAPI(
     title = 'RAG for Research', 
     description=' Retrieval Augmented Generation', 
-    version= '0.1.0' # labels application, doesn't change routing
+    version= '0.1.0', # labels application, doesn't change routing
     # to change routing, use API router
+    lifespan=rag_lifespan
 )
 
 @app.get('/')
@@ -58,31 +82,47 @@ def update_rag_settings(payload: UpdateSettings):
 
     return get_rag_settings() 
 
+
+
 @app.post('/retrieval/querying')
-def retrieval_query(query: str): 
+def retrieval_query( request: Request, query: str =  "how do humans differ from LMs when creating content?"): 
+    '''
+    given a query, return the top associated chunk from each retriever
+    ''' 
+    app_start = request.app.state.app_start_instance 
+
+    all_retrievers_output = app_start.retrieval_phase(query)
+
+    # NOTE: can also do top k results posted 
+    res= {} # retriever name with top chunk result 
+
+    for retriever_name, result in all_retrievers_output.items():
+        res[retriever_name] = f'top response is: {result[0][1].text_chunk} from paper {result[0][1].paper_id} '
+        # for r in result: print(r[0], r[1].text_chunk[:50]) # for top k printing 
+   
+    return res 
 
 
 
-# @app.post('/ingestion/grow_corpus')
-# def ingestion_grow_corpus(queries: list[str] = ["retrieval augmented generation"] ): 
-#     '''
-#     this is used for the ingestion part of the rag model 
-#     normally, the rag retrivers will be periodically updated with new data
-#         # TODO: periodically update corpus 
-#     but i want the user to be able to manually force this update with their own queries 
-#         # TODO: ? excess functionality? eventually phase this st. the updates are done with the queries in memory
-#     '''
-#     # FIXME, figure out how to deal with muli users, error from threads: sqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. 
+# FIXME, figure out how to deal with muli users, error from threads: sqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. 
+@app.post('/ingestion/grow_corpus')
+def ingestion_grow_corpus( request: Request, queries: list[str] = ["retrieval augmented generation"]): # TODO 
+    app_start = request.app.state.app_start_instance 
 
-#     # given list of queries and rag_settings alredy present, call the ingestion pipeline 
+    app_start.ingestion_phase(queries)
+    return  
 
-#     print(queries)
-#     AppCalls.ingestion_phase(queries)
+
+@app.post('/retrieval/evaluation_querying')
+def evaluate_queries(request: Request): 
+    '''
+    return the scoring for the retrievers from the evaluation queries 
+    '''
+    app_start = request.app.state.app_start_instance 
+    res = app_start.evaluation_retrieval()
+    return res 
     
-#     return queries 
-    
-# FIXME data management opening and closing in fastapi 
-    
+
 
 # --- 
 
