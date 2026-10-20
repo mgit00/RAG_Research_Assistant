@@ -13,7 +13,7 @@ from src.config.data_management import data_manager
 from src.config.config_settings import config_settings
 from src.config.rag_settings import rag_settings
 
-from src.pipeline.ingestion import Ingestion
+# from src.pipeline.ingestion import Ingestion
 
 # retrieval 
 from src.schemas.ingestion_basemodel import Chunk
@@ -134,21 +134,21 @@ class AppStart(ABCDriver):
             reload = False 
         )
 
-    # FIXME depricated, pass code from api directly to get_fulltext
-    # DONE: figure out connection to ingestion driver 
-    def ingestion_phase(self, queries: list[str]): 
-        '''
-        calliing this with qqueries does the following:
-            qureies the openalex api 
-            downloads papers if not already seen 
-            extracts full text with parsing and quality check 
-            chunks text 
-            passes chunks to retreivers to update their corpus 
-        '''
-        ingestion = Ingestion(queries) # give queries to get retriver updated 
+    # # FIXME depricated, pass code from api directly to get_fulltext
+    # # DONE: figure out connection to ingestion driver 
+    # def ingestion_phase(self, queries: list[str]): 
+    #     '''
+    #     calliing this with qqueries does the following:
+    #         qureies the openalex api 
+    #         downloads papers if not already seen 
+    #         extracts full text with parsing and quality check 
+    #         chunks text 
+    #         passes chunks to retreivers to update their corpus 
+    #     '''
+    #     ingestion = Ingestion(queries) # give queries to get retriver updated 
 
-        ingestion.run_driver()
-        self.logger.info('ingestion phase for queries complete')
+    #     ingestion.run_driver()
+    #     self.logger.info('ingestion phase for queries complete')
 
         
         

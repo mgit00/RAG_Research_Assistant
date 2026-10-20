@@ -212,6 +212,15 @@ TestingAPI().api_lifespan()
 
 
 
+# from src.constants.filepaths import FilePaths
+
+# from pathlib import Path 
+
+# p = Path(FilePaths.PROCESSED_PDFS.value) 
+# fs= list(p.glob('*.jsonl'))
+# print(fs)
+
+
 # python -m tests.testing
 
 

@@ -5,6 +5,7 @@ from src.schemas.payload import UpdateSettings
 
 from src.pipeline.app_start import AppStart
 from src.pipeline.ingestion_subdrivers.get_fulltext import GetFulltext
+from src.pipeline.ingestion_subdrivers.update_chunk_retriever import UpdateChunkRetriever
 
 from contextlib import asynccontextmanager
 
@@ -85,29 +86,10 @@ def update_rag_settings(payload: UpdateSettings):
 
 
 
-@app.post('/retrieval/querying')
-def retrieval_query( request: Request, query: str =  "how do humans differ from LMs when creating content?"): 
-    '''
-    given a query, return the top associated chunk from each retriever
-    ''' 
-    app_start = request.app.state.app_start_instance 
-
-    all_retrievers_output = app_start.retrieval_phase(query)
-
-    # NOTE: can also do top k results posted 
-    res= {} # retriever name with top chunk result 
-
-    for retriever_name, result in all_retrievers_output.items():
-        res[retriever_name] = f'top response is: {result[0][1].text_chunk} from paper {result[0][1].paper_id} '
-        # for r in result: print(r[0], r[1].text_chunk[:50]) # for top k printing 
-   
-    return res 
-
-
 
 # FIXME, figure out how to deal with muli users, error from threads: sqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. 
 @app.post('/ingestion/grow_corpus')
-def ingestion_grow_corpus( request: Request, queries: list[str] = [
+def ingestion_grow_corpus( request: Request, queries: list[str] = [ # fixme can remove request 
                 "retrieval augmented generation",
                 "large language models",
                 'W4319662928', 
@@ -118,6 +100,9 @@ def ingestion_grow_corpus( request: Request, queries: list[str] = [
                 "W4393147129",
                 "W4402670290",
                 "W4411630045",
+                # 'W4384071683', 
+                'models encode clinical knowledge '
+
     
                 # "transformers",
                 # "text embeddings",
@@ -142,6 +127,44 @@ def ingestion_grow_corpus( request: Request, queries: list[str] = [
         res[document.title] = document.paper_id
 
     return 'ingestion phase complete, the following papers were added to corpus', res 
+
+
+@app.post('/ingestion/chunk_corpus_retriever_update')
+def ingestion_chunk_corpus(): 
+    '''
+    chunk the entire corpus and save to disk
+    clear out file first .... 
+    '''
+    UpdateChunkRetriever().run_driver()
+    return 'chunks created and used to update retrievers'
+
+# @app.post('/ingestion/update_retrievers')
+# def ingestion_update_retrievers(): 
+#     '''
+#     pass all the text chunks to each of the retrievers
+#     '''
+#     pass 
+# # TODO 
+
+
+
+@app.post('/retrieval/querying')
+def retrieval_query( request: Request, query: str =  "how do humans differ from LMs when creating content?"): 
+    '''
+    given a query, return the top associated chunk from each retriever
+    ''' 
+    app_start = request.app.state.app_start_instance 
+
+    all_retrievers_output = app_start.retrieval_phase(query)
+
+    # NOTE: can also do top k results posted 
+    res= {} # retriever name with top chunk result 
+
+    for retriever_name, result in all_retrievers_output.items():
+        res[retriever_name] = f'top response is: {result[0][1].text_chunk} from paper {result[0][1].paper_id} '
+        # for r in result: print(r[0], r[1].text_chunk[:50]) # for top k printing 
+   
+    return res 
 
 
 @app.post('/retrieval/evaluation_querying')
