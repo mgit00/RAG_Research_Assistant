@@ -13,7 +13,7 @@ from src.config.data_management import data_manager
 from src.config.config_settings import config_settings
 from src.config.rag_settings import rag_settings
 
-from src.pipeline.ingestion import Ingestion
+# from src.pipeline.ingestion import Ingestion
 
 # retrieval 
 from src.schemas.ingestion_basemodel import Chunk
@@ -113,44 +113,45 @@ class AppStart(ABCDriver):
         # pass 
 
 
-    ### main internal code controllers ---- 
-    def api_spinup(self) -> None: 
-        '''
-        create the endpoint that the user can use to interact with the application
-        careful with calling this function 
-        uvicorn.run() is a blocking call, code pauses here forever until the server stops
-            running other background things while the server runs is not possible unless threading is used 
-            FIXME learn more about threading.Thread or multiprocessing.Process 
+    # ### main internal code controllers ---- 
+    # ### FIXME not used anymore 
+    # def api_spinup(self) -> None: 
+    #     '''
+    #     create the endpoint that the user can use to interact with the application
+    #     careful with calling this function 
+    #     uvicorn.run() is a blocking call, code pauses here forever until the server stops
+    #         running other background things while the server runs is not possible unless threading is used 
+    #         FIXME learn more about threading.Thread or multiprocessing.Process 
 
-        # TODO: when it comes to dockerization, use CMD ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"] 
-        '''
-        self.logger.info(f'using fastapi host {config_settings.host} at port {config_settings.port} ')
+    #     # TODO: when it comes to dockerization, use CMD ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"] 
+    #     '''
+    #     self.logger.info(f'using fastapi host {config_settings.host} at port {config_settings.port} ')
 
-        uvicorn.run(
-            'src.rag_scripts.api_connections.api:app', # NOTE: this format requires that this file be called from src. ... as py module 
-            host = config_settings.host, 
-            port = config_settings.port, 
-            reload = False 
-        )
+    #     uvicorn.run(
+    #         'src.rag_scripts.api_connections.api:app', # NOTE: this format requires that this file be called from src. ... as py module 
+    #         host = config_settings.host, 
+    #         port = config_settings.port, 
+    #         reload = False 
+    #     )
 
+    # # FIXME depricated, pass code from api directly to get_fulltext
+    # # DONE: figure out connection to ingestion driver 
+    # def ingestion_phase(self, queries: list[str]): 
+    #     '''
+    #     calliing this with qqueries does the following:
+    #         qureies the openalex api 
+    #         downloads papers if not already seen 
+    #         extracts full text with parsing and quality check 
+    #         chunks text 
+    #         passes chunks to retreivers to update their corpus 
+    #     '''
+    #     ingestion = Ingestion(queries) # give queries to get retriver updated 
 
-    # DONE: figure out connection to ingestion driver 
-    def ingestion_phase(self, queries: list[str]): 
-        '''
-        calliing this with qqueries does the following:
-            qureies the openalex api 
-            downloads papers if not already seen 
-            extracts full text with parsing and quality check 
-            chunks text 
-            passes chunks to retreivers to update their corpus 
-        '''
-        ingestion = Ingestion(queries) # give queries to get retriver updated 
-
-        ingestion.run_driver()
-        self.logger.info('ingestion phase for queries complete')
+    #     ingestion.run_driver()
+    #     self.logger.info('ingestion phase for queries complete')
 
         
-        
+    # TODO: move retrievea phase and evaluation retrieval to its own class for ease 
     # DONE: retrieval phase 
     def retrieval_phase(self, query: str) -> dict[str, list[tuple[float, Chunk]] ]: 
         ''' takes in query, and applies all defined retrievers to it'''

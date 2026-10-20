@@ -4,6 +4,8 @@ from src.config.rag_settings import rag_settings
 from src.schemas.payload import UpdateSettings
 
 from src.pipeline.app_start import AppStart
+from src.pipeline.ingestion_subdrivers.get_fulltext import GetFulltext
+from src.pipeline.ingestion_subdrivers.update_chunk_retriever import UpdateChunkRetriever
 
 from contextlib import asynccontextmanager
 
@@ -16,7 +18,7 @@ async def rag_lifespan(app: FastAPI):
     # from calling open_data_manager with this, the data_manager is bound to this thread 
 
     app_start.run_driver()
-    # CALL ap.open_data_manager() done through run driver 
+    # CALL ap.open_data_manager() done through run_driver 
 
     # assign AppStart object to app.state so that functions can call it 
     app.state.app_start_instance= app_start 
@@ -84,6 +86,68 @@ def update_rag_settings(payload: UpdateSettings):
 
 
 
+
+# FIXME, figure out how to deal with muli users, error from threads: sqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. 
+@app.post('/ingestion/grow_paper_corpus')
+def ingestion_grow_paper_corpus( request: Request, queries: list[str] = [ # fixme can remove request 
+                "retrieval augmented generation",
+                "large language models",
+                'W4319662928', 
+                'large language models for education',
+                # "W4389519118", 
+                'Active Retrieval Augmented Generation',
+                "W4389984066",
+                "W4393147129",
+                "W4402670290",
+                "W4411630045",
+                # 'W4384071683', 
+                'models encode clinical knowledge '
+
+    
+                # "transformers",
+                # "text embeddings",
+                # "vector databases",
+                # "LLM agents",
+                # "RAG evaluation",
+            ]): # TODO 
+    '''
+    given a list of queries, get the associated documents 
+    the papers will be downloaded, parsed, and quality checked to make the full text documents 
+    return the list of newly made document ids to user 
+    '''
+    # app_start = request.app.state.app_start_instance # FIXME, the call was depricated, call fulltext directly now
+    # app_start.ingestion_phase(queries)
+
+    res = {}
+    documents = GetFulltext(queries).run_driver()
+    if not documents: 
+        return 'all associated papers already exist in application, no need to download and process'
+   
+    for document in documents: 
+        res[document.title] = document.paper_id
+
+    return 'ingestion phase complete, the following papers were added to corpus', res 
+
+
+@app.post('/ingestion/chunk_corpus_retriever_update')
+def ingestion_chunk_corpus(): 
+    '''
+    chunk the entire corpus and save to disk
+    clear out file first .... 
+    '''
+    UpdateChunkRetriever().run_driver()
+    return 'chunks created and used to update retrievers'
+
+# @app.post('/ingestion/update_retrievers')
+# def ingestion_update_retrievers(): 
+#     '''
+#     pass all the text chunks to each of the retrievers
+#     '''
+#     pass 
+# # TODO 
+
+
+
 @app.post('/retrieval/querying')
 def retrieval_query( request: Request, query: str =  "how do humans differ from LMs when creating content?"): 
     '''
@@ -101,34 +165,6 @@ def retrieval_query( request: Request, query: str =  "how do humans differ from 
         # for r in result: print(r[0], r[1].text_chunk[:50]) # for top k printing 
    
     return res 
-
-
-
-# FIXME, figure out how to deal with muli users, error from threads: sqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. 
-@app.post('/ingestion/grow_corpus')
-def ingestion_grow_corpus( request: Request, queries: list[str] = [
-                "retrieval augmented generation",
-                "large language models",
-                'W4319662928', 
-                'large language models for education',
-                # "W4389519118", 
-                'Active Retrieval Augmented Generation',
-                "W4389984066",
-                "W4393147129",
-                "W4402670290",
-                "W4411630045",
-    
-                # "transformers",
-                # "text embeddings",
-                # "vector databases",
-                # "LLM agents",
-                # "RAG evaluation",
-            ]): # TODO 
-    
-    app_start = request.app.state.app_start_instance 
-
-    app_start.ingestion_phase(queries)
-    return 'ingestion phase complete'
 
 
 @app.post('/retrieval/evaluation_querying')

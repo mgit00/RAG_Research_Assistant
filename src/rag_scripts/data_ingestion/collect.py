@@ -46,6 +46,7 @@ class Collect:
             self.logger.debug(f'api querying {rag_settings.response_count}: '+ query)
 
             for paper in search_results['results']: 
+                
                 paper_info = {
                     "paper_id": paper.get('id') ,
                     "title": paper.get("display_name"),
@@ -58,10 +59,11 @@ class Collect:
                     # "locations": paper.get("locations", []),
                 }
                 
- 
                 all_papers.append(OpenAlexPaper(**paper_info)) 
 
         # self.write_collected_papers(all_papers) # save metadata/papers.jsonl to disk 
+        
+
         return all_papers
 
      
