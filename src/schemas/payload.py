@@ -20,5 +20,6 @@ class UpdateSettings(BaseModel):
     response_count: int | None = None 
     chunk_size: int| None = None 
     chunk_overlap: int| None = None 
+    retrival_k: int|None = None 
 
 

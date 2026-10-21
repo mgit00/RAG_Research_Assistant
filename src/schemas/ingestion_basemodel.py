@@ -16,13 +16,13 @@ class OpenAlexPaper(BaseModel):
     each paper with this structure in data/metadata/papers.jsonl 
     '''
     paper_id: str 
-    title : str 
-    doi: str 
-    year: int 
-    citation_count: int 
-    openalex_url : str 
+    title : str = ''
+    doi: str = ''
+    year: int = 0 
+    citation_count: int = 0 
+    openalex_url : str = ''
     first_pdf_url: str 
-    source: str 
+    source: str = ''
     locations: list |None = None 
 
 

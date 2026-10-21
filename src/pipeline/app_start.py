@@ -22,6 +22,7 @@ from src.evaluation.queries import EvaluationQueries
 # import uvicorn
 from src.evaluation.metrics import RetreivalMetrics
 
+from tqdm import tqdm 
 
 
 # FIXME redo and maybe split this class so that ingestion and retrieval can be grabbed by api.py 
@@ -76,9 +77,9 @@ class AppStart(ABCDriver):
         use the data_manager instance to do all adjustments 
         '''
         # data_management.py, data_manager alreaded established connections to data holders  
-        # open and get db table 
-        data_manager.paperdb_class.open_db()
-        data_manager.paperdb_class.get_table() # NOTE: this has to be done only once here, no need to do again when inputing new rows
+        # # open and get db table # NOTE done seperatedly for ingestion downloading phase only 
+        # data_manager.paperdb_class.open_db()
+        # data_manager.paperdb_class.get_table() # NOTE: this has to be done only once here, no need to do again when inputing new rows
 
         # get or make bm25 retrievers 
             # baseline 
@@ -103,8 +104,8 @@ class AppStart(ABCDriver):
         use the data_manager instance to do all adjustments 
         ensure that the updated data in working memory is used to update disk data 
         '''
-        # close db to free up memory 
-        data_manager.paperdb_class.close_db()
+        # # close db to free up memory 
+        # data_manager.paperdb_class.close_db()
 
         # save all retrievers to preserve updates 
         data_manager.retrieverbm25_class_baseline_chunking.save_retriever()
@@ -168,7 +169,7 @@ class AppStart(ABCDriver):
         retrieved['baseline_bm25']= data_manager.retrieverbm25_class_baseline_chunking.retrieve(query)
         # section bm25 
         retrieved['section_aware_bm25']= data_manager.retrieverbm25_class_section_aware_chunking.retrieve(query)
-        # dense retrievers
+        # # dense retrievers
         retrieved['baseline_dense_retriever']= data_manager.retriever_dense_class_baseline_chunking.retrieve(query)
         retrieved['section_aware_dense_retriever']= data_manager.retriever_dense_class_section_aware_chunking.retrieve(query)
 
@@ -204,11 +205,11 @@ class AppStart(ABCDriver):
                 # score attribites: score, retiever, score type 
         '''
         # grab evaluation queries 
-        queries= EvaluationQueries.load_queries()
+        queries= EvaluationQueries().load_queries()
 
         # FIXME pre make the embeddings so that score is faster to calculate 
 
-        for query in queries: 
+        for query in tqdm(queries, desc= 'Evaluating queries'): 
             responses = self.retrieval_phase(query.query)
             # the response has each retriever info, ex: baseline bm25, section aware bm25 
             for retriever_type, response in responses.items(): 

@@ -1,7 +1,7 @@
 
 # FIXME: can delete 
 
-from src.schemas.db_basemodel import SeenPapersInfo
+# from src.schemas.db_basemodel import SeenPapersInfo
 
 # class SeenPapersInfo(BaseModel): 
 #     '''
@@ -27,28 +27,34 @@ from src.schemas.db_basemodel import SeenPapersInfo
 #     citation_count: int 
 
 
-paper = SeenPapersInfo(paper_id='id', 
-                       status='successful', 
-                       url= 'ur', 
-                       doi= 'd', 
-                       year= 1,
-                       citation_count=2)
-print(paper)
+# paper = SeenPapersInfo(paper_id='id', 
+#                        status='successful', 
+#                        url= 'ur', 
+#                        doi= 'd', 
+#                        year= 1,
+#                        citation_count=2)
+# print(paper)
 
 
-k = paper.model_dump().values()
-print(k)
+# k = paper.model_dump().values()
+# print(k)
 
 
-print(list(k))
-print(str(list(k)))
+# print(list(k))
+# print(str(list(k)))
 
 
-a= ','.join(k)
-print(s)
+# a= ','.join(k)
+# print(s)
 
 
 
+from src.rag_scripts.data_ingestion.paper_db import PaperDB
+print('here')
+pdb = PaperDB()
+pdb.open_db()
+r= pdb.read_db()
+pdb.close_db()
 # python -m src.rag_scripts.del
 
 

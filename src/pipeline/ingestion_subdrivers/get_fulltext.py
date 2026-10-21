@@ -97,19 +97,21 @@ class GetFulltext(ABCDriver):
                 # place to documents list 
                 full_texts.append(document)
                 # add seen_papers entry, place into live letter queue 
-                seen_papers.append(SeenPapersInfo(
-                    paper_id = paper.paper_id, 
-                    status= 'successful', 
-                    url= paper.first_pdf_url, doi= paper.doi, year= paper.year, citation_count=paper.citation_count
-                ))
+                # seen_papers.append(SeenPapersInfo(
+                #     paper_id = paper.paper_id, 
+                #     status= 'successful', 
+                #     url= paper.first_pdf_url, doi= paper.doi, year= paper.year, citation_count=paper.citation_count
+                # ))
+                seen_papers.append(SeenPapersInfo(**{'status':'successful'}, **paper.model_dump()))
             else: 
                 self.logger.warning(f'{paper.paper_id} in dlq, it cannot be downloaded and processsed ')
                 # add seen_papers entry, place into dead letter queue 
-                seen_papers.append(SeenPapersInfo(
-                    paper_id = paper.paper_id, 
-                    status= 'failed', 
-                    url= paper.first_pdf_url, doi= paper.doi, year= paper.year, citation_count=paper.citation_count
-                ))
+                # seen_papers.append(SeenPapersInfo(
+                #     paper_id = paper.paper_id, 
+                #     status= 'failed', 
+                #     url= paper.first_pdf_url, doi= paper.doi, year= paper.year, citation_count=paper.citation_count
+                # ))
+                seen_papers.append(SeenPapersInfo(**{'status':'failed'}, **paper.model_dump()))
 
             self.logger.debug(f'text extracted from {paper.paper_id}')
         # now, all the papers which are not previously inserted into corpus, are put through processing 

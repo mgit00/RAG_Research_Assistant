@@ -79,12 +79,15 @@ class PaperDB:
         table = """
             CREATE TABLE IF NOT EXISTS papers (
             db_id INTEGER PRIMARY KEY AUTOINCREMENT, 
-            paper_id TEXT UNIQUE, 
             status TEXT, 
-            url TEXT, 
+            paper_id TEXT UNIQUE, 
+            title TEXT, 
             doi TEXT, 
             year INTEGER, 
-            citation_count INTEGER
+            citation_count INTEGER, 
+            openalex_url TEXT, 
+            first_pdf_url TEXT, 
+            source TEXT
             )
             """
 
@@ -122,8 +125,8 @@ class PaperDB:
             # otherwise the entite batch isn't updated 
             # this means that the try except block isn't needed, whereas it is needed in just INSERT
             insert_command = f"""
-            INSERT OR IGNORE INTO {self.db_name} (paper_id, status, url, doi, year, citation_count)
-            VALUES (:paper_id, :status, :url, :doi, :year, :citation_count)
+            INSERT OR IGNORE INTO {self.db_name} (status, paper_id, title, doi, year, citation_count, openalex_url, first_pdf_url, source)
+            VALUES (:status, :paper_id, :title, :doi, :year, :citation_count, :openalex_url, :first_pdf_url, :source)
             """
             cursor.executemany(insert_command, [paper.model_dump() for paper in papers])
         except: 
@@ -147,7 +150,7 @@ class PaperDB:
 
         cursor = self.connection.cursor()
 
-        selecting = f"""SELECT db_id, paper_id, status FROM {self.db_name}"""
+        selecting = f"""SELECT paper_id, title FROM {self.db_name}"""
         cursor.execute(selecting)
         selected = cursor.fetchall()
 
