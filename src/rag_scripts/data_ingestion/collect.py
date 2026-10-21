@@ -46,11 +46,10 @@ class Collect:
             self.logger.debug(f'api querying {rag_settings.response_count}: '+ query)
 
             for paper in search_results['results']: 
-                
                 paper_info = {
                     "paper_id": paper.get('id') ,
                     "title": paper.get("display_name"),
-                    "doi": paper.get("doi"),
+                    "doi": paper.get("doi") ,
                     "year": paper.get("publication_year"),
                     "citation_count": paper.get("cited_by_count", 0),
                     "openalex_url": paper.get('id') ,
@@ -58,8 +57,16 @@ class Collect:
                     "source": 'openalex',
                     # "locations": paper.get("locations", []),
                 }
+
+                # remove None keys to enable to fall back to defaults 
+                paper_info = {key: val for key, val in paper_info.items() if val!= None  }
                 
-                all_papers.append(OpenAlexPaper(**paper_info)) 
+
+                # keep in try except block if something goes wrong with validation 
+                try: 
+                    all_papers.append(OpenAlexPaper(**paper_info)) 
+                except: 
+                    continue 
 
         # self.write_collected_papers(all_papers) # save metadata/papers.jsonl to disk 
         

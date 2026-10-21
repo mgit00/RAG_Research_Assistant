@@ -3,7 +3,7 @@
     "title": "Active Retrieval Augmented Generation",
     "doi": "https://doi.org/10.18653/v1/2023.emnlp-main.495",
     "year": 2023,
-    "citation_count": 476,
+    "citation_count": 483,
     "openalex_url": "https://openalex.org/W4389519118",
     "first_pdf_url": "https://aclanthology.org/2023.emnlp-main.495.pdf",
     "source": "openalex",
@@ -16,7 +16,7 @@
     "title": "Benchmarking Retrieval-Augmented Generation for Medicine",
     "doi": "https://doi.org/10.18653/v1/2024.findings-acl.372",
     "year": 2024,
-    "citation_count": 304,
+    "citation_count": 305,
     "openalex_url": "https://openalex.org/W4402670290",
     "first_pdf_url": "https://aclanthology.org/2024.findings-acl.372.pdf",
     "source": "openalex",
@@ -42,9 +42,87 @@
     "title": "Benchmarking Large Language Models in Retrieval-Augmented Generation",
     "doi": "https://doi.org/10.1609/aaai.v38i16.29728",
     "year": 2024,
-    "citation_count": 447,
+    "citation_count": 449,
     "openalex_url": "https://openalex.org/W4393147129",
     "first_pdf_url": "https://ojs.aaai.org/index.php/AAAI/article/download/29728/31250",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4416379250",
+    "title": "Graph Retrieval-Augmented Generation: A Survey",
+    "doi": "https://doi.org/10.1145/3777378",
+    "year": 2025,
+    "citation_count": 201,
+    "openalex_url": "https://openalex.org/W4416379250",
+    "first_pdf_url": "https://arxiv.org/pdf/2408.08921",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4389984066",
+    "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+    "doi": "https://doi.org/10.48550/arxiv.2312.10997",
+    "year": 2023,
+    "citation_count": 873,
+    "openalex_url": "https://openalex.org/W4389984066",
+    "first_pdf_url": "https://arxiv.org/pdf/2312.10997",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4411120544",
+    "title": "GRAG: Graph Retrieval-Augmented Generation",
+    "doi": "https://doi.org/10.18653/v1/2025.findings-naacl.232",
+    "year": 2025,
+    "citation_count": 95,
+    "openalex_url": "https://openalex.org/W4411120544",
+    "first_pdf_url": "https://aclanthology.org/2025.findings-naacl.232.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4416034797",
+    "title": "LightRAG: Simple and Fast Retrieval-Augmented Generation",
+    "doi": "https://doi.org/10.18653/v1/2025.findings-emnlp.568",
+    "year": 2025,
+    "citation_count": 201,
+    "openalex_url": "https://openalex.org/W4416034797",
+    "first_pdf_url": "https://aclanthology.org/2025.findings-emnlp.568.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4411630045",
+    "title": "RAGAs: Automated Evaluation of Retrieval Augmented Generation",
+    "doi": "https://doi.org/10.18653/v1/2024.eacl-demo.16",
+    "year": 2024,
+    "citation_count": 618,
+    "openalex_url": "https://openalex.org/W4411630045",
+    "first_pdf_url": "https://aclanthology.org/2024.eacl-demo.16.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4407197060",
+    "title": "Accelerating Retrieval-Augmented Generation",
+    "doi": "https://doi.org/10.1145/3669940.3707264",
+    "year": 2025,
+    "citation_count": 42,
+    "openalex_url": "https://openalex.org/W4407197060",
+    "first_pdf_url": "https://arxiv.org/pdf/2412.15246",
     "source": "openalex",
     "locations": null
 }
@@ -55,7 +133,7 @@
     "title": "A Survey of Large Language Models",
     "doi": "https://doi.org/10.1007/s11704-026-60308-3",
     "year": 2026,
-    "citation_count": 2059,
+    "citation_count": 2066,
     "openalex_url": "https://openalex.org/W4362515116",
     "first_pdf_url": "https://link.springer.com/content/pdf/10.1007/s11704-026-60308-3.pdf",
     "source": "openalex",
@@ -68,7 +146,7 @@
     "title": "A Survey on Evaluation of Large Language Models",
     "doi": "https://doi.org/10.1145/3641289",
     "year": 2024,
-    "citation_count": 3093,
+    "citation_count": 3102,
     "openalex_url": "https://openalex.org/W4391136507",
     "first_pdf_url": "https://arxiv.org/pdf/2307.03109",
     "source": "openalex",
@@ -81,7 +159,7 @@
     "title": "A Comprehensive Overview of Large Language Models",
     "doi": "https://doi.org/10.1145/3744746",
     "year": 2025,
-    "citation_count": 1233,
+    "citation_count": 1241,
     "openalex_url": "https://openalex.org/W4411403346",
     "first_pdf_url": "https://arxiv.org/pdf/2307.06435",
     "source": "openalex",
@@ -103,104 +181,52 @@
 
 
 {
-    "paper_id": "https://openalex.org/W4391097696",
-    "title": "Large Language Models in Education: Vision and Opportunities",
-    "doi": "https://doi.org/10.1109/bigdata59044.2023.10386291",
-    "year": 2023,
-    "citation_count": 151,
-    "openalex_url": "https://openalex.org/W4391097696",
-    "first_pdf_url": "https://arxiv.org/pdf/2311.13160",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4385632485",
-    "title": "Practical and ethical challenges of large language models in education: A systematic scoping review",
-    "doi": "https://doi.org/10.1111/bjet.13370",
-    "year": 2023,
-    "citation_count": 958,
-    "openalex_url": "https://openalex.org/W4385632485",
-    "first_pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/bjet.13370",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4393299838",
-    "title": "Large Language Models for Education: A Survey and Outlook",
-    "doi": "https://doi.org/10.48550/arxiv.2403.18105",
+    "paper_id": "https://openalex.org/W4390490761",
+    "title": "Explainability for Large Language Models: A Survey",
+    "doi": "https://doi.org/10.1145/3639372",
     "year": 2024,
-    "citation_count": 47,
-    "openalex_url": "https://openalex.org/W4393299838",
-    "first_pdf_url": "https://arxiv.org/pdf/2403.18105",
+    "citation_count": 674,
+    "openalex_url": "https://openalex.org/W4390490761",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3639372",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W4398794883",
-    "title": "Large Language Models for Education: A Survey",
-    "doi": "https://doi.org/10.48550/arxiv.2405.13001",
-    "year": 2024,
-    "citation_count": 22,
-    "openalex_url": "https://openalex.org/W4398794883",
-    "first_pdf_url": "https://arxiv.org/pdf/2405.13001",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4389519118",
-    "title": "Active Retrieval Augmented Generation",
-    "doi": "https://doi.org/10.18653/v1/2023.emnlp-main.495",
+    "paper_id": "https://openalex.org/W4389991792",
+    "title": "Autonomous chemical research with large language models",
+    "doi": "https://doi.org/10.1038/s41586-023-06792-0",
     "year": 2023,
-    "citation_count": 476,
-    "openalex_url": "https://openalex.org/W4389519118",
-    "first_pdf_url": "https://aclanthology.org/2023.emnlp-main.495.pdf",
+    "citation_count": 1027,
+    "openalex_url": "https://openalex.org/W4389991792",
+    "first_pdf_url": "https://www.nature.com/articles/s41586-023-06792-0.pdf",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W4376312546",
-    "title": "Active Retrieval Augmented Generation",
-    "doi": "https://doi.org/10.48550/arxiv.2305.06983",
+    "paper_id": "https://openalex.org/W4388488609",
+    "title": "Role play with large language models",
+    "doi": "https://doi.org/10.1038/s41586-023-06647-8",
     "year": 2023,
-    "citation_count": 18,
-    "openalex_url": "https://openalex.org/W4376312546",
-    "first_pdf_url": "https://arxiv.org/pdf/2305.06983",
+    "citation_count": 478,
+    "openalex_url": "https://openalex.org/W4388488609",
+    "first_pdf_url": "https://www.nature.com/articles/s41586-023-06647-8.pdf",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W4404781368",
-    "title": "Unified Active Retrieval for Retrieval Augmented Generation",
-    "doi": "https://doi.org/10.18653/v1/2024.findings-emnlp.999",
+    "paper_id": "https://openalex.org/W4401834466",
+    "title": "A survey on large language models for recommendation",
+    "doi": "https://doi.org/10.1007/s11280-024-01291-2",
     "year": 2024,
-    "citation_count": 13,
-    "openalex_url": "https://openalex.org/W4404781368",
-    "first_pdf_url": "https://aclanthology.org/2024.findings-emnlp.999.pdf",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W7154479191",
-    "title": "NaviRAG: Towards Active Knowledge Navigation for Retrieval-Augmented Generation",
-    "doi": "https://doi.org/10.48550/arxiv.2604.12766",
-    "year": 2026,
-    "citation_count": 0,
-    "openalex_url": "https://openalex.org/W7154479191",
-    "first_pdf_url": "https://arxiv.org/pdf/2604.12766",
+    "citation_count": 503,
+    "openalex_url": "https://openalex.org/W4401834466",
+    "first_pdf_url": "https://arxiv.org/pdf/2305.19860",
     "source": "openalex",
     "locations": null
 }
@@ -211,7 +237,7 @@
     "title": "Large language models encode clinical knowledge",
     "doi": "https://doi.org/10.1038/s41586-023-06291-2",
     "year": 2023,
-    "citation_count": 4002,
+    "citation_count": 4009,
     "openalex_url": "https://openalex.org/W4384071683",
     "first_pdf_url": "https://www.nature.com/articles/s41586-023-06291-2.pdf",
     "source": "openalex",
@@ -220,39 +246,663 @@
 
 
 {
-    "paper_id": "https://openalex.org/W4385307867",
-    "title": "Publisher Correction: Large language models encode clinical knowledge",
-    "doi": "https://doi.org/10.1038/s41586-023-06455-0",
+    "paper_id": "https://openalex.org/W4318149317",
+    "title": "A Watermark for Large Language Models",
+    "doi": "https://doi.org/10.48550/arxiv.2301.10226",
     "year": 2023,
-    "citation_count": 99,
-    "openalex_url": "https://openalex.org/W4385307867",
-    "first_pdf_url": "https://www.nature.com/articles/s41586-023-06455-0.pdf",
+    "citation_count": 194,
+    "openalex_url": "https://openalex.org/W4318149317",
+    "first_pdf_url": "https://arxiv.org/pdf/2301.10226",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W4377866268",
-    "title": "Clinical Camel: An Open Expert-Level Medical Language Model with Dialogue-Based Knowledge Encoding",
-    "doi": "https://doi.org/10.48550/arxiv.2305.12031",
-    "year": 2023,
-    "citation_count": 36,
-    "openalex_url": "https://openalex.org/W4377866268",
-    "first_pdf_url": "https://arxiv.org/pdf/2305.12031",
+    "paper_id": "https://openalex.org/W3171649327",
+    "title": "A survey of transformers",
+    "doi": "https://doi.org/10.1016/j.aiopen.2022.10.001",
+    "year": 2022,
+    "citation_count": 1414,
+    "openalex_url": "https://openalex.org/W3171649327",
+    "first_pdf_url": "https://www.sciencedirect.com/science/article/pii/S2666651022000146/pdf",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W4400872202",
-    "title": "Lingdan: enhancing encoding of traditional Chinese medicine knowledge for clinical reasoning tasks with large language models",
-    "doi": "https://doi.org/10.1093/jamia/ocae087",
+    "paper_id": "https://openalex.org/W3138516171",
+    "title": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+    "doi": "https://doi.org/10.1109/iccv48922.2021.00986",
+    "year": 2021,
+    "citation_count": 35210,
+    "openalex_url": "https://openalex.org/W3138516171",
+    "first_pdf_url": "https://arxiv.org/pdf/2103.14030",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4387338457",
+    "title": "A survey of the vision transformers and their CNN-transformer based variants",
+    "doi": "https://doi.org/10.1007/s10462-023-10595-0",
+    "year": 2023,
+    "citation_count": 455,
+    "openalex_url": "https://openalex.org/W4387338457",
+    "first_pdf_url": "https://arxiv.org/pdf/2305.09880",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4313007769",
+    "title": "CSWin Transformer: A General Vision Transformer Backbone with Cross-Shaped Windows",
+    "doi": "https://doi.org/10.1109/cvpr52688.2022.01181",
+    "year": 2022,
+    "citation_count": 1440,
+    "openalex_url": "https://openalex.org/W4313007769",
+    "first_pdf_url": "https://arxiv.org/pdf/2107.00652",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W3205586691",
+    "title": "Point Transformer",
+    "doi": "https://doi.org/10.1109/access.2021.3116304",
+    "year": 2021,
+    "citation_count": 297,
+    "openalex_url": "https://openalex.org/W3205586691",
+    "first_pdf_url": "https://ieeexplore.ieee.org/ielx7/6287639/6514899/09552005.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W3159645096",
+    "title": "Visual Saliency Transformer",
+    "doi": "https://doi.org/10.1109/iccv48922.2021.00468",
+    "year": 2021,
+    "citation_count": 608,
+    "openalex_url": "https://openalex.org/W3159645096",
+    "first_pdf_url": "https://arxiv.org/pdf/2104.12099",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W3172942063",
+    "title": "Scaling Vision Transformers",
+    "doi": "https://doi.org/10.1109/cvpr52688.2022.01179",
+    "year": 2022,
+    "citation_count": 887,
+    "openalex_url": "https://openalex.org/W3172942063",
+    "first_pdf_url": "https://arxiv.org/pdf/2106.04560",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4376226279",
+    "title": "Multimodal Learning With Transformers: A Survey",
+    "doi": "https://doi.org/10.1109/tpami.2023.3275156",
+    "year": 2023,
+    "citation_count": 1062,
+    "openalex_url": "https://openalex.org/W4376226279",
+    "first_pdf_url": "https://ieeexplore.ieee.org/ielx7/34/4359286/10123038.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4390874124",
+    "title": "FLatten Transformer: Vision Transformer using Focused Linear Attention",
+    "doi": "https://doi.org/10.1109/iccv51070.2023.00548",
+    "year": 2023,
+    "citation_count": 350,
+    "openalex_url": "https://openalex.org/W4390874124",
+    "first_pdf_url": "https://arxiv.org/pdf/2308.00442",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W3136635488",
+    "title": "Vision Transformers for Dense Prediction",
+    "doi": "https://doi.org/10.1109/iccv48922.2021.01196",
+    "year": 2021,
+    "citation_count": 2350,
+    "openalex_url": "https://openalex.org/W3136635488",
+    "first_pdf_url": "https://arxiv.org/pdf/2103.13413",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4386576685",
+    "title": "MTEB: Massive Text Embedding Benchmark",
+    "doi": "https://doi.org/10.18653/v1/2023.eacl-main.148",
+    "year": 2023,
+    "citation_count": 540,
+    "openalex_url": "https://openalex.org/W4386576685",
+    "first_pdf_url": "https://aclanthology.org/2023.eacl-main.148.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2971324494",
+    "title": "Spherical Text Embedding",
+    "doi": "https://doi.org/10.48550/arxiv.1911.01196",
+    "year": 2019,
+    "citation_count": 86,
+    "openalex_url": "https://openalex.org/W2971324494",
+    "first_pdf_url": "https://arxiv.org/pdf/1911.01196",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4389520346",
+    "title": "Text Embeddings Reveal (Almost) As Much As Text",
+    "doi": "https://doi.org/10.18653/v1/2023.emnlp-main.765",
+    "year": 2023,
+    "citation_count": 93,
+    "openalex_url": "https://openalex.org/W4389520346",
+    "first_pdf_url": "https://aclanthology.org/2023.emnlp-main.765.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4402672004",
+    "title": "Improving Text Embeddings with Large Language Models",
+    "doi": "https://doi.org/10.18653/v1/2024.acl-long.642",
     "year": 2024,
-    "citation_count": 81,
-    "openalex_url": "https://openalex.org/W4400872202",
-    "first_pdf_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11339528/pdf/ocae087.pdf",
+    "citation_count": 146,
+    "openalex_url": "https://openalex.org/W4402672004",
+    "first_pdf_url": "https://aclanthology.org/2024.acl-long.642.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4387031608",
+    "title": "AnglE-optimized Text Embeddings",
+    "doi": "https://doi.org/10.48550/arxiv.2309.12871",
+    "year": 2023,
+    "citation_count": 32,
+    "openalex_url": "https://openalex.org/W4387031608",
+    "first_pdf_url": "https://arxiv.org/pdf/2309.12871",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2250807343",
+    "title": "Aligning Knowledge and Text Embeddings by Entity Descriptions",
+    "doi": "https://doi.org/10.18653/v1/d15-1031",
+    "year": 2015,
+    "citation_count": 163,
+    "openalex_url": "https://openalex.org/W2250807343",
+    "first_pdf_url": "https://www.aclweb.org/anthology/D15-1031.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2963389687",
+    "title": "Learning Deep Structure-Preserving Image-Text Embeddings",
+    "doi": "https://doi.org/10.1109/cvpr.2016.541",
+    "year": 2016,
+    "citation_count": 782,
+    "openalex_url": "https://openalex.org/W2963389687",
+    "first_pdf_url": "https://arxiv.org/pdf/1511.06078",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4385570594",
+    "title": "One Embedder, Any Task: Instruction-Finetuned Text Embeddings",
+    "doi": "https://doi.org/10.18653/v1/2023.findings-acl.71",
+    "year": 2023,
+    "citation_count": 133,
+    "openalex_url": "https://openalex.org/W4385570594",
+    "first_pdf_url": "https://aclanthology.org/2023.findings-acl.71.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W7165899505",
+    "title": "BitNet Text Embeddings",
+    "doi": "https://doi.org/10.48550/arxiv.2606.25674",
+    "year": 2026,
+    "citation_count": 0,
+    "openalex_url": "https://openalex.org/W7165899505",
+    "first_pdf_url": "https://arxiv.org/pdf/2606.25674",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4385681674",
+    "title": "Towards General Text Embeddings with Multi-stage Contrastive Learning",
+    "doi": "https://doi.org/10.48550/arxiv.2308.03281",
+    "year": 2023,
+    "citation_count": 79,
+    "openalex_url": "https://openalex.org/W4385681674",
+    "first_pdf_url": "https://arxiv.org/pdf/2308.03281",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4402548504",
+    "title": "Vector Databases",
+    "doi": "https://doi.org/10.53022/oarjet.2024.7.1.0043",
+    "year": 2024,
+    "citation_count": 2,
+    "openalex_url": "https://openalex.org/W4402548504",
+    "first_pdf_url": "https://oarjpublication.com/journals/oarjet/sites/default/files/OARJET-2024-0043.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4400641571",
+    "title": "Survey of vector database management systems",
+    "doi": "https://doi.org/10.1007/s00778-024-00864-x",
+    "year": 2024,
+    "citation_count": 180,
+    "openalex_url": "https://openalex.org/W4400641571",
+    "first_pdf_url": "https://arxiv.org/pdf/2310.14021",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4360886113",
+    "title": "The Universal NFT Vector Database: A Scaleable Vector Database for NFT Similarity Matching",
+    "doi": "https://doi.org/10.48550/arxiv.2303.12998",
+    "year": 2023,
+    "citation_count": 4,
+    "openalex_url": "https://openalex.org/W4360886113",
+    "first_pdf_url": "https://arxiv.org/pdf/2303.12998",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W7112369938",
+    "title": "Information Theory for Vector Databases",
+    "doi": "",
+    "year": 2024,
+    "citation_count": 0,
+    "openalex_url": "https://openalex.org/W7112369938",
+    "first_pdf_url": "https://dash.harvard.edu/bitstreams/3febdaca-935a-447a-9305-93cb8ee09495/download",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4361807110",
+    "title": "Thistle: A Vector Database in Rust",
+    "doi": "https://doi.org/10.48550/arxiv.2303.16780",
+    "year": 2023,
+    "citation_count": 2,
+    "openalex_url": "https://openalex.org/W4361807110",
+    "first_pdf_url": "https://arxiv.org/pdf/2303.16780",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W7104846301",
+    "title": "Trading Vector Data in Vector Databases",
+    "doi": "https://doi.org/10.1109/icde65706.2026.00053",
+    "year": 2026,
+    "citation_count": 0,
+    "openalex_url": "https://openalex.org/W7104846301",
+    "first_pdf_url": "https://arxiv.org/pdf/2511.07139",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4410492435",
+    "title": "When Large Language Models Meet Vector Databases: A Survey",
+    "doi": "https://doi.org/10.1109/aixmm62960.2025.00008",
+    "year": 2025,
+    "citation_count": 64,
+    "openalex_url": "https://openalex.org/W4410492435",
+    "first_pdf_url": "https://arxiv.org/pdf/2402.01763",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4412813724",
+    "title": "High-Performance Vector Database",
+    "doi": "https://doi.org/10.20944/preprints202507.2499.v1",
+    "year": 2025,
+    "citation_count": 1,
+    "openalex_url": "https://openalex.org/W4412813724",
+    "first_pdf_url": "https://www.preprints.org/frontend/manuscript/18934a83f1fe93784c5b5d963a7b9d72/download_pub",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4407279179",
+    "title": "Harnessing vector databases: A comprehensive analysis of their role across industries",
+    "doi": "https://doi.org/10.30574/ijsra.2022.7.2.0334",
+    "year": 2022,
+    "citation_count": 34,
+    "openalex_url": "https://openalex.org/W4407279179",
+    "first_pdf_url": "https://ijsra.net/sites/default/files/IJSRA-2022-0334.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2803778394",
+    "title": "On Detecting and Removing Superficial Redundancy in Vector Databases",
+    "doi": "https://doi.org/10.1155/2018/3702808",
+    "year": 2018,
+    "citation_count": 10,
+    "openalex_url": "https://openalex.org/W2803778394",
+    "first_pdf_url": "http://downloads.hindawi.com/journals/mpe/2018/3702808.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4393160747",
+    "title": "ExpeL: LLM Agents Are Experiential Learners",
+    "doi": "https://doi.org/10.1609/aaai.v38i17.29936",
+    "year": 2024,
+    "citation_count": 155,
+    "openalex_url": "https://openalex.org/W4393160747",
+    "first_pdf_url": "https://ojs.aaai.org/index.php/AAAI/article/download/29936/31635",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4412877164",
+    "title": "Evaluation and Benchmarking of LLM Agents: A Survey",
+    "doi": "https://doi.org/10.1145/3711896.3736570",
+    "year": 2025,
+    "citation_count": 68,
+    "openalex_url": "https://openalex.org/W4412877164",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3711896.3736570",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4391620956",
+    "title": "Understanding the planning of LLM agents: A survey",
+    "doi": "https://doi.org/10.48550/arxiv.2402.02716",
+    "year": 2024,
+    "citation_count": 47,
+    "openalex_url": "https://openalex.org/W4391620956",
+    "first_pdf_url": "https://arxiv.org/pdf/2402.02716",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4412889952",
+    "title": "Unveiling Privacy Risks in LLM Agent Memory",
+    "doi": "https://doi.org/10.18653/v1/2025.acl-long.1227",
+    "year": 2025,
+    "citation_count": 23,
+    "openalex_url": "https://openalex.org/W4412889952",
+    "first_pdf_url": "https://aclanthology.org/2025.acl-long.1227.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4416384265",
+    "title": "Opponent Shaping in LLM Agents",
+    "doi": "https://doi.org/10.48550/arxiv.2510.08255",
+    "year": 2025,
+    "citation_count": 0,
+    "openalex_url": "https://openalex.org/W4416384265",
+    "first_pdf_url": "https://arxiv.org/pdf/2510.08255",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4404782859",
+    "title": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent",
+    "doi": "https://doi.org/10.18653/v1/2024.emnlp-main.929",
+    "year": 2024,
+    "citation_count": 32,
+    "openalex_url": "https://openalex.org/W4404782859",
+    "first_pdf_url": "https://aclanthology.org/2024.emnlp-main.929.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4403851983",
+    "title": "Moral Alignment for LLM Agents",
+    "doi": "https://doi.org/10.48550/arxiv.2410.01639",
+    "year": 2024,
+    "citation_count": 2,
+    "openalex_url": "https://openalex.org/W4403851983",
+    "first_pdf_url": "https://arxiv.org/pdf/2410.01639",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4405627542",
+    "title": "Agent-SafetyBench: Evaluating the Safety of LLM Agents",
+    "doi": "https://doi.org/10.48550/arxiv.2412.14470",
+    "year": 2024,
+    "citation_count": 6,
+    "openalex_url": "https://openalex.org/W4405627542",
+    "first_pdf_url": "https://arxiv.org/pdf/2412.14470",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W7212082975",
+    "title": "LLM Agents as Computational Typologists",
+    "doi": "https://doi.org/10.48550/arxiv.2609.07791",
+    "year": 2026,
+    "citation_count": 0,
+    "openalex_url": "https://openalex.org/W7212082975",
+    "first_pdf_url": "https://arxiv.org/pdf/2609.07791",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4379919478",
+    "title": "Multi-Agent Collaboration: Harnessing the Power of Intelligent LLM Agents",
+    "doi": "https://doi.org/10.48550/arxiv.2306.03314",
+    "year": 2023,
+    "citation_count": 65,
+    "openalex_url": "https://openalex.org/W4379919478",
+    "first_pdf_url": "https://arxiv.org/pdf/2306.03314",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4412377073",
+    "title": "The Viability of Crowdsourcing for RAG Evaluation",
+    "doi": "https://doi.org/10.1145/3726302.3730093",
+    "year": 2025,
+    "citation_count": 7,
+    "openalex_url": "https://openalex.org/W4412377073",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3726302.3730093",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4396243791",
+    "title": "InspectorRAGet: An Introspection Platform for RAG Evaluation",
+    "doi": "https://doi.org/10.48550/arxiv.2404.17347",
+    "year": 2024,
+    "citation_count": 2,
+    "openalex_url": "https://openalex.org/W4396243791",
+    "first_pdf_url": "https://arxiv.org/pdf/2404.17347",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4411120577",
+    "title": "InspectorRAGet: An Introspection Platform for RAG Evaluation",
+    "doi": "https://doi.org/10.18653/v1/2025.naacl-demo.13",
+    "year": 2025,
+    "citation_count": 2,
+    "openalex_url": "https://openalex.org/W4411120577",
+    "first_pdf_url": "https://aclanthology.org/2025.naacl-demo.13.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W7204246190",
+    "title": "The RAT: A Unified Bayesian Model for RAG Evaluation",
+    "doi": "https://doi.org/10.48550/arxiv.2608.24753",
+    "year": 2026,
+    "citation_count": 0,
+    "openalex_url": "https://openalex.org/W7204246190",
+    "first_pdf_url": "https://arxiv.org/pdf/2608.24753",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W7160923717",
+    "title": "Generating Leakage-Free Benchmarks for Robust RAG Evaluation",
+    "doi": "https://doi.org/10.48550/arxiv.2605.08838",
+    "year": 2026,
+    "citation_count": 0,
+    "openalex_url": "https://openalex.org/W7160923717",
+    "first_pdf_url": "https://arxiv.org/pdf/2605.08838",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4412945639",
+    "title": "RAGEval: Scenario Specific RAG Evaluation Dataset Generation Framework",
+    "doi": "https://doi.org/10.18653/v1/2025.acl-long.418",
+    "year": 2025,
+    "citation_count": 20,
+    "openalex_url": "https://openalex.org/W4412945639",
+    "first_pdf_url": "https://aclanthology.org/2025.acl-long.418.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4402703492",
+    "title": "RAGEval: Scenario Specific RAG Evaluation Dataset Generation Framework",
+    "doi": "https://doi.org/10.48550/arxiv.2408.01262",
+    "year": 2024,
+    "citation_count": 2,
+    "openalex_url": "https://openalex.org/W4402703492",
+    "first_pdf_url": "https://arxiv.org/pdf/2408.01262",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4412888015",
+    "title": "GaRAGe: A Benchmark with Grounding Annotations for RAG Evaluation",
+    "doi": "https://doi.org/10.18653/v1/2025.findings-acl.875",
+    "year": 2025,
+    "citation_count": 7,
+    "openalex_url": "https://openalex.org/W4412888015",
+    "first_pdf_url": "https://aclanthology.org/2025.findings-acl.875.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4416037024",
+    "title": "OmniEval: An Omnidirectional and Automatic RAG Evaluation Benchmark in Financial Domain",
+    "doi": "https://doi.org/10.18653/v1/2025.emnlp-main.292",
+    "year": 2025,
+    "citation_count": 13,
+    "openalex_url": "https://openalex.org/W4416037024",
+    "first_pdf_url": "https://aclanthology.org/2025.emnlp-main.292.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4412886939",
+    "title": "Generating Q&A Benchmarks for RAG Evaluation in Enterprise Settings",
+    "doi": "https://doi.org/10.18653/v1/2025.acl-industry.33",
+    "year": 2025,
+    "citation_count": 4,
+    "openalex_url": "https://openalex.org/W4412886939",
+    "first_pdf_url": "https://aclanthology.org/2025.acl-industry.33.pdf",
     "source": "openalex",
     "locations": null
 }

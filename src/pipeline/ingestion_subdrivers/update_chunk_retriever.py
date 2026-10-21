@@ -22,6 +22,7 @@ class UpdateChunkRetriever(ABCDriver):
         # CALL: nothing is needed to be passed (read from disk), and nothing is returned (data_manager state is updated )
         # FIXME when to resave state ??????
         # FIXME remove all files in chunk folders first 
+        # FIXME what if no papers found? give error exception
 
         this passes data in disk to chunking and retriever updates 
         '''
@@ -65,6 +66,10 @@ class UpdateChunkRetriever(ABCDriver):
         data_manager.retrieverbm25_class_baseline_chunking.update_retriever(baseline_chunks,[] ) # FIXME: section_aware_chunks, self.queries) track queries somewhere, should be matched with all data in processed disk, or remove feature here and just track gloablly in disk 
         # update section aware bm25 
         data_manager.retrieverbm25_class_section_aware_chunking.update_retriever(section_aware_chunks, [])
+        # update baseline dense 
+        data_manager.retriever_dense_class_baseline_chunking.update_retriever(baseline_chunks)
+        # update section aware dense 
+        data_manager.retriever_dense_class_section_aware_chunking.update_retriever(section_aware_chunks)
 
 
     

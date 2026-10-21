@@ -31,10 +31,10 @@ class RetreivalMetrics:
 
         paper_results = [ result[1].paper_id for result in results ]
 
-        if eval_query.relevant_paper[0] in paper_results: 
-            return 1 
-        else: 
-            return 0 
+        for paper in eval_query.relevant_paper: 
+            if paper in paper_results: 
+                return 1 
+        return 0 
        
 
 
@@ -45,13 +45,17 @@ class RetreivalMetrics:
         measures how deep down the list the first relevant document appear
         '''
         results = [result[1].paper_id for result in results_metadata]
+        
+        for paper in eval_query.relevant_paper: 
+            if paper not in results: 
+                continue 
+            score_raw = results.index(paper) # find first instance of paper 
+            
+            return 1/ (score_raw+ 1) # for indexing, also prevents div by 0 error  
+        
+        return 0 
+        raise ValueError(f'evaluation query paper {eval_query.model_dump()} not in corpus')
 
-        if eval_query.relevant_paper[0] not in results: 
-            raise ValueError(f'evaluation query paper {eval_query.model_dump()} not in corpus')
-            return 0 
-        score_raw = results.index(eval_query.relevant_paper[0]) # find first instance of paper 
-
-        return 1/ (score_raw+ 1) # for indexing, also prevents div by 0 error  
          
 
 
