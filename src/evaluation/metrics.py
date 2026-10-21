@@ -56,12 +56,6 @@ class RetreivalMetrics:
         return 0 
         raise ValueError(f'evaluation query paper {eval_query.model_dump()} not in corpus')
 
-        # if eval_query.relevant_paper[0] not in results: 
-        #     # raise ValueError(f'evaluation query paper {eval_query.model_dump()} not in corpus')
-        #     return 0
-        # score_raw = results.index(eval_query.relevant_paper[0]) # find first instance of paper 
-
-        # return 1/ (score_raw+ 1) # for indexing, also prevents div by 0 error  
          
 
 

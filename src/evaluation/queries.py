@@ -621,7 +621,7 @@ class EvaluationQueries:
 
 
 
-#### these are the generated evaluation queries. 
+#### these are the generated evaluation queries above. 
 # make the tokenized chunks now for ease
 
 

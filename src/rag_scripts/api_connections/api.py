@@ -94,35 +94,20 @@ def update_rag_settings(payload: UpdateSettings):
 def ingestion_grow_paper_corpus( request: Request, queries: list[str] = [ # fixme can remove request 
                 "retrieval augmented generation",
                 "large language models",
-                # 'W4319662928', 
-                # 'large language models for education',
-                # # "W4389519118", 
-                # 'Active Retrieval Augmented Generation',
-                # "W4389984066",
-                # "W4393147129",
-                # "W4402670290",
-                # "W4411630045",
-                # # 'W4384071683', 
-                # 'models encode clinical knowledge '
-
-    
                 "transformers",
                 "text embeddings",
                 "vector databases",
                 "LLM agents",
                 "RAG evaluation",
-            ]): # TODO 
+            ]):
     '''
     given a list of queries, get the associated documents 
     the papers will be downloaded, parsed, and quality checked to make the full text documents 
     return the list of newly made document ids to user 
     '''
-    # app_start = request.app.state.app_start_instance # FIXME, the call was depricated, call fulltext directly now
-    # app_start.ingestion_phase(queries)
     # open and get db table 
     data_manager.paperdb_class.open_db()
     data_manager.paperdb_class.get_table() 
-
     
     res = {}
     documents = GetFulltext(queries).run_driver()

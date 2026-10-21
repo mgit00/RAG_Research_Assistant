@@ -142,21 +142,6 @@ class AppStart(ABCDriver):
     #         reload = False 
     #     )
 
-    # # FIXME depricated, pass code from api directly to get_fulltext
-    # # DONE: figure out connection to ingestion driver 
-    # def ingestion_phase(self, queries: list[str]): 
-    #     '''
-    #     calliing this with qqueries does the following:
-    #         qureies the openalex api 
-    #         downloads papers if not already seen 
-    #         extracts full text with parsing and quality check 
-    #         chunks text 
-    #         passes chunks to retreivers to update their corpus 
-    #     '''
-    #     ingestion = Ingestion(queries) # give queries to get retriver updated 
-
-    #     ingestion.run_driver()
-    #     self.logger.info('ingestion phase for queries complete')
 
         
     # TODO: move retrievea phase and evaluation retrieval to its own class for ease 
