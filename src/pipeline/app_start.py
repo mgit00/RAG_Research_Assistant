@@ -19,10 +19,9 @@ from src.config.rag_settings import rag_settings
 from src.schemas.ingestion_basemodel import Chunk
 from src.evaluation.queries import EvaluationQueries
 
-import uvicorn
+# import uvicorn
 from src.evaluation.metrics import RetreivalMetrics
 
-import logging 
 
 
 # FIXME redo and maybe split this class so that ingestion and retrieval can be grabbed by api.py 
@@ -87,6 +86,12 @@ class AppStart(ABCDriver):
             # section_aware 
         data_manager.retrieverbm25_class_section_aware_chunking.get_init_retriever()
 
+        # get or make dense retrievers 
+            # baseline 
+        data_manager.retriever_dense_class_baseline_chunking.get_init_retriever()
+            # section_aware 
+        data_manager.retriever_dense_class_section_aware_chunking.get_init_retriever()
+
         #TODO: add more as needed 
         
         pass 
@@ -101,9 +106,11 @@ class AppStart(ABCDriver):
         # close db to free up memory 
         data_manager.paperdb_class.close_db()
 
-        # save bm25 retriever to preserve updates 
+        # save all retrievers to preserve updates 
         data_manager.retrieverbm25_class_baseline_chunking.save_retriever()
         data_manager.retrieverbm25_class_section_aware_chunking.save_retriever()
+        data_manager.retriever_dense_class_baseline_chunking.save_retriever()
+        data_manager.retriever_dense_class_section_aware_chunking.save_retriever()
 
         # TODO: add more as needed 
         pass 
@@ -161,6 +168,10 @@ class AppStart(ABCDriver):
         retrieved['baseline_bm25']= data_manager.retrieverbm25_class_baseline_chunking.retrieve(query)
         # section bm25 
         retrieved['section_aware_bm25']= data_manager.retrieverbm25_class_section_aware_chunking.retrieve(query)
+        # dense retrievers
+        retrieved['baseline_dense_retriever']= data_manager.retriever_dense_class_baseline_chunking.retrieve(query)
+        retrieved['section_aware_dense_retriever']= data_manager.retriever_dense_class_section_aware_chunking.retrieve(query)
+
 
         # TODO: add more retrievers as implemented 
         # TODO check that retrievers exist  
@@ -180,7 +191,9 @@ class AppStart(ABCDriver):
         # {recall at k: score, mmr: core} returned by metrics 
         
         res = {'baseline_bm25': {'r@k': 0.0, 'mrr':0.0}, 
-               'section_aware_bm25': {'r@k': 0.0, 'mrr':0.0}}
+               'section_aware_bm25': {'r@k': 0.0, 'mrr':0.0}, 
+               'baseline_dense_retriever':{'r@k': 0.0, 'mrr':0.0} , 
+               'section_aware_dense_retriever':{'r@k': 0.0, 'mrr':0.0} } # FIXME ..... 
         
         '''
         for query in queries: 
@@ -192,6 +205,8 @@ class AppStart(ABCDriver):
         '''
         # grab evaluation queries 
         queries= EvaluationQueries.load_queries()
+
+        # FIXME pre make the embeddings so that score is faster to calculate 
 
         for query in queries: 
             responses = self.retrieval_phase(query.query)

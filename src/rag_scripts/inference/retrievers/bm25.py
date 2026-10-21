@@ -21,7 +21,6 @@ from rank_bm25 import BM25Okapi
 import pickle 
 from pathlib import Path 
 
-import pandas as pd 
 
 # CALL: started up in app_start with data_manager.py 
 class RetrieverBM25:
@@ -77,7 +76,6 @@ class RetrieverBM25:
     def load_retriver(self) -> BM25Bundle: 
         with open(self.retriever_file, 'rb') as retriver_file: 
             bundle = pickle.load(retriver_file)
-
         return bundle  
 
 

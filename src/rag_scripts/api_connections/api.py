@@ -130,7 +130,7 @@ def ingestion_grow_paper_corpus( request: Request, queries: list[str] = [ # fixm
 
 
 @app.post('/ingestion/chunk_corpus_retriever_update')
-def ingestion_chunk_corpus(): 
+def ingestion_chunk_corpus_retriever_update(): 
     '''
     chunk the entire corpus and save to disk
     clear out file first .... 
