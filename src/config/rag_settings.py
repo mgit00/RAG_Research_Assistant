@@ -22,6 +22,8 @@ class RAGSettings(BaseSettings):
 
     retrival_k : int = 5 # retrieval count 
 
+    rrf_constant: int = 60 
+
     model_config = SettingsConfigDict(
         frozen= False,
         env_nested_delimiter = '__', 

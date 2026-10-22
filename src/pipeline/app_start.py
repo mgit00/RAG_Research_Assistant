@@ -93,6 +93,9 @@ class AppStart(ABCDriver):
             # section_aware 
         data_manager.retriever_dense_class_section_aware_chunking.get_init_retriever()
 
+        # just initialize hybrid retriever, no need to get or make them 
+        data_manager.retriever_hybrid_class_baseline_chunking.get_init_retriever(data_manager.retrieverbm25_class_baseline_chunking, data_manager.retriever_dense_class_baseline_chunking)
+        data_manager.retriever_hybrid_class_section_aware_chunking.get_init_retriever(data_manager.retrieverbm25_class_section_aware_chunking, data_manager.retriever_dense_class_section_aware_chunking)
         #TODO: add more as needed 
         
         pass 
@@ -112,7 +115,7 @@ class AppStart(ABCDriver):
         data_manager.retrieverbm25_class_section_aware_chunking.save_retriever()
         data_manager.retriever_dense_class_baseline_chunking.save_retriever()
         data_manager.retriever_dense_class_section_aware_chunking.save_retriever()
-
+        # nothgin to close for hybrid retrievers 
         # TODO: add more as needed 
         pass 
 
@@ -154,11 +157,15 @@ class AppStart(ABCDriver):
         retrieved['baseline_bm25']= data_manager.retrieverbm25_class_baseline_chunking.retrieve(query)
         # section bm25 
         retrieved['section_aware_bm25']= data_manager.retrieverbm25_class_section_aware_chunking.retrieve(query)
-        # # dense retrievers
+        # dense retrievers
         retrieved['baseline_dense_retriever']= data_manager.retriever_dense_class_baseline_chunking.retrieve(query)
         retrieved['section_aware_dense_retriever']= data_manager.retriever_dense_class_section_aware_chunking.retrieve(query)
-
-
+        # hybrid retrievers 
+        # retrieved['baseline_hybrid_retriever']= data_manager.retriever_hybrid_class_baseline_chunking.retrieve(query)
+        # retrieved['section_aware_hybrid_retriever']= data_manager.retriever_hybrid_class_section_aware_chunking.retrieve(query)
+        retrieved['baseline_hybrid_retriever']= data_manager.retriever_hybrid_class_baseline_chunking.retrieve_computed(retrieved['baseline_bm25'],retrieved['baseline_dense_retriever'] )
+        retrieved['section_aware_hybrid_retriever']= data_manager.retriever_hybrid_class_section_aware_chunking.retrieve_computed(retrieved['section_aware_bm25'], retrieved['section_aware_dense_retriever'])
+        
         # TODO: add more retrievers as implemented 
         # TODO check that retrievers exist  
 
@@ -179,7 +186,10 @@ class AppStart(ABCDriver):
         res = {'baseline_bm25': {'r@k': 0.0, 'mrr':0.0}, 
                'section_aware_bm25': {'r@k': 0.0, 'mrr':0.0}, 
                'baseline_dense_retriever':{'r@k': 0.0, 'mrr':0.0} , 
-               'section_aware_dense_retriever':{'r@k': 0.0, 'mrr':0.0} } # FIXME ..... 
+               'section_aware_dense_retriever':{'r@k': 0.0, 'mrr':0.0} , 
+               'baseline_hybrid_retriever':{'r@k': 0.0, 'mrr':0.0}  , 
+               'section_aware_hybrid_retriever': {'r@k': 0.0, 'mrr':0.0}, 
+               } # FIXME ..... 
         
         '''
         for query in queries: 
