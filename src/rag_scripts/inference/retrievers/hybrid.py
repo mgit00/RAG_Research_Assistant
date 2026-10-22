@@ -73,5 +73,9 @@ class HybridRetriver:
             score_chunks, 
             key= lambda x: x[0], 
             reverse = True )
+
+        # cut off all entries beyond cutoff value in rag settings 
+            # this will lighten the load for computing scores 
+        sorted_chunks = sorted_chunks [: rag_settings.cutoff_k]
         return sorted_chunks
         

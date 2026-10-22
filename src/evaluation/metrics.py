@@ -45,16 +45,18 @@ class RetreivalMetrics:
         measures how deep down the list the first relevant document appear
         '''
         results = [result[1].paper_id for result in results_metadata]
-        
+
+        scores = [0.0] # if paper is past cutoff k point 
         for paper in eval_query.relevant_paper: 
             if paper not in results: 
                 continue 
             score_raw = results.index(paper) # find first instance of paper 
-            
-            return 1/ (score_raw+ 1) # for indexing, also prevents div by 0 error  
+            scores.append(1/ (score_raw+ 1))
+            # return 1/ (score_raw+ 1) # for indexing, also prevents div by 0 error  
         
-        return 0 
-        raise ValueError(f'evaluation query paper {eval_query.model_dump()} not in corpus')
+        return max (scores)
+        # return 0 # the paper is past the cutoff_k point, score 0 
+        # raise ValueError(f'evaluation query paper {eval_query.model_dump()} not in corpus')
 
          
 

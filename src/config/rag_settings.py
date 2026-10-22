@@ -24,6 +24,8 @@ class RAGSettings(BaseSettings):
 
     rrf_constant: int = 60 
 
+    cutoff_k: int = 50 
+
     model_config = SettingsConfigDict(
         frozen= False,
         env_nested_delimiter = '__', 

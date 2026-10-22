@@ -4,6 +4,8 @@ this class manages the dense retriever
 
 # CALL: called beginning from data_manager.py 
 
+from src.config.rag_settings import rag_settings
+
 from src.constants.filepaths import FilePaths
 from src.config.config_settings import config_settings
 
@@ -98,4 +100,8 @@ class DenseRetriever:
             zip(scores, self.current_bundle.chunks_metadata), 
             key= lambda x: x[0], 
             reverse = True )
+        
+        # cut off all entries beyond cutoff value in rag settings 
+            # this will lighten the load for computing scores 
+        sorted_chunks = sorted_chunks [: rag_settings.cutoff_k]
         return sorted_chunks

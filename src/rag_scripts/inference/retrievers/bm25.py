@@ -4,10 +4,7 @@ it matches on terms, not concepts
     as a result, it is usefule for technical literature eg. LoRA
 '''
 
-# from src.rag_scripts.data_ingestion.embedding_generation.tokenizer import Tokenizer
-# from src.evaluation.queries import EvaluationQuery
-# from src.schemas.ingestion_basemodel import Chunk
-# from config.user_settings import ChunkingMethods, TokenizationMethods
+from src.config.rag_settings import rag_settings
 
 from src.constants.filepaths import FilePaths 
 from src.schemas.retrievers_basemodel import BM25Bundle
@@ -121,6 +118,9 @@ class RetrieverBM25:
             zip(scores, self.current_bundle.chunks_metadata), # score, associated row from table
             key= lambda x: x[0], reverse= True )
 
+        # cut off all entries beyond cutoff value in rag settings 
+            # this will lighten the load for computing scores 
+        sorted_chunks = sorted_chunks [: rag_settings.cutoff_k]
         return sorted_chunks # return all, let scoring filter out to list[:rag_settings.retrival_k]
 
 
