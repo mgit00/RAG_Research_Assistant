@@ -1,128 +1,310 @@
 {
-    "paper_id": "https://openalex.org/W4389519118",
-    "title": "Active Retrieval Augmented Generation",
-    "doi": "https://doi.org/10.18653/v1/2023.emnlp-main.495",
-    "year": 2023,
-    "citation_count": 483,
-    "openalex_url": "https://openalex.org/W4389519118",
-    "first_pdf_url": "https://aclanthology.org/2023.emnlp-main.495.pdf",
+    "paper_id": "https://openalex.org/W3153990350",
+    "title": "Machine learning and deep learning",
+    "doi": "https://doi.org/10.1007/s12525-021-00475-2",
+    "year": 2021,
+    "citation_count": 2954,
+    "openalex_url": "https://openalex.org/W3153990350",
+    "first_pdf_url": "https://link.springer.com/content/pdf/10.1007/s12525-021-00475-2.pdf",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W4402670290",
-    "title": "Benchmarking Retrieval-Augmented Generation for Medicine",
-    "doi": "https://doi.org/10.18653/v1/2024.findings-acl.372",
+    "paper_id": "https://openalex.org/W3208674021",
+    "title": "Machine Learning",
+    "doi": "https://doi.org/10.7551/mitpress/13811.001.0001",
+    "year": 2021,
+    "citation_count": 377,
+    "openalex_url": "https://openalex.org/W3208674021",
+    "first_pdf_url": "https://direct.mit.edu/books/monograph/5167/bookpreview-pdf/2238858",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W207309682",
+    "title": "Introduction to Machine Learning",
+    "doi": "https://doi.org/10.1016/b978-0-12-396502-8.00013-9",
+    "year": 2014,
+    "citation_count": 641,
+    "openalex_url": "https://openalex.org/W207309682",
+    "first_pdf_url": "https://lirias.kuleuven.be/retrieve/04047568-3e77-4061-b942-2ebb0d8e4f85",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2098740506",
+    "title": "Machine learning in bioinformatics",
+    "doi": "https://doi.org/10.1093/bib/bbk007",
+    "year": 2006,
+    "citation_count": 865,
+    "openalex_url": "https://openalex.org/W2098740506",
+    "first_pdf_url": "https://academic.oup.com/bib/article-pdf/7/1/86/23992771/bbk007.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W3153990350",
+    "title": "Machine learning and deep learning",
+    "doi": "https://doi.org/10.1007/s12525-021-00475-2",
+    "year": 2021,
+    "citation_count": 2954,
+    "openalex_url": "https://openalex.org/W3153990350",
+    "first_pdf_url": "https://link.springer.com/content/pdf/10.1007/s12525-021-00475-2.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4205947740",
+    "title": "Deep Learning: Methods and Applications",
+    "doi": "https://doi.org/10.1561/2000000039",
+    "year": 2014,
+    "citation_count": 3478,
+    "openalex_url": "https://openalex.org/W4205947740",
+    "first_pdf_url": "https://nowpublishers.com/article/Download/SIG-039",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2502949459",
+    "title": "Deep learning for computational biology",
+    "doi": "https://doi.org/10.15252/msb.20156651",
+    "year": 2016,
+    "citation_count": 1479,
+    "openalex_url": "https://openalex.org/W2502949459",
+    "first_pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.15252/msb.20156651",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2786907498",
+    "title": "Deep Learning in Neuroradiology",
+    "doi": "https://doi.org/10.3174/ajnr.a5543",
+    "year": 2018,
+    "citation_count": 297,
+    "openalex_url": "https://openalex.org/W2786907498",
+    "first_pdf_url": "http://www.ajnr.org/content/ajnr/39/10/1776.full.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W1999183681",
+    "title": "Neural networks",
+    "doi": "https://doi.org/10.1145/175247.175257",
+    "year": 1994,
+    "citation_count": 494,
+    "openalex_url": "https://openalex.org/W1999183681",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/175247.175257",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2616311551",
+    "title": "Artificial neural networks",
+    "doi": "https://doi.org/10.1002/1097-0142(20010415)91:8+<1615::aid-cncr1175>3.0.co;2-l",
+    "year": 2001,
+    "citation_count": 438,
+    "openalex_url": "https://openalex.org/W2616311551",
+    "first_pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/1097-0142%2820010415%2991%3A8%20%3C1615%3A%3AAID-CNCR1175%3E3.0.CO%3B2-L",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W94052953",
+    "title": "neuralnet: Training of Neural Networks",
+    "doi": "https://doi.org/10.32614/rj-2010-006",
+    "year": 2010,
+    "citation_count": 757,
+    "openalex_url": "https://openalex.org/W94052953",
+    "first_pdf_url": "https://journal.r-project.org/archive/2010/RJ-2010-006/RJ-2010-006.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2105192472",
+    "title": "Neural Networks in Materials Science.",
+    "doi": "https://doi.org/10.2355/isijinternational.39.966",
+    "year": 1999,
+    "citation_count": 692,
+    "openalex_url": "https://openalex.org/W2105192472",
+    "first_pdf_url": "https://www.jstage.jst.go.jp/article/isijinternational1989/39/10/39_10_966/_pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2043615441",
+    "title": "Reward, Motivation, and Reinforcement Learning",
+    "doi": "https://doi.org/10.1016/s0896-6273(02)00963-7",
+    "year": 2002,
+    "citation_count": 854,
+    "openalex_url": "https://openalex.org/W2043615441",
+    "first_pdf_url": "http://www.cell.com/article/S0896627302009637/pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2137411342",
+    "title": "Reinforcement Learning or Active Inference?",
+    "doi": "https://doi.org/10.1371/journal.pone.0006421",
+    "year": 2009,
+    "citation_count": 441,
+    "openalex_url": "https://openalex.org/W2137411342",
+    "first_pdf_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0006421&type=printable",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W3216656735",
+    "title": "Reinforcement Learning in Healthcare: A Survey",
+    "doi": "https://doi.org/10.1145/3477600",
+    "year": 2021,
+    "citation_count": 641,
+    "openalex_url": "https://openalex.org/W3216656735",
+    "first_pdf_url": "https://arxiv.org/pdf/1908.08796",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4224220194",
+    "title": "Deep learning, reinforcement learning, and world models",
+    "doi": "https://doi.org/10.1016/j.neunet.2022.03.037",
+    "year": 2022,
+    "citation_count": 546,
+    "openalex_url": "https://openalex.org/W4224220194",
+    "first_pdf_url": "https://www.sciencedirect.com/science/article/pii/S0893608022001150/pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2169818249",
+    "title": "Natural language processing: an introduction",
+    "doi": "https://doi.org/10.1136/amiajnl-2011-000464",
+    "year": 2011,
+    "citation_count": 1983,
+    "openalex_url": "https://openalex.org/W2169818249",
+    "first_pdf_url": "https://academic.oup.com/jamia/article-pdf/18/5/544/5962687/18-5-544.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2031213082",
+    "title": "Natural language processing",
+    "doi": "https://doi.org/10.1002/aris.1440370103",
+    "year": 2003,
+    "citation_count": 850,
+    "openalex_url": "https://openalex.org/W2031213082",
+    "first_pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/aris.1440370103",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W3031696893",
+    "title": "Attention in Natural Language Processing",
+    "doi": "https://doi.org/10.1109/tnnls.2020.3019893",
+    "year": 2020,
+    "citation_count": 640,
+    "openalex_url": "https://openalex.org/W3031696893",
+    "first_pdf_url": "https://ieeexplore.ieee.org/ielx7/5962385/9559436/09194070.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2111989294",
+    "title": "Handbook of Natural Language Processing",
+    "doi": "https://doi.org/10.1162/coli.2000.27.4.602",
+    "year": 2001,
+    "citation_count": 217,
+    "openalex_url": "https://openalex.org/W2111989294",
+    "first_pdf_url": "http://www.mitpressjournals.org/doi/pdf/10.1162/coli.2000.27.4.602",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2794284562",
+    "title": "Deep Learning for Computer Vision: A Brief Review",
+    "doi": "https://doi.org/10.1155/2018/7068349",
+    "year": 2018,
+    "citation_count": 3401,
+    "openalex_url": "https://openalex.org/W2794284562",
+    "first_pdf_url": "http://downloads.hindawi.com/journals/cin/2018/7068349.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4393115925",
+    "title": "A review of convolutional neural networks in computer vision",
+    "doi": "https://doi.org/10.1007/s10462-024-10721-6",
     "year": 2024,
-    "citation_count": 305,
-    "openalex_url": "https://openalex.org/W4402670290",
-    "first_pdf_url": "https://aclanthology.org/2024.findings-acl.372.pdf",
+    "citation_count": 1168,
+    "openalex_url": "https://openalex.org/W4393115925",
+    "first_pdf_url": "https://link.springer.com/content/pdf/10.1007/s10462-024-10721-6.pdf",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W4406771321",
-    "title": "Evaluation of Retrieval-Augmented Generation: A Survey",
-    "doi": "https://doi.org/10.1007/978-981-96-1024-2_8",
-    "year": 2025,
-    "citation_count": 183,
-    "openalex_url": "https://openalex.org/W4406771321",
-    "first_pdf_url": "https://arxiv.org/pdf/2405.07437",
+    "paper_id": "https://openalex.org/W2749701117",
+    "title": "Computer Vision: Evolution And Promise",
+    "doi": "https://doi.org/10.5170/cern-1996-008.21",
+    "year": 1996,
+    "citation_count": 133,
+    "openalex_url": "https://openalex.org/W2749701117",
+    "first_pdf_url": "http://cds.cern.ch/record/400313",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W4393147129",
-    "title": "Benchmarking Large Language Models in Retrieval-Augmented Generation",
-    "doi": "https://doi.org/10.1609/aaai.v38i16.29728",
-    "year": 2024,
-    "citation_count": 449,
-    "openalex_url": "https://openalex.org/W4393147129",
-    "first_pdf_url": "https://ojs.aaai.org/index.php/AAAI/article/download/29728/31250",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4416379250",
-    "title": "Graph Retrieval-Augmented Generation: A Survey",
-    "doi": "https://doi.org/10.1145/3777378",
-    "year": 2025,
-    "citation_count": 201,
-    "openalex_url": "https://openalex.org/W4416379250",
-    "first_pdf_url": "https://arxiv.org/pdf/2408.08921",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4389984066",
-    "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
-    "doi": "https://doi.org/10.48550/arxiv.2312.10997",
-    "year": 2023,
-    "citation_count": 873,
-    "openalex_url": "https://openalex.org/W4389984066",
-    "first_pdf_url": "https://arxiv.org/pdf/2312.10997",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4411120544",
-    "title": "GRAG: Graph Retrieval-Augmented Generation",
-    "doi": "https://doi.org/10.18653/v1/2025.findings-naacl.232",
-    "year": 2025,
-    "citation_count": 95,
-    "openalex_url": "https://openalex.org/W4411120544",
-    "first_pdf_url": "https://aclanthology.org/2025.findings-naacl.232.pdf",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4416034797",
-    "title": "LightRAG: Simple and Fast Retrieval-Augmented Generation",
-    "doi": "https://doi.org/10.18653/v1/2025.findings-emnlp.568",
-    "year": 2025,
-    "citation_count": 201,
-    "openalex_url": "https://openalex.org/W4416034797",
-    "first_pdf_url": "https://aclanthology.org/2025.findings-emnlp.568.pdf",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4411630045",
-    "title": "RAGAs: Automated Evaluation of Retrieval Augmented Generation",
-    "doi": "https://doi.org/10.18653/v1/2024.eacl-demo.16",
-    "year": 2024,
-    "citation_count": 618,
-    "openalex_url": "https://openalex.org/W4411630045",
-    "first_pdf_url": "https://aclanthology.org/2024.eacl-demo.16.pdf",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4407197060",
-    "title": "Accelerating Retrieval-Augmented Generation",
-    "doi": "https://doi.org/10.1145/3669940.3707264",
-    "year": 2025,
-    "citation_count": 42,
-    "openalex_url": "https://openalex.org/W4407197060",
-    "first_pdf_url": "https://arxiv.org/pdf/2412.15246",
+    "paper_id": "https://openalex.org/W2976292222",
+    "title": "Computer vision technology in agricultural automation \u2014A review",
+    "doi": "https://doi.org/10.1016/j.inpa.2019.09.006",
+    "year": 2019,
+    "citation_count": 693,
+    "openalex_url": "https://openalex.org/W2976292222",
+    "first_pdf_url": "https://www.sciencedirect.com/science/article/pii/S2214317319301751/pdf",
     "source": "openalex",
     "locations": null
 }
@@ -133,7 +315,7 @@
     "title": "A Survey of Large Language Models",
     "doi": "https://doi.org/10.1007/s11704-026-60308-3",
     "year": 2026,
-    "citation_count": 2066,
+    "citation_count": 2077,
     "openalex_url": "https://openalex.org/W4362515116",
     "first_pdf_url": "https://link.springer.com/content/pdf/10.1007/s11704-026-60308-3.pdf",
     "source": "openalex",
@@ -146,7 +328,7 @@
     "title": "A Survey on Evaluation of Large Language Models",
     "doi": "https://doi.org/10.1145/3641289",
     "year": 2024,
-    "citation_count": 3102,
+    "citation_count": 3128,
     "openalex_url": "https://openalex.org/W4391136507",
     "first_pdf_url": "https://arxiv.org/pdf/2307.03109",
     "source": "openalex",
@@ -159,7 +341,7 @@
     "title": "A Comprehensive Overview of Large Language Models",
     "doi": "https://doi.org/10.1145/3744746",
     "year": 2025,
-    "citation_count": 1241,
+    "citation_count": 1251,
     "openalex_url": "https://openalex.org/W4411403346",
     "first_pdf_url": "https://arxiv.org/pdf/2307.06435",
     "source": "openalex",
@@ -181,728 +363,2184 @@
 
 
 {
-    "paper_id": "https://openalex.org/W4390490761",
-    "title": "Explainability for Large Language Models: A Survey",
-    "doi": "https://doi.org/10.1145/3639372",
-    "year": 2024,
-    "citation_count": 674,
-    "openalex_url": "https://openalex.org/W4390490761",
-    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3639372",
+    "paper_id": "https://openalex.org/W2593414223",
+    "title": "Least Squares Generative Adversarial Networks",
+    "doi": "https://doi.org/10.1109/iccv.2017.304",
+    "year": 2017,
+    "citation_count": 5360,
+    "openalex_url": "https://openalex.org/W2593414223",
+    "first_pdf_url": "https://arxiv.org/pdf/1611.04076",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W4389991792",
-    "title": "Autonomous chemical research with large language models",
-    "doi": "https://doi.org/10.1038/s41586-023-06792-0",
-    "year": 2023,
-    "citation_count": 1027,
-    "openalex_url": "https://openalex.org/W4389991792",
-    "first_pdf_url": "https://www.nature.com/articles/s41586-023-06792-0.pdf",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4388488609",
-    "title": "Role play with large language models",
-    "doi": "https://doi.org/10.1038/s41586-023-06647-8",
-    "year": 2023,
-    "citation_count": 478,
-    "openalex_url": "https://openalex.org/W4388488609",
-    "first_pdf_url": "https://www.nature.com/articles/s41586-023-06647-8.pdf",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4401834466",
-    "title": "A survey on large language models for recommendation",
-    "doi": "https://doi.org/10.1007/s11280-024-01291-2",
-    "year": 2024,
-    "citation_count": 503,
-    "openalex_url": "https://openalex.org/W4401834466",
-    "first_pdf_url": "https://arxiv.org/pdf/2305.19860",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4384071683",
-    "title": "Large language models encode clinical knowledge",
-    "doi": "https://doi.org/10.1038/s41586-023-06291-2",
-    "year": 2023,
-    "citation_count": 4009,
-    "openalex_url": "https://openalex.org/W4384071683",
-    "first_pdf_url": "https://www.nature.com/articles/s41586-023-06291-2.pdf",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4318149317",
-    "title": "A Watermark for Large Language Models",
-    "doi": "https://doi.org/10.48550/arxiv.2301.10226",
-    "year": 2023,
-    "citation_count": 194,
-    "openalex_url": "https://openalex.org/W4318149317",
-    "first_pdf_url": "https://arxiv.org/pdf/2301.10226",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W3171649327",
-    "title": "A survey of transformers",
-    "doi": "https://doi.org/10.1016/j.aiopen.2022.10.001",
-    "year": 2022,
-    "citation_count": 1414,
-    "openalex_url": "https://openalex.org/W3171649327",
-    "first_pdf_url": "https://www.sciencedirect.com/science/article/pii/S2666651022000146/pdf",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W3138516171",
-    "title": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
-    "doi": "https://doi.org/10.1109/iccv48922.2021.00986",
+    "paper_id": "https://openalex.org/W3197610371",
+    "title": "Generative Adversarial Networks",
+    "doi": "https://doi.org/10.22214/ijraset.2021.37723",
     "year": 2021,
-    "citation_count": 35210,
-    "openalex_url": "https://openalex.org/W3138516171",
-    "first_pdf_url": "https://arxiv.org/pdf/2103.14030",
+    "citation_count": 147,
+    "openalex_url": "https://openalex.org/W3197610371",
+    "first_pdf_url": "https://doi.org/10.22214/ijraset.2021.37723",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W4387338457",
-    "title": "A survey of the vision transformers and their CNN-transformer based variants",
-    "doi": "https://doi.org/10.1007/s10462-023-10595-0",
-    "year": 2023,
-    "citation_count": 455,
-    "openalex_url": "https://openalex.org/W4387338457",
-    "first_pdf_url": "https://arxiv.org/pdf/2305.09880",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4313007769",
-    "title": "CSWin Transformer: A General Vision Transformer Backbone with Cross-Shaped Windows",
-    "doi": "https://doi.org/10.1109/cvpr52688.2022.01181",
-    "year": 2022,
-    "citation_count": 1440,
-    "openalex_url": "https://openalex.org/W4313007769",
-    "first_pdf_url": "https://arxiv.org/pdf/2107.00652",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W3205586691",
-    "title": "Point Transformer",
-    "doi": "https://doi.org/10.1109/access.2021.3116304",
-    "year": 2021,
-    "citation_count": 297,
-    "openalex_url": "https://openalex.org/W3205586691",
-    "first_pdf_url": "https://ieeexplore.ieee.org/ielx7/6287639/6514899/09552005.pdf",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W3159645096",
-    "title": "Visual Saliency Transformer",
-    "doi": "https://doi.org/10.1109/iccv48922.2021.00468",
-    "year": 2021,
-    "citation_count": 608,
-    "openalex_url": "https://openalex.org/W3159645096",
-    "first_pdf_url": "https://arxiv.org/pdf/2104.12099",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W3172942063",
-    "title": "Scaling Vision Transformers",
-    "doi": "https://doi.org/10.1109/cvpr52688.2022.01179",
-    "year": 2022,
-    "citation_count": 887,
-    "openalex_url": "https://openalex.org/W3172942063",
-    "first_pdf_url": "https://arxiv.org/pdf/2106.04560",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4376226279",
-    "title": "Multimodal Learning With Transformers: A Survey",
-    "doi": "https://doi.org/10.1109/tpami.2023.3275156",
-    "year": 2023,
-    "citation_count": 1062,
-    "openalex_url": "https://openalex.org/W4376226279",
-    "first_pdf_url": "https://ieeexplore.ieee.org/ielx7/34/4359286/10123038.pdf",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4390874124",
-    "title": "FLatten Transformer: Vision Transformer using Focused Linear Attention",
-    "doi": "https://doi.org/10.1109/iccv51070.2023.00548",
-    "year": 2023,
-    "citation_count": 350,
-    "openalex_url": "https://openalex.org/W4390874124",
-    "first_pdf_url": "https://arxiv.org/pdf/2308.00442",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W3136635488",
-    "title": "Vision Transformers for Dense Prediction",
-    "doi": "https://doi.org/10.1109/iccv48922.2021.01196",
-    "year": 2021,
-    "citation_count": 2350,
-    "openalex_url": "https://openalex.org/W3136635488",
-    "first_pdf_url": "https://arxiv.org/pdf/2103.13413",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4386576685",
-    "title": "MTEB: Massive Text Embedding Benchmark",
-    "doi": "https://doi.org/10.18653/v1/2023.eacl-main.148",
-    "year": 2023,
-    "citation_count": 540,
-    "openalex_url": "https://openalex.org/W4386576685",
-    "first_pdf_url": "https://aclanthology.org/2023.eacl-main.148.pdf",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W2971324494",
-    "title": "Spherical Text Embedding",
-    "doi": "https://doi.org/10.48550/arxiv.1911.01196",
+    "paper_id": "https://openalex.org/W2964121818",
+    "title": "Evolutionary Generative Adversarial Networks",
+    "doi": "https://doi.org/10.1109/tevc.2019.2895748",
     "year": 2019,
-    "citation_count": 86,
-    "openalex_url": "https://openalex.org/W2971324494",
-    "first_pdf_url": "https://arxiv.org/pdf/1911.01196",
+    "citation_count": 379,
+    "openalex_url": "https://openalex.org/W2964121818",
+    "first_pdf_url": "https://arxiv.org/pdf/1803.00657",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W4389520346",
-    "title": "Text Embeddings Reveal (Almost) As Much As Text",
-    "doi": "https://doi.org/10.18653/v1/2023.emnlp-main.765",
-    "year": 2023,
-    "citation_count": 93,
-    "openalex_url": "https://openalex.org/W4389520346",
-    "first_pdf_url": "https://aclanthology.org/2023.emnlp-main.765.pdf",
+    "paper_id": "https://openalex.org/W4298289240",
+    "title": "Generative Adversarial Networks",
+    "doi": "https://doi.org/10.48550/arxiv.1406.2661",
+    "year": 2014,
+    "citation_count": 4475,
+    "openalex_url": "https://openalex.org/W4298289240",
+    "first_pdf_url": "https://arxiv.org/pdf/1406.2661",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W4402672004",
-    "title": "Improving Text Embeddings with Large Language Models",
-    "doi": "https://doi.org/10.18653/v1/2024.acl-long.642",
+    "paper_id": "https://openalex.org/W4294559022",
+    "title": "Explainable AI (XAI): Core Ideas, Techniques, and Solutions",
+    "doi": "https://doi.org/10.1145/3561048",
+    "year": 2022,
+    "citation_count": 1381,
+    "openalex_url": "https://openalex.org/W4294559022",
+    "first_pdf_url": "https://orca.cardiff.ac.uk/152361/1/3561048.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4403048643",
+    "title": "Recent Applications of Explainable AI (XAI): A Systematic Literature Review",
+    "doi": "https://doi.org/10.3390/app14198884",
     "year": 2024,
-    "citation_count": 146,
-    "openalex_url": "https://openalex.org/W4402672004",
-    "first_pdf_url": "https://aclanthology.org/2024.acl-long.642.pdf",
+    "citation_count": 188,
+    "openalex_url": "https://openalex.org/W4403048643",
+    "first_pdf_url": "https://www.mdpi.com/2076-3417/14/19/8884/pdf?version=1727861623",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W4387031608",
-    "title": "AnglE-optimized Text Embeddings",
-    "doi": "https://doi.org/10.48550/arxiv.2309.12871",
-    "year": 2023,
-    "citation_count": 32,
-    "openalex_url": "https://openalex.org/W4387031608",
-    "first_pdf_url": "https://arxiv.org/pdf/2309.12871",
+    "paper_id": "https://openalex.org/W4200580215",
+    "title": "DARPA 's explainable AI ( XAI ) program: A retrospective",
+    "doi": "https://doi.org/10.1002/ail2.61",
+    "year": 2021,
+    "citation_count": 196,
+    "openalex_url": "https://openalex.org/W4200580215",
+    "first_pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/ail2.61",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W2250807343",
-    "title": "Aligning Knowledge and Text Embeddings by Entity Descriptions",
-    "doi": "https://doi.org/10.18653/v1/d15-1031",
-    "year": 2015,
-    "citation_count": 163,
-    "openalex_url": "https://openalex.org/W2250807343",
-    "first_pdf_url": "https://www.aclweb.org/anthology/D15-1031.pdf",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W2963389687",
-    "title": "Learning Deep Structure-Preserving Image-Text Embeddings",
-    "doi": "https://doi.org/10.1109/cvpr.2016.541",
-    "year": 2016,
-    "citation_count": 782,
-    "openalex_url": "https://openalex.org/W2963389687",
-    "first_pdf_url": "https://arxiv.org/pdf/1511.06078",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4385570594",
-    "title": "One Embedder, Any Task: Instruction-Finetuned Text Embeddings",
-    "doi": "https://doi.org/10.18653/v1/2023.findings-acl.71",
-    "year": 2023,
-    "citation_count": 133,
-    "openalex_url": "https://openalex.org/W4385570594",
-    "first_pdf_url": "https://aclanthology.org/2023.findings-acl.71.pdf",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W7165899505",
-    "title": "BitNet Text Embeddings",
-    "doi": "https://doi.org/10.48550/arxiv.2606.25674",
-    "year": 2026,
-    "citation_count": 0,
-    "openalex_url": "https://openalex.org/W7165899505",
-    "first_pdf_url": "https://arxiv.org/pdf/2606.25674",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4385681674",
-    "title": "Towards General Text Embeddings with Multi-stage Contrastive Learning",
-    "doi": "https://doi.org/10.48550/arxiv.2308.03281",
-    "year": 2023,
-    "citation_count": 79,
-    "openalex_url": "https://openalex.org/W4385681674",
-    "first_pdf_url": "https://arxiv.org/pdf/2308.03281",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4402548504",
-    "title": "Vector Databases",
-    "doi": "https://doi.org/10.53022/oarjet.2024.7.1.0043",
-    "year": 2024,
-    "citation_count": 2,
-    "openalex_url": "https://openalex.org/W4402548504",
-    "first_pdf_url": "https://oarjpublication.com/journals/oarjet/sites/default/files/OARJET-2024-0043.pdf",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4400641571",
-    "title": "Survey of vector database management systems",
-    "doi": "https://doi.org/10.1007/s00778-024-00864-x",
-    "year": 2024,
-    "citation_count": 180,
-    "openalex_url": "https://openalex.org/W4400641571",
-    "first_pdf_url": "https://arxiv.org/pdf/2310.14021",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4360886113",
-    "title": "The Universal NFT Vector Database: A Scaleable Vector Database for NFT Similarity Matching",
-    "doi": "https://doi.org/10.48550/arxiv.2303.12998",
-    "year": 2023,
-    "citation_count": 4,
-    "openalex_url": "https://openalex.org/W4360886113",
-    "first_pdf_url": "https://arxiv.org/pdf/2303.12998",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W7112369938",
-    "title": "Information Theory for Vector Databases",
+    "paper_id": "https://openalex.org/W7217896990",
+    "title": "A Review on Explainable Ai (Xai)",
     "doi": "",
-    "year": 2024,
-    "citation_count": 0,
-    "openalex_url": "https://openalex.org/W7112369938",
-    "first_pdf_url": "https://dash.harvard.edu/bitstreams/3febdaca-935a-447a-9305-93cb8ee09495/download",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4361807110",
-    "title": "Thistle: A Vector Database in Rust",
-    "doi": "https://doi.org/10.48550/arxiv.2303.16780",
     "year": 2023,
-    "citation_count": 2,
-    "openalex_url": "https://openalex.org/W4361807110",
-    "first_pdf_url": "https://arxiv.org/pdf/2303.16780",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W7104846301",
-    "title": "Trading Vector Data in Vector Databases",
-    "doi": "https://doi.org/10.1109/icde65706.2026.00053",
-    "year": 2026,
     "citation_count": 0,
-    "openalex_url": "https://openalex.org/W7104846301",
-    "first_pdf_url": "https://arxiv.org/pdf/2511.07139",
+    "openalex_url": "https://openalex.org/W7217896990",
+    "first_pdf_url": "https://propulsiontechjournal.com/index.php/journal/article/download/5291/3612",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W4410492435",
-    "title": "When Large Language Models Meet Vector Databases: A Survey",
-    "doi": "https://doi.org/10.1109/aixmm62960.2025.00008",
+    "paper_id": "https://openalex.org/W4292933845",
+    "title": "2015 IEEE Congress on Evolutionary Computation",
+    "doi": "https://doi.org/10.1109/mci.2014.2351333",
+    "year": 2014,
+    "citation_count": 560,
+    "openalex_url": "https://openalex.org/W4292933845",
+    "first_pdf_url": "https://ieeexplore.ieee.org/ielx7/10207/6920102/06920131.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W3184980526",
+    "title": "A survey on evolutionary computation for complex continuous optimization",
+    "doi": "https://doi.org/10.1007/s10462-021-10042-y",
+    "year": 2021,
+    "citation_count": 419,
+    "openalex_url": "https://openalex.org/W3184980526",
+    "first_pdf_url": "https://link.springer.com/content/pdf/10.1007/s10462-021-10042-y.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4300815771",
+    "title": "2015 IEEE Congress on Evolutionary Computation (CEC2015)",
+    "doi": "https://doi.org/10.1109/mci.2014.2369861",
+    "year": 2015,
+    "citation_count": 805,
+    "openalex_url": "https://openalex.org/W4300815771",
+    "first_pdf_url": "https://ieeexplore.ieee.org/ielx7/10207/7010141/07010152.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W3208560513",
+    "title": "Evolutionary Computation for Expensive Optimization: A Survey",
+    "doi": "https://doi.org/10.1007/s11633-022-1317-4",
+    "year": 2022,
+    "citation_count": 178,
+    "openalex_url": "https://openalex.org/W3208560513",
+    "first_pdf_url": "https://link.springer.com/content/pdf/10.1007/s11633-022-1317-4.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2804154565",
+    "title": "Robotic Process Automation",
+    "doi": "https://doi.org/10.1007/s12599-018-0542-4",
+    "year": 2018,
+    "citation_count": 689,
+    "openalex_url": "https://openalex.org/W2804154565",
+    "first_pdf_url": "https://link.springer.com/content/pdf/10.1007/s12599-018-0542-4.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2085302753",
+    "title": "A Survey of Research on Cloud Robotics and Automation",
+    "doi": "https://doi.org/10.1109/tase.2014.2376492",
+    "year": 2015,
+    "citation_count": 840,
+    "openalex_url": "https://openalex.org/W2085302753",
+    "first_pdf_url": "https://ieeexplore.ieee.org/ielx7/8856/7079441/07006734.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2287319177",
+    "title": "The IT function and robotic process automation",
+    "doi": "",
+    "year": 2015,
+    "citation_count": 164,
+    "openalex_url": "https://openalex.org/W2287319177",
+    "first_pdf_url": "http://eprints.lse.ac.uk/64519/1/OUWRPS_15_05_published.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2996931051",
+    "title": "Robotics and automation in the city: a research agenda",
+    "doi": "https://doi.org/10.1080/02723638.2019.1698868",
+    "year": 2019,
+    "citation_count": 177,
+    "openalex_url": "https://openalex.org/W2996931051",
+    "first_pdf_url": "https://www.tandfonline.com/doi/pdf/10.1080/02723638.2019.1698868?needAccess=true",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2339027962",
+    "title": "Human\u2013Robot Interaction",
+    "doi": "https://doi.org/10.1177/0018720816644364",
+    "year": 2016,
+    "citation_count": 785,
+    "openalex_url": "https://openalex.org/W2339027962",
+    "first_pdf_url": "https://journals.sagepub.com/doi/pdf/10.1177/0018720816644364",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2153738822",
+    "title": "Common metrics for human-robot interaction",
+    "doi": "https://doi.org/10.1145/1121241.1121249",
+    "year": 2006,
+    "citation_count": 771,
+    "openalex_url": "https://openalex.org/W2153738822",
+    "first_pdf_url": "https://ntrs.nasa.gov/api/citations/20060022178/downloads/20060022178.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W1583640842",
+    "title": "Metrics for Evaluating Human-Robot Interactions",
+    "doi": "",
+    "year": 2003,
+    "citation_count": 243,
+    "openalex_url": "https://openalex.org/W1583640842",
+    "first_pdf_url": "https://scholarsarchive.byu.edu/facpub/1052",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2743723307",
+    "title": "The Role of Trust in Human-Robot Interaction",
+    "doi": "https://doi.org/10.1007/978-3-319-64816-3_8",
+    "year": 2018,
+    "citation_count": 294,
+    "openalex_url": "https://openalex.org/W2743723307",
+    "first_pdf_url": "https://link.springer.com/content/pdf/10.1007%2F978-3-319-64816-3_8.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2990116160",
+    "title": "Social behavior for autonomous vehicles",
+    "doi": "https://doi.org/10.1073/pnas.1820676116",
+    "year": 2019,
+    "citation_count": 503,
+    "openalex_url": "https://openalex.org/W2990116160",
+    "first_pdf_url": "https://www.pnas.org/content/pnas/116/50/24972.full.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W3091936287",
+    "title": "Safety of Autonomous Vehicles",
+    "doi": "https://doi.org/10.1155/2020/8867757",
+    "year": 2020,
+    "citation_count": 260,
+    "openalex_url": "https://openalex.org/W3091936287",
+    "first_pdf_url": "https://downloads.hindawi.com/journals/jat/2020/8867757.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2783963507",
+    "title": "Planning and Decision-Making for Autonomous Vehicles",
+    "doi": "https://doi.org/10.1146/annurev-control-060117-105157",
+    "year": 2018,
+    "citation_count": 967,
+    "openalex_url": "https://openalex.org/W2783963507",
+    "first_pdf_url": "https://www.annualreviews.org/doi/pdf/10.1146/annurev-control-060117-105157",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2588289902",
+    "title": "Perception, Planning, Control, and Coordination for Autonomous Vehicles",
+    "doi": "https://doi.org/10.3390/machines5010006",
+    "year": 2017,
+    "citation_count": 658,
+    "openalex_url": "https://openalex.org/W2588289902",
+    "first_pdf_url": "https://www.mdpi.com/2075-1702/5/1/6/pdf?version=1488248977",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2049738301",
+    "title": "Swarms and Swarm Intelligence",
+    "doi": "https://doi.org/10.1109/mc.2007.144",
+    "year": 2007,
+    "citation_count": 209,
+    "openalex_url": "https://openalex.org/W2049738301",
+    "first_pdf_url": "https://pure.ulster.ac.uk/ws/files/11284565/04160239-2007-Swarms_and_Swarm_Intelligence.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2131235969",
+    "title": "Swarm Intelligence: From Natural to Artificial Systems",
+    "doi": "https://doi.org/10.1080/09540090210144948",
+    "year": 2002,
+    "citation_count": 1201,
+    "openalex_url": "https://openalex.org/W2131235969",
+    "first_pdf_url": "https://www.tandfonline.com/doi/pdf/10.1080/09540090210144948?needAccess=true",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2058514166",
+    "title": "Editorial survey: swarm intelligence for data mining",
+    "doi": "https://doi.org/10.1007/s10994-010-5216-5",
+    "year": 2010,
+    "citation_count": 219,
+    "openalex_url": "https://openalex.org/W2058514166",
+    "first_pdf_url": "https://link.springer.com/content/pdf/10.1007/s10994-010-5216-5.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W3048350904",
+    "title": "Review of swarm intelligence-based feature selection methods",
+    "doi": "https://doi.org/10.1016/j.engappai.2021.104210",
+    "year": 2021,
+    "citation_count": 451,
+    "openalex_url": "https://openalex.org/W3048350904",
+    "first_pdf_url": "https://arxiv.org/pdf/2008.04103",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W1530856078",
+    "title": "The Management Process, Management Information and Control Systems, and Cybernetics",
+    "doi": "",
+    "year": 2011,
+    "citation_count": 2,
+    "openalex_url": "https://openalex.org/W1530856078",
+    "first_pdf_url": "http://hdl.handle.net/1721.1/48399",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4407268218",
+    "title": "Proactive Safety Risk Control System for Deep Foundation Pit Construction: Situational Tailoring of Integrated Cybernetics and Dual-System Theory",
+    "doi": "https://doi.org/10.1061/jcemd4.coeng-15518",
     "year": 2025,
-    "citation_count": 64,
-    "openalex_url": "https://openalex.org/W4410492435",
-    "first_pdf_url": "https://arxiv.org/pdf/2402.01763",
+    "citation_count": 7,
+    "openalex_url": "https://openalex.org/W4407268218",
+    "first_pdf_url": "https://ascelibrary.org/doi/pdf/10.1061/JCEMD4.COENG-15518",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W4412813724",
-    "title": "High-Performance Vector Database",
-    "doi": "https://doi.org/10.20944/preprints202507.2499.v1",
+    "paper_id": "https://openalex.org/W2900575744",
+    "title": "Guest Editorial From Intelligent Control to Smart Management of Cyber-Physical-Social Systems: A Celebration of 70th Anniversary of Cybernetics by Norbert Wiener",
+    "doi": "https://doi.org/10.1109/tcyb.2018.2879213",
+    "year": 2018,
+    "citation_count": 4,
+    "openalex_url": "https://openalex.org/W2900575744",
+    "first_pdf_url": "https://ieeexplore.ieee.org/ielx7/6221036/8536926/08536948.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2749586995",
+    "title": "Supporting the Design of Management Control Systems in Engineering Companies from Management Cybernetics Perspective",
+    "doi": "",
+    "year": 2015,
+    "citation_count": 3,
+    "openalex_url": "https://openalex.org/W2749586995",
+    "first_pdf_url": "http://nbn-resolving.de/urn/resolver.pl?urn:nbn:de:bvb:91-diss-20151217-1277856-1-7",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2145346462",
+    "title": "Data mining techniques",
+    "doi": "https://doi.org/10.1145/233269.280351",
+    "year": 1996,
+    "citation_count": 206,
+    "openalex_url": "https://openalex.org/W2145346462",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/235968.280351",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2133160781",
+    "title": "Data preparation for data mining",
+    "doi": "https://doi.org/10.1080/713827180",
+    "year": 2003,
+    "citation_count": 512,
+    "openalex_url": "https://openalex.org/W2133160781",
+    "first_pdf_url": "https://www.tandfonline.com/doi/pdf/10.1080/713827180?needAccess=true",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2096599681",
+    "title": "The data warehouse and data mining",
+    "doi": "https://doi.org/10.1145/240455.240470",
+    "year": 1996,
+    "citation_count": 261,
+    "openalex_url": "https://openalex.org/W2096599681",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/240455.240470",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W1572830337",
+    "title": "Data Mining: An Overview",
+    "doi": "",
+    "year": 2004,
+    "citation_count": 104,
+    "openalex_url": "https://openalex.org/W1572830337",
+    "first_pdf_url": "https://digital.library.unt.edu/ark:/67531/metacrs6060/",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W1532325895",
+    "title": "Introduction to information retrieval",
+    "doi": "https://doi.org/10.5860/choice.46-2715",
+    "year": 2009,
+    "citation_count": 12276,
+    "openalex_url": "https://openalex.org/W1532325895",
+    "first_pdf_url": "http://nlp.stanford.edu/IR-book/pdf/irbookonlinereading.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2106365165",
+    "title": "Information filtering and information retrieval",
+    "doi": "https://doi.org/10.1145/138859.138861",
+    "year": 1992,
+    "citation_count": 1308,
+    "openalex_url": "https://openalex.org/W2106365165",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/138859.138861",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W1987389174",
+    "title": "Information retrieval",
+    "doi": "https://doi.org/10.1145/1460690.1460717",
+    "year": 1961,
+    "citation_count": 131,
+    "openalex_url": "https://openalex.org/W1987389174",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/1460690.1460717",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2097802284",
+    "title": "Lexical ambiguity and information retrieval",
+    "doi": "https://doi.org/10.1145/146802.146810",
+    "year": 1992,
+    "citation_count": 409,
+    "openalex_url": "https://openalex.org/W2097802284",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/146802.146810",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W3184966113",
+    "title": "KNOWLEDGE REPRESENTATION AND REASONING",
+    "doi": "https://doi.org/10.51201/jusst/21/07206",
+    "year": 2021,
+    "citation_count": 2,
+    "openalex_url": "https://openalex.org/W3184966113",
+    "first_pdf_url": "https://jusst.org/wp-content/uploads/2021/07/KNOWLEDGE-REPRESENTATION-AND-REASONING.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4385714053",
+    "title": "Current and Future Challenges in Knowledge Representation and Reasoning",
+    "doi": "https://doi.org/10.48550/arxiv.2308.04161",
+    "year": 2023,
+    "citation_count": 7,
+    "openalex_url": "https://openalex.org/W4385714053",
+    "first_pdf_url": "https://arxiv.org/pdf/2308.04161",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4280577177",
+    "title": "Knowledge Representation and Reasoning",
+    "doi": "https://doi.org/10.7551/mitpress/13780.003.0027",
+    "year": 2022,
+    "citation_count": 3,
+    "openalex_url": "https://openalex.org/W4280577177",
+    "first_pdf_url": "https://direct.mit.edu/books/oa-edited-volume/chapter-pdf/2085024/c018400_9780262369329.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W3189919864",
+    "title": "Graph Structures for Knowledge Representation and Reasoning",
+    "doi": "https://doi.org/10.1007/978-3-030-72308-8",
+    "year": 2021,
+    "citation_count": 2,
+    "openalex_url": "https://openalex.org/W3189919864",
+    "first_pdf_url": "https://link.springer.com/content/pdf/10.1007/978-3-030-72308-8.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2071575445",
+    "title": "A formal model of the Semantic Web Service Ontology (WSMO)",
+    "doi": "https://doi.org/10.1016/j.is.2011.07.003",
+    "year": 2011,
+    "citation_count": 40,
+    "openalex_url": "https://openalex.org/W2071575445",
+    "first_pdf_url": "https://eprints.soton.ac.uk/273195/1/elsarticle-template-num.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4246693006",
+    "title": "Semantic Web and Ontology applied to Web Services Discovery with QoS",
+    "doi": "https://doi.org/10.5753/wscad.2011.17265",
+    "year": 2011,
+    "citation_count": 2,
+    "openalex_url": "https://openalex.org/W4246693006",
+    "first_pdf_url": "https://sol.sbc.org.br/index.php/wscad/article/download/17265/17103",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W1782144064",
+    "title": "A Semantic Web Based Ontology In The Financial Domain",
+    "doi": "https://doi.org/10.5281/zenodo.1075119",
+    "year": 2013,
+    "citation_count": 3,
+    "openalex_url": "https://openalex.org/W1782144064",
+    "first_pdf_url": "https://zenodo.org/record/1075120",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2888747124",
+    "title": "The radiation oncology ontology ( ROO ): Publishing linked data in radiation oncology using semantic web and ontology techniques",
+    "doi": "https://doi.org/10.1002/mp.12879",
+    "year": 2018,
+    "citation_count": 65,
+    "openalex_url": "https://openalex.org/W2888747124",
+    "first_pdf_url": "https://aapm.onlinelibrary.wiley.com/doi/pdfdirect/10.1002/mp.12879",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2341865734",
+    "title": "Recommender systems",
+    "doi": "https://doi.org/10.1145/245108.245121",
+    "year": 1997,
+    "citation_count": 3751,
+    "openalex_url": "https://openalex.org/W2341865734",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/245108.245121",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W1997136459",
+    "title": "Recommender systems in e-commerce",
+    "doi": "https://doi.org/10.1145/336992.337035",
+    "year": 1999,
+    "citation_count": 1708,
+    "openalex_url": "https://openalex.org/W1997136459",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/336992.337035",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2980951591",
+    "title": "Recommender Systems and their Ethical Challenges",
+    "doi": "https://doi.org/10.1007/s00146-020-00950-y",
+    "year": 2019,
+    "citation_count": 557,
+    "openalex_url": "https://openalex.org/W2980951591",
+    "first_pdf_url": "https://link.springer.com/content/pdf/10.1007/s00146-020-00950-y.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W3097904695",
+    "title": "Artificial intelligence in recommender systems",
+    "doi": "https://doi.org/10.1007/s40747-020-00212-w",
+    "year": 2020,
+    "citation_count": 455,
+    "openalex_url": "https://openalex.org/W3097904695",
+    "first_pdf_url": "https://link.springer.com/content/pdf/10.1007/s40747-020-00212-w.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W1918839972",
+    "title": "Big data analytics: a survey",
+    "doi": "https://doi.org/10.1186/s40537-015-0030-3",
+    "year": 2015,
+    "citation_count": 818,
+    "openalex_url": "https://openalex.org/W1918839972",
+    "first_pdf_url": "https://journalofbigdata.springeropen.com/track/pdf/10.1186/s40537-015-0030-3",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W1510133588",
+    "title": "Big Data Analytics in Healthcare",
+    "doi": "https://doi.org/10.1155/2015/370194",
+    "year": 2015,
+    "citation_count": 528,
+    "openalex_url": "https://openalex.org/W1510133588",
+    "first_pdf_url": "https://downloads.hindawi.com/journals/bmri/2015/370194.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2120751691",
+    "title": "Big data analytics in healthcare: promise and potential",
+    "doi": "https://doi.org/10.1186/2047-2501-2-3",
+    "year": 2014,
+    "citation_count": 3035,
+    "openalex_url": "https://openalex.org/W2120751691",
+    "first_pdf_url": "https://link.springer.com/content/pdf/10.1186%2F2047-2501-2-3.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4206091887",
+    "title": "The use of Big Data Analytics in healthcare",
+    "doi": "https://doi.org/10.1186/s40537-021-00553-4",
+    "year": 2022,
+    "citation_count": 600,
+    "openalex_url": "https://openalex.org/W4206091887",
+    "first_pdf_url": "https://journalofbigdata.springeropen.com/counter/pdf/10.1186/s40537-021-00553-4",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W1998167229",
+    "title": "On \"Software engineering\"",
+    "doi": "https://doi.org/10.1145/1012443.1012444",
+    "year": 1985,
+    "citation_count": 1052,
+    "openalex_url": "https://openalex.org/W1998167229",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/1012443.1012444",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2065280109",
+    "title": "Perspectives in Software Engineering",
+    "doi": "https://doi.org/10.1145/356725.356731",
+    "year": 1978,
+    "citation_count": 136,
+    "openalex_url": "https://openalex.org/W2065280109",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/356725.356731",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2326454698",
+    "title": "Docker [Software engineering]",
+    "doi": "https://doi.org/10.1109/ms.2015.62",
+    "year": 2015,
+    "citation_count": 274,
+    "openalex_url": "https://openalex.org/W2326454698",
+    "first_pdf_url": "https://ieeexplore.ieee.org/ielx7/52/7093013/07093032.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4214443",
+    "title": "Systematic Mapping Studies in Software Engineering",
+    "doi": "https://doi.org/10.14236/ewic/ease2008.8",
+    "year": 2008,
+    "citation_count": 3237,
+    "openalex_url": "https://openalex.org/W4214443",
+    "first_pdf_url": "https://www.scienceopen.com/document_file/5c16e1ce-c17c-4035-b7db-080757194d49/ScienceOpen/001_Petersen.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W1518754760",
+    "title": "Distributed Systems: Concepts and Design",
+    "doi": "",
+    "year": 1988,
+    "citation_count": 1630,
+    "openalex_url": "https://openalex.org/W1518754760",
+    "first_pdf_url": "http://www3.ub.tu-berlin.de/ihv/000787662.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2052915895",
+    "title": "Optimistic recovery in distributed systems",
+    "doi": "https://doi.org/10.1145/3959.3962",
+    "year": 1985,
+    "citation_count": 720,
+    "openalex_url": "https://openalex.org/W2052915895",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3959.3962",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2067580212",
+    "title": "Authentication in distributed systems",
+    "doi": "https://doi.org/10.1145/138873.138874",
+    "year": 1992,
+    "citation_count": 615,
+    "openalex_url": "https://openalex.org/W2067580212",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/138873.138874",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2042851811",
+    "title": "Understanding fault-tolerant distributed systems",
+    "doi": "https://doi.org/10.1145/102792.102801",
+    "year": 1991,
+    "citation_count": 694,
+    "openalex_url": "https://openalex.org/W2042851811",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/102792.102801",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2114296561",
+    "title": "A view of cloud computing",
+    "doi": "https://doi.org/10.1145/1721654.1721672",
+    "year": 2010,
+    "citation_count": 9455,
+    "openalex_url": "https://openalex.org/W2114296561",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/1721654.1721672",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2337969425",
+    "title": "Cloud computing",
+    "doi": "https://doi.org/10.1145/1364782.1364786",
+    "year": 2008,
+    "citation_count": 1086,
+    "openalex_url": "https://openalex.org/W2337969425",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/1364782.1364786",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W3124195940",
+    "title": "Community Cloud Computing",
+    "doi": "",
+    "year": 2009,
+    "citation_count": 235,
+    "openalex_url": "https://openalex.org/W3124195940",
+    "first_pdf_url": "http://eprints.lse.ac.uk/26516/1/community_cloud_computing_%28LSERO_version%29.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2107800397",
+    "title": "Cloud Computing: Today and Tomorrow.",
+    "doi": "https://doi.org/10.5381/jot.2009.8.1.c4",
+    "year": 2009,
+    "citation_count": 389,
+    "openalex_url": "https://openalex.org/W2107800397",
+    "first_pdf_url": "http://www.jot.fm/issues/issue_2009_01/column4.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4235551838",
+    "title": "Computer Architecture",
+    "doi": "https://doi.org/10.1002/9780470050118.ecse071",
+    "year": 2007,
+    "citation_count": 33,
+    "openalex_url": "https://openalex.org/W4235551838",
+    "first_pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/9780470050118.ecse071",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4233191000",
+    "title": "Computer architecture",
+    "doi": "https://doi.org/10.1145/641642.641645",
+    "year": 1973,
+    "citation_count": 16,
+    "openalex_url": "https://openalex.org/W4233191000",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/641642.641645",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2051954142",
+    "title": "A view of computer architecture",
+    "doi": "https://doi.org/10.1145/361454.361469",
+    "year": 1972,
+    "citation_count": 24,
+    "openalex_url": "https://openalex.org/W2051954142",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/361454.361469",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2888771744",
+    "title": "Computer architecture",
+    "doi": "https://doi.org/10.1145/3243136",
+    "year": 2018,
+    "citation_count": 6,
+    "openalex_url": "https://openalex.org/W2888771744",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3243136",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2053741629",
+    "title": "Protection in operating systems",
+    "doi": "https://doi.org/10.1145/360303.360333",
+    "year": 1976,
+    "citation_count": 1052,
+    "openalex_url": "https://openalex.org/W2053741629",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/360303.360333",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2039179345",
+    "title": "Distributed operating systems",
+    "doi": "https://doi.org/10.1145/6041.6074",
+    "year": 1985,
+    "citation_count": 989,
+    "openalex_url": "https://openalex.org/W2039179345",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/6041.6074",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2123979746",
+    "title": "Modularization and hierarchy in a family of operating systems",
+    "doi": "https://doi.org/10.1145/360051.360076",
+    "year": 1976,
+    "citation_count": 193,
+    "openalex_url": "https://openalex.org/W2123979746",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/360051.360076",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2015370755",
+    "title": "Cache performance of operating system and multiprogramming workloads",
+    "doi": "https://doi.org/10.1145/48012.48037",
+    "year": 1988,
+    "citation_count": 268,
+    "openalex_url": "https://openalex.org/W2015370755",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/48012.48037",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W1493249179",
+    "title": "Embedded System Design",
+    "doi": "https://doi.org/10.1007/978-3-030-60910-8",
+    "year": 2010,
+    "citation_count": 606,
+    "openalex_url": "https://openalex.org/W1493249179",
+    "first_pdf_url": "https://link.springer.com/content/pdf/10.1007%2F978-3-030-60910-8.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2029307214",
+    "title": "Code compression for embedded systems",
+    "doi": "https://doi.org/10.1145/277044.277185",
+    "year": 1998,
+    "citation_count": 103,
+    "openalex_url": "https://openalex.org/W2029307214",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/277044.277185",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2102481384",
+    "title": "Building timing predictable embedded systems",
+    "doi": "https://doi.org/10.1145/2560033",
+    "year": 2014,
+    "citation_count": 133,
+    "openalex_url": "https://openalex.org/W2102481384",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/2560033",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4288084466",
+    "title": "Fuzzing of Embedded Systems: A Survey",
+    "doi": "https://doi.org/10.1145/3538644",
+    "year": 2022,
+    "citation_count": 60,
+    "openalex_url": "https://openalex.org/W4288084466",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3538644",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2049890071",
+    "title": "Compiler transformations for high-performance computing",
+    "doi": "https://doi.org/10.1145/197405.197406",
+    "year": 1994,
+    "citation_count": 818,
+    "openalex_url": "https://openalex.org/W2049890071",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/197405.197406",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W3199996056",
+    "title": "Quantum Computers for High-Performance Computing",
+    "doi": "https://doi.org/10.1109/mm.2021.3099140",
+    "year": 2021,
+    "citation_count": 92,
+    "openalex_url": "https://openalex.org/W3199996056",
+    "first_pdf_url": "https://ieeexplore.ieee.org/ielx7/40/9536946/09537178.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4387401444",
+    "title": "Challenges in High-Performance Computing",
+    "doi": "https://doi.org/10.5753/jbcs.2023.2219",
+    "year": 2023,
+    "citation_count": 62,
+    "openalex_url": "https://openalex.org/W4387401444",
+    "first_pdf_url": "https://sol.sbc.org.br/journals/index.php/jbcs/article/download/2219/2306",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W3148629827",
+    "title": "High-Performance Computing",
+    "doi": "https://doi.org/10.3724/sp.j.7101866529",
+    "year": 2020,
+    "citation_count": 28,
+    "openalex_url": "https://openalex.org/W3148629827",
+    "first_pdf_url": "https://engine.scichina.com/doi/pdf/33FE99B480ED48CAA2D754CDDD1BDA19",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4205174178",
+    "title": "2021 2nd International Conference on Artificial Intelligence, Computer Networks and Communications",
+    "doi": "https://doi.org/10.1088/1742-6596/2146/1/011001",
+    "year": 2022,
+    "citation_count": 1,
+    "openalex_url": "https://openalex.org/W4205174178",
+    "first_pdf_url": "https://iopscience.iop.org/article/10.1088/1742-6596/2146/1/011001/pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4386412495",
+    "title": "Publisher's Note: Computer Networks and Communications\u2014A New Open Access Journal",
+    "doi": "https://doi.org/10.37256/cnc.1120232075",
+    "year": 2022,
+    "citation_count": 0,
+    "openalex_url": "https://openalex.org/W4386412495",
+    "first_pdf_url": "https://ojs.wiserpub.com/index.php/CNC/article/download/2075/1122",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4300606577",
+    "title": "Assessment of the Results from Conducted Experimental Training in Computer Networks and Communications in the Laboratory Exercises",
+    "doi": "https://doi.org/10.18421/tem62-01",
+    "year": 2017,
+    "citation_count": 0,
+    "openalex_url": "https://openalex.org/W4300606577",
+    "first_pdf_url": "http://www.temjournal.com/content/62/TemJournalMay2017_185_191.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W1968879562",
+    "title": "International journal of Computer Networks & Communications",
+    "doi": "https://doi.org/10.5121/ijcnc",
+    "year": 2026,
+    "citation_count": 10,
+    "openalex_url": "https://openalex.org/W1968879562",
+    "first_pdf_url": "http://airccse.org/journal/IJCNC-leaflet.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4409486692",
+    "title": "Quantum Computing in the Spotlight: Redefining Cybersecurity and Cryptography",
+    "doi": "https://doi.org/10.22541/au.174483096.65933269/v1",
+    "year": 2025,
+    "citation_count": 3,
+    "openalex_url": "https://openalex.org/W4409486692",
+    "first_pdf_url": "https://www.authorea.com/doi/pdf/10.22541/au.174483096.65933269",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2195134086",
+    "title": "A Summary of the Special Issue \u201cCybersecurity and Cryptography\u201d",
+    "doi": "https://doi.org/10.3390/info6040833",
+    "year": 2015,
+    "citation_count": 0,
+    "openalex_url": "https://openalex.org/W2195134086",
+    "first_pdf_url": "https://www.mdpi.com/2078-2489/6/4/833/pdf?version=1449577838",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4409486683",
+    "title": "Quantum Computing and Its Impact on Modern Cybersecurity and Cryptography",
+    "doi": "https://doi.org/10.22541/au.174483096.69812127/v1",
     "year": 2025,
     "citation_count": 1,
-    "openalex_url": "https://openalex.org/W4412813724",
-    "first_pdf_url": "https://www.preprints.org/frontend/manuscript/18934a83f1fe93784c5b5d963a7b9d72/download_pub",
+    "openalex_url": "https://openalex.org/W4409486683",
+    "first_pdf_url": "https://www.authorea.com/doi/pdf/10.22541/au.174483096.69812127",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W4407279179",
-    "title": "Harnessing vector databases: A comprehensive analysis of their role across industries",
-    "doi": "https://doi.org/10.30574/ijsra.2022.7.2.0334",
-    "year": 2022,
-    "citation_count": 34,
-    "openalex_url": "https://openalex.org/W4407279179",
-    "first_pdf_url": "https://ijsra.net/sites/default/files/IJSRA-2022-0334.pdf",
+    "paper_id": "https://openalex.org/W4410439771",
+    "title": "Cryptography and Cybersecurity: A Symbiotic Relationship",
+    "doi": "https://doi.org/10.22214/ijraset.2025.70789",
+    "year": 2025,
+    "citation_count": 2,
+    "openalex_url": "https://openalex.org/W4410439771",
+    "first_pdf_url": "https://doi.org/10.22214/ijraset.2025.70789",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W2803778394",
-    "title": "On Detecting and Removing Superficial Redundancy in Vector Databases",
-    "doi": "https://doi.org/10.1155/2018/3702808",
+    "paper_id": "https://openalex.org/W2177859925",
+    "title": "Wireless Sensor Networks for Ecology",
+    "doi": "https://doi.org/10.1641/0006-3568(2005)055[0561:wsnfe]2.0.co;2",
+    "year": 2005,
+    "citation_count": 241,
+    "openalex_url": "https://openalex.org/W2177859925",
+    "first_pdf_url": "https://academic.oup.com/bioscience/article-pdf/55/7/561/26897177/55-7-561.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W1503644894",
+    "title": "Overview of Wireless Sensor Network",
+    "doi": "https://doi.org/10.5772/49376",
+    "year": 2012,
+    "citation_count": 229,
+    "openalex_url": "https://openalex.org/W1503644894",
+    "first_pdf_url": "https://www.intechopen.com/citation-pdf-url/38793",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2117176859",
+    "title": "Programming wireless sensor networks",
+    "doi": "https://doi.org/10.1145/1922649.1922656",
+    "year": 2011,
+    "citation_count": 377,
+    "openalex_url": "https://openalex.org/W2117176859",
+    "first_pdf_url": "http://hdl.handle.net/11311/635123",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2148922257",
+    "title": "Security in wireless sensor networks",
+    "doi": "https://doi.org/10.1145/990680.990707",
+    "year": 2004,
+    "citation_count": 1485,
+    "openalex_url": "https://openalex.org/W2148922257",
+    "first_pdf_url": "https://dl.acm.org/action/downloadSupplement?doi=10.1145%2F990680.990707&file=p53-perrig.jp.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W3155343069",
+    "title": "Internet of Things (IoT)",
+    "doi": "https://doi.org/10.4236/jdaip.2021.92006",
+    "year": 2021,
+    "citation_count": 234,
+    "openalex_url": "https://openalex.org/W3155343069",
+    "first_pdf_url": "http://www.scirp.org/journal/PaperDownload.aspx?paperID=108574",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W1548644355",
+    "title": "Internet of Things (IoT): A Literature Review",
+    "doi": "https://doi.org/10.4236/jcc.2015.35021",
+    "year": 2015,
+    "citation_count": 2080,
+    "openalex_url": "https://openalex.org/W1548644355",
+    "first_pdf_url": "http://www.scirp.org/journal/PaperDownload.aspx?paperID=56616",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2068220298",
+    "title": "A Review on Internet of Things (IoT)",
+    "doi": "https://doi.org/10.5120/19787-1571",
+    "year": 2015,
+    "citation_count": 453,
+    "openalex_url": "https://openalex.org/W2068220298",
+    "first_pdf_url": "https://doi.org/10.5120/19787-1571",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W3000424131",
+    "title": "Internet of Things (IoT) and the Energy Sector",
+    "doi": "https://doi.org/10.3390/en13020494",
+    "year": 2020,
+    "citation_count": 779,
+    "openalex_url": "https://openalex.org/W3000424131",
+    "first_pdf_url": "https://www.mdpi.com/1996-1073/13/2/494/pdf?version=1579429663",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W7165162299",
+    "title": "Enhancing Land Ownership Security through Blockchain and Decentralized Ledger Technology",
+    "doi": "https://doi.org/10.22214/ijraset.2026.83547",
+    "year": 2026,
+    "citation_count": 0,
+    "openalex_url": "https://openalex.org/W7165162299",
+    "first_pdf_url": "https://doi.org/10.22214/ijraset.2026.83547",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2967296239",
+    "title": "Crypto Hash Algorithm-Based Blockchain Technology for Managing Decentralized Ledger Database in Oil and Gas Industry",
+    "doi": "https://doi.org/10.3390/j2030021",
+    "year": 2019,
+    "citation_count": 91,
+    "openalex_url": "https://openalex.org/W2967296239",
+    "first_pdf_url": "https://www.mdpi.com/2571-8800/2/3/21/pdf?version=1565267184",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2897363841",
+    "title": "Distributed Ledger Technologies (Blockchain) Ecosystem and Decentralization",
+    "doi": "",
     "year": 2018,
-    "citation_count": 10,
-    "openalex_url": "https://openalex.org/W2803778394",
-    "first_pdf_url": "http://downloads.hindawi.com/journals/mpe/2018/3702808.pdf",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4393160747",
-    "title": "ExpeL: LLM Agents Are Experiential Learners",
-    "doi": "https://doi.org/10.1609/aaai.v38i17.29936",
-    "year": 2024,
-    "citation_count": 155,
-    "openalex_url": "https://openalex.org/W4393160747",
-    "first_pdf_url": "https://ojs.aaai.org/index.php/AAAI/article/download/29936/31635",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4412877164",
-    "title": "Evaluation and Benchmarking of LLM Agents: A Survey",
-    "doi": "https://doi.org/10.1145/3711896.3736570",
-    "year": 2025,
-    "citation_count": 68,
-    "openalex_url": "https://openalex.org/W4412877164",
-    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3711896.3736570",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4391620956",
-    "title": "Understanding the planning of LLM agents: A survey",
-    "doi": "https://doi.org/10.48550/arxiv.2402.02716",
-    "year": 2024,
-    "citation_count": 47,
-    "openalex_url": "https://openalex.org/W4391620956",
-    "first_pdf_url": "https://arxiv.org/pdf/2402.02716",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4412889952",
-    "title": "Unveiling Privacy Risks in LLM Agent Memory",
-    "doi": "https://doi.org/10.18653/v1/2025.acl-long.1227",
-    "year": 2025,
-    "citation_count": 23,
-    "openalex_url": "https://openalex.org/W4412889952",
-    "first_pdf_url": "https://aclanthology.org/2025.acl-long.1227.pdf",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4416384265",
-    "title": "Opponent Shaping in LLM Agents",
-    "doi": "https://doi.org/10.48550/arxiv.2510.08255",
-    "year": 2025,
-    "citation_count": 0,
-    "openalex_url": "https://openalex.org/W4416384265",
-    "first_pdf_url": "https://arxiv.org/pdf/2510.08255",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4404782859",
-    "title": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent",
-    "doi": "https://doi.org/10.18653/v1/2024.emnlp-main.929",
-    "year": 2024,
-    "citation_count": 32,
-    "openalex_url": "https://openalex.org/W4404782859",
-    "first_pdf_url": "https://aclanthology.org/2024.emnlp-main.929.pdf",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4403851983",
-    "title": "Moral Alignment for LLM Agents",
-    "doi": "https://doi.org/10.48550/arxiv.2410.01639",
-    "year": 2024,
     "citation_count": 2,
-    "openalex_url": "https://openalex.org/W4403851983",
-    "first_pdf_url": "https://arxiv.org/pdf/2410.01639",
+    "openalex_url": "https://openalex.org/W2897363841",
+    "first_pdf_url": "https://archive-ouverte.unige.ch/unige:108942",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W4405627542",
-    "title": "Agent-SafetyBench: Evaluating the Safety of LLM Agents",
-    "doi": "https://doi.org/10.48550/arxiv.2412.14470",
-    "year": 2024,
-    "citation_count": 6,
-    "openalex_url": "https://openalex.org/W4405627542",
-    "first_pdf_url": "https://arxiv.org/pdf/2412.14470",
+    "paper_id": "https://openalex.org/W3107594263",
+    "title": "RBI Distributed Ledger Technology and Blockchain - A Future of Decentralized India",
+    "doi": "https://doi.org/10.47992/ijmts.2581.6012.0091",
+    "year": 2020,
+    "citation_count": 19,
+    "openalex_url": "https://openalex.org/W3107594263",
+    "first_pdf_url": "https://doi.org/10.47992/ijmts.2581.6012.0091",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W7212082975",
-    "title": "LLM Agents as Computational Typologists",
-    "doi": "https://doi.org/10.48550/arxiv.2609.07791",
-    "year": 2026,
+    "paper_id": "https://openalex.org/W2295498486",
+    "title": "Network Protocols",
+    "doi": "https://doi.org/10.1145/356859.356864",
+    "year": 1981,
+    "citation_count": 110,
+    "openalex_url": "https://openalex.org/W2295498486",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/356859.356864",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W3092074579",
+    "title": "Designing a quantum network protocol",
+    "doi": "https://doi.org/10.1145/3386367.3431293",
+    "year": 2020,
+    "citation_count": 160,
+    "openalex_url": "https://openalex.org/W3092074579",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3386367.3431293",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2023247355",
+    "title": "A framework for network protocol software",
+    "doi": "https://doi.org/10.1145/217838.217875",
+    "year": 1995,
+    "citation_count": 114,
+    "openalex_url": "https://openalex.org/W2023247355",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/217838.217875",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2091332674",
+    "title": "Rethinking the Data Center Networking: Architecture, Network Protocols, and Resource Sharing",
+    "doi": "https://doi.org/10.1109/access.2014.2383439",
+    "year": 2014,
+    "citation_count": 110,
+    "openalex_url": "https://openalex.org/W2091332674",
+    "first_pdf_url": "https://ieeexplore.ieee.org/ielx7/6287639/6705689/06990724.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4411066979",
+    "title": "HUMAN-COMPUTER INTERACTION (HCI)",
+    "doi": "https://doi.org/10.58532/nbennurtech10",
+    "year": 2025,
     "citation_count": 0,
-    "openalex_url": "https://openalex.org/W7212082975",
-    "first_pdf_url": "https://arxiv.org/pdf/2609.07791",
+    "openalex_url": "https://openalex.org/W4411066979",
+    "first_pdf_url": "https://www.iipseries.org/assets/docupload/rsl2025EEF334942558681.pdf",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W4379919478",
-    "title": "Multi-Agent Collaboration: Harnessing the Power of Intelligent LLM Agents",
-    "doi": "https://doi.org/10.48550/arxiv.2306.03314",
+    "paper_id": "https://openalex.org/W4407589115",
+    "title": "Human-Computer Interaction (HCI)",
+    "doi": "https://doi.org/10.30574/wjarr.2025.25.2.0307",
+    "year": 2025,
+    "citation_count": 1,
+    "openalex_url": "https://openalex.org/W4407589115",
+    "first_pdf_url": "https://journalwjarr.com/sites/default/files/fulltext_pdf/WJARR-2025-0307.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2046350165",
+    "title": "Mapping the field of human\u2010computer interaction (HCI)",
+    "doi": "https://doi.org/10.1002/meet.14504301233",
+    "year": 2006,
+    "citation_count": 7,
+    "openalex_url": "https://openalex.org/W2046350165",
+    "first_pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/meet.14504301233",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4403918665",
+    "title": "An Innovative Human-Computer Interaction (HCI)",
+    "doi": "https://doi.org/10.55544/ijrah.3.3.22",
     "year": 2023,
-    "citation_count": 65,
-    "openalex_url": "https://openalex.org/W4379919478",
-    "first_pdf_url": "https://arxiv.org/pdf/2306.03314",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4412377073",
-    "title": "The Viability of Crowdsourcing for RAG Evaluation",
-    "doi": "https://doi.org/10.1145/3726302.3730093",
-    "year": 2025,
-    "citation_count": 7,
-    "openalex_url": "https://openalex.org/W4412377073",
-    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3726302.3730093",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4396243791",
-    "title": "InspectorRAGet: An Introspection Platform for RAG Evaluation",
-    "doi": "https://doi.org/10.48550/arxiv.2404.17347",
-    "year": 2024,
-    "citation_count": 2,
-    "openalex_url": "https://openalex.org/W4396243791",
-    "first_pdf_url": "https://arxiv.org/pdf/2404.17347",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W4411120577",
-    "title": "InspectorRAGet: An Introspection Platform for RAG Evaluation",
-    "doi": "https://doi.org/10.18653/v1/2025.naacl-demo.13",
-    "year": 2025,
-    "citation_count": 2,
-    "openalex_url": "https://openalex.org/W4411120577",
-    "first_pdf_url": "https://aclanthology.org/2025.naacl-demo.13.pdf",
-    "source": "openalex",
-    "locations": null
-}
-
-
-{
-    "paper_id": "https://openalex.org/W7204246190",
-    "title": "The RAT: A Unified Bayesian Model for RAG Evaluation",
-    "doi": "https://doi.org/10.48550/arxiv.2608.24753",
-    "year": 2026,
     "citation_count": 0,
-    "openalex_url": "https://openalex.org/W7204246190",
-    "first_pdf_url": "https://arxiv.org/pdf/2608.24753",
+    "openalex_url": "https://openalex.org/W4403918665",
+    "first_pdf_url": "https://ijrah.com/index.php/ijrah/article/download/588/759",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W7160923717",
-    "title": "Generating Leakage-Free Benchmarks for Robust RAG Evaluation",
-    "doi": "https://doi.org/10.48550/arxiv.2605.08838",
-    "year": 2026,
+    "paper_id": "https://openalex.org/W4389053878",
+    "title": "The History of Computer Graphics and Animations",
+    "doi": "https://doi.org/10.61841/v24i1/400255",
+    "year": 2020,
     "citation_count": 0,
-    "openalex_url": "https://openalex.org/W7160923717",
-    "first_pdf_url": "https://arxiv.org/pdf/2605.08838",
+    "openalex_url": "https://openalex.org/W4389053878",
+    "first_pdf_url": "https://7nnmrqn115.execute-api.ap-south-1.amazonaws.com/prod/download?articleId=400255",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W4412945639",
-    "title": "RAGEval: Scenario Specific RAG Evaluation Dataset Generation Framework",
-    "doi": "https://doi.org/10.18653/v1/2025.acl-long.418",
-    "year": 2025,
-    "citation_count": 20,
-    "openalex_url": "https://openalex.org/W4412945639",
-    "first_pdf_url": "https://aclanthology.org/2025.acl-long.418.pdf",
+    "paper_id": "https://openalex.org/W1581738077",
+    "title": "Basic training: Hands-on mentoring and use of computer graphics and animation",
+    "doi": "",
+    "year": 2001,
+    "citation_count": 1,
+    "openalex_url": "https://openalex.org/W1581738077",
+    "first_pdf_url": "http://purl.umn.edu/147670",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W4402703492",
-    "title": "RAGEval: Scenario Specific RAG Evaluation Dataset Generation Framework",
-    "doi": "https://doi.org/10.48550/arxiv.2408.01262",
-    "year": 2024,
+    "paper_id": "https://openalex.org/W2051269295",
+    "title": "Judson Rosebush on Computer Graphics and Animation",
+    "doi": "https://doi.org/10.1109/mc.2014.357",
+    "year": 2014,
     "citation_count": 2,
-    "openalex_url": "https://openalex.org/W4402703492",
-    "first_pdf_url": "https://arxiv.org/pdf/2408.01262",
+    "openalex_url": "https://openalex.org/W2051269295",
+    "first_pdf_url": "https://ieeexplore.ieee.org/ielx7/2/6992910/06994079.pdf",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W4412888015",
-    "title": "GaRAGe: A Benchmark with Grounding Annotations for RAG Evaluation",
-    "doi": "https://doi.org/10.18653/v1/2025.findings-acl.875",
-    "year": 2025,
-    "citation_count": 7,
-    "openalex_url": "https://openalex.org/W4412888015",
-    "first_pdf_url": "https://aclanthology.org/2025.findings-acl.875.pdf",
+    "paper_id": "https://openalex.org/W4385483775",
+    "title": "Design Galleries: A General Approach to Setting Parameters for Computer Graphics and Animation",
+    "doi": "https://doi.org/10.1145/3596711.3596721",
+    "year": 2023,
+    "citation_count": 57,
+    "openalex_url": "https://openalex.org/W4385483775",
+    "first_pdf_url": "http://nrs.harvard.edu/urn-3:HUL.InstRepos:2265285",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W4416037024",
-    "title": "OmniEval: An Omnidirectional and Automatic RAG Evaluation Benchmark in Financial Domain",
-    "doi": "https://doi.org/10.18653/v1/2025.emnlp-main.292",
-    "year": 2025,
+    "paper_id": "https://openalex.org/W3009436916",
+    "title": "The Ethics of Realism in Virtual and Augmented Reality",
+    "doi": "https://doi.org/10.3389/frvir.2020.00001",
+    "year": 2020,
+    "citation_count": 410,
+    "openalex_url": "https://openalex.org/W3009436916",
+    "first_pdf_url": "https://www.frontiersin.org/articles/10.3389/frvir.2020.00001/pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2954309784",
+    "title": "Virtual and Augmented Reality in Education",
+    "doi": "https://doi.org/10.22364/bjmc.2019.7.2.07",
+    "year": 2019,
+    "citation_count": 99,
+    "openalex_url": "https://openalex.org/W2954309784",
+    "first_pdf_url": "https://doi.org/10.22364/bjmc.2019.7.2.07",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2588283971",
+    "title": "Virtual and Augmented Reality on the 5G Highway",
+    "doi": "https://doi.org/10.2197/ipsjjip.25.133",
+    "year": 2017,
+    "citation_count": 107,
+    "openalex_url": "https://openalex.org/W2588283971",
+    "first_pdf_url": "https://www.jstage.jst.go.jp/article/ipsjjip/25/0/25_133/_pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W3036638150",
+    "title": "Virtual and augmented reality: Advancing research in consumer marketing",
+    "doi": "https://doi.org/10.1016/j.ijresmar.2020.04.004",
+    "year": 2020,
+    "citation_count": 567,
+    "openalex_url": "https://openalex.org/W3036638150",
+    "first_pdf_url": "https://roderic.uv.es/bitstreams/41ddfec2-610c-4dda-9267-7ed1b4b41f38/download",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2071903262",
+    "title": "Incorporating ideas from computer-supported cooperative work",
+    "doi": "https://doi.org/10.1016/j.jbi.2004.04.001",
+    "year": 2004,
+    "citation_count": 181,
+    "openalex_url": "https://openalex.org/W2071903262",
+    "first_pdf_url": "https://www.sciencedirect.com/science/article/pii/S1532046404000346/pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4377230933",
+    "title": "Computer-Supported Cooperative Work",
+    "doi": "https://doi.org/10.1007/978-3-319-27648-9_30-1",
+    "year": 2023,
+    "citation_count": 38,
+    "openalex_url": "https://openalex.org/W4377230933",
+    "first_pdf_url": "https://hal.science/hal-04299779v1/file/CSCW%20Chapter%20Ciolfi%20Lewkowicz%20Schmidt.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W176163707",
+    "title": "Computer Supported Cooperative Work (CSCW)",
+    "doi": "https://doi.org/10.1007/10606.1573-7551",
+    "year": 2013,
+    "citation_count": 108,
+    "openalex_url": "https://openalex.org/W176163707",
+    "first_pdf_url": "https://link.springer.com/content/pdf/10.1007%2Fs10606-018-9338-9.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2036592671",
+    "title": "Computer-supported cooperative work",
+    "doi": "https://doi.org/10.1145/637069.637111",
+    "year": 1986,
     "citation_count": 13,
-    "openalex_url": "https://openalex.org/W4416037024",
-    "first_pdf_url": "https://aclanthology.org/2025.emnlp-main.292.pdf",
+    "openalex_url": "https://openalex.org/W2036592671",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/637069.637111",
     "source": "openalex",
     "locations": null
 }
 
 
 {
-    "paper_id": "https://openalex.org/W4412886939",
-    "title": "Generating Q&A Benchmarks for RAG Evaluation in Enterprise Settings",
-    "doi": "https://doi.org/10.18653/v1/2025.acl-industry.33",
+    "paper_id": "https://openalex.org/W1603642750",
+    "title": "Ubiquitous Computing - Computing in Context",
+    "doi": "",
+    "year": 2003,
+    "citation_count": 234,
+    "openalex_url": "https://openalex.org/W1603642750",
+    "first_pdf_url": "https://eprints.lancs.ac.uk/id/eprint/12221/1/Albrecht_Schmidt_PhD-Thesis_Ubiquitous-Computing_print1.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2084069552",
+    "title": "Some computer science issues in ubiquitous computing",
+    "doi": "https://doi.org/10.1145/159544.159617",
+    "year": 1993,
+    "citation_count": 2375,
+    "openalex_url": "https://openalex.org/W2084069552",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/159544.159617",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W1555884863",
+    "title": "Personal and Ubiquitous Computing",
+    "doi": "https://doi.org/10.1007/s00779-004-0306-7",
+    "year": 2004,
+    "citation_count": 211,
+    "openalex_url": "https://openalex.org/W1555884863",
+    "first_pdf_url": "https://hdl.handle.net/2027.42/45920",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2155940480",
+    "title": "Software engineering issues for ubiquitous computing",
+    "doi": "https://doi.org/10.1145/302405.302454",
+    "year": 1999,
+    "citation_count": 175,
+    "openalex_url": "https://openalex.org/W2155940480",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.1145/302405.302454",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2095436832",
+    "title": "Fiftieth volume of theoretical computer science",
+    "doi": "https://doi.org/10.1016/0304-3975(88)90001-1",
+    "year": 1988,
+    "citation_count": 1319,
+    "openalex_url": "https://openalex.org/W2095436832",
+    "first_pdf_url": "https://www.sciencedirect.com/science/article/pii/0304397588900011/pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2166870727",
+    "title": "What does the future hold for theoretical computer science?",
+    "doi": "https://doi.org/10.1007/bfb0030585",
+    "year": 1997,
+    "citation_count": 104,
+    "openalex_url": "https://openalex.org/W2166870727",
+    "first_pdf_url": "https://link.springer.com/content/pdf/10.1007%2FBFb0030585.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2008853089",
+    "title": "Topology, domain theory and theoretical computer science",
+    "doi": "https://doi.org/10.1016/s0166-8641(97)00222-8",
+    "year": 1998,
+    "citation_count": 85,
+    "openalex_url": "https://openalex.org/W2008853089",
+    "first_pdf_url": "https://www.sciencedirect.com/science/article/pii/S0166864197002228/pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2172111426",
+    "title": "On the Ehrenfeucht-Fra\u00efss\u00e9 game in theoretical computer science",
+    "doi": "https://doi.org/10.1007/3-540-56610-4_89",
+    "year": 1993,
+    "citation_count": 70,
+    "openalex_url": "https://openalex.org/W2172111426",
+    "first_pdf_url": "https://link.springer.com/content/pdf/10.1007%2F3-540-56610-4_89.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2192240806",
+    "title": "Convex Optimization: Algorithms and Complexity",
+    "doi": "https://doi.org/10.1561/2200000050",
+    "year": 2015,
+    "citation_count": 1242,
+    "openalex_url": "https://openalex.org/W2192240806",
+    "first_pdf_url": "https://arxiv.org/pdf/1405.4980",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W1501934796",
+    "title": "Sequencing and scheduling : algorithms and complexity",
+    "doi": "",
+    "year": 1989,
+    "citation_count": 330,
+    "openalex_url": "https://openalex.org/W1501934796",
+    "first_pdf_url": "https://research.tue.nl/files/2396792/339776.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2095699593",
+    "title": "Algorithmic Relative Complexity",
+    "doi": "https://doi.org/10.3390/e13040902",
+    "year": 2011,
+    "citation_count": 20,
+    "openalex_url": "https://openalex.org/W2095699593",
+    "first_pdf_url": "https://www.mdpi.com/1099-4300/13/4/902/pdf?version=1424784812",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2108953880",
+    "title": "School timetable construction : algorithms and complexity",
+    "doi": "https://doi.org/10.6100/ir553569",
+    "year": 2002,
+    "citation_count": 89,
+    "openalex_url": "https://openalex.org/W2108953880",
+    "first_pdf_url": "https://research.tue.nl/nl/publications/e7cc5e37-dde2-456f-a8e7-7f2372c9ca28",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W1995362218",
+    "title": "Formal methods for verification and validation of partial specifications: A case study",
+    "doi": "https://doi.org/10.1016/s0164-1212(97)00167-2",
+    "year": 1998,
+    "citation_count": 50,
+    "openalex_url": "https://openalex.org/W1995362218",
+    "first_pdf_url": "https://ntrs.nasa.gov/api/citations/19980017028/downloads/19980017028.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2269353458",
+    "title": "On the Implementation of a Formal Method for Verification of Scalable Cache Coherent Systems",
+    "doi": "https://doi.org/10.15514/ispras-2015-27(3)-13",
+    "year": 2015,
+    "citation_count": 1,
+    "openalex_url": "https://openalex.org/W2269353458",
+    "first_pdf_url": "https://ispranproceedings.elpub.ru/jour/article/download/645/395",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W1556592132",
+    "title": "A Semi-Formal Method to Verify Correctness of Functional Requirements Specifications of Complex Systems",
+    "doi": "https://doi.org/10.1007/978-0-387-35599-3_7",
+    "year": 2002,
+    "citation_count": 2,
+    "openalex_url": "https://openalex.org/W1556592132",
+    "first_pdf_url": "https://link.springer.com/content/pdf/10.1007/978-0-387-35599-3_7.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W3192133751",
+    "title": "Formal Methods to Verify and Ensure Self-coordination Abilities in the Internet of Vehicles",
+    "doi": "https://doi.org/10.1007/978-3-030-87672-2_27",
+    "year": 2021,
+    "citation_count": 0,
+    "openalex_url": "https://openalex.org/W3192133751",
+    "first_pdf_url": "https://eprints.soton.ac.uk/450789/1/ICCL2021_Formal_Methods_to_Verify_and_Ensure_Self_Coordination_Abilities_in_the_IoV.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W3037315640",
+    "title": "Quantum computing",
+    "doi": "https://doi.org/10.1088/0034-4885/61/2/002",
+    "year": 1998,
+    "citation_count": 1389,
+    "openalex_url": "https://openalex.org/W3037315640",
+    "first_pdf_url": "https://iopscience.iop.org/article/10.1088/0034-4885/61/2/002/pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W3099200606",
+    "title": "Quantum Chemistry in the Age of Quantum Computing",
+    "doi": "",
+    "year": 0,
+    "citation_count": 1171,
+    "openalex_url": "https://openalex.org/W3099200606",
+    "first_pdf_url": "https://opus.lib.uts.edu.au/bitstream/10453/137264/1/1812.09976v2.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4289884297",
+    "title": "Quantum computing",
+    "doi": "https://doi.org/10.1007/s12525-022-00570-y",
+    "year": 2022,
+    "citation_count": 158,
+    "openalex_url": "https://openalex.org/W4289884297",
+    "first_pdf_url": "https://link.springer.com/content/pdf/10.1007/s12525-022-00570-y.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4383879098",
+    "title": "Quantum computing for finance",
+    "doi": "https://doi.org/10.1038/s42254-023-00603-1",
+    "year": 2023,
+    "citation_count": 292,
+    "openalex_url": "https://openalex.org/W4383879098",
+    "first_pdf_url": "https://arxiv.org/pdf/2307.11230",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2921957783",
+    "title": "From Graph Theory to Network Science: The Natural Emergence of Hyperbolicity (Tutorial)",
+    "doi": "https://doi.org/10.4230/lipics.stacs.2019.5",
+    "year": 2019,
+    "citation_count": 1,
+    "openalex_url": "https://openalex.org/W2921957783",
+    "first_pdf_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol126-stacs2019/LIPIcs.STACS.2019.5/LIPIcs.STACS.2019.5.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2949936358",
+    "title": "Quantitative Graph Theory: A new branch of graph theory and in network science",
+    "doi": "https://doi.org/10.48550/arxiv.1710.05660",
+    "year": 2017,
+    "citation_count": 0,
+    "openalex_url": "https://openalex.org/W2949936358",
+    "first_pdf_url": "https://arxiv.org/pdf/1710.05660",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W7135068466",
+    "title": "Introduction to Network Science: From Graph Theory to Complex Relational Systems",
+    "doi": "https://doi.org/10.21428/b3658bca.115e56b4",
+    "year": 2025,
+    "citation_count": 0,
+    "openalex_url": "https://openalex.org/W7135068466",
+    "first_pdf_url": "https://oae.pubpub.org/pub/s1u963cy/download/pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2064829437",
+    "title": "Ignite ESA Session 13: Ecological Analysis Using Network Science and Graph Theory",
+    "doi": "https://doi.org/10.1890/0012-9623-94.4.398",
+    "year": 2013,
+    "citation_count": 0,
+    "openalex_url": "https://openalex.org/W2064829437",
+    "first_pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1890/0012-9623-94.4.398",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4388185854",
+    "title": "Diffusion models in bioinformatics and computational biology",
+    "doi": "https://doi.org/10.1038/s44222-023-00114-9",
+    "year": 2023,
+    "citation_count": 144,
+    "openalex_url": "https://openalex.org/W4388185854",
+    "first_pdf_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10994218/pdf/nihms-1980877.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2090401806",
+    "title": "Dictionary of Bioinformatics and Computational Biology",
+    "doi": "https://doi.org/10.1093/bib/6.2.211",
+    "year": 2005,
+    "citation_count": 35,
+    "openalex_url": "https://openalex.org/W2090401806",
+    "first_pdf_url": "https://academic.oup.com/bib/article-pdf/6/2/211/692122/211.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2922701384",
+    "title": "Recent Advances of Deep Learning in Bioinformatics and Computational Biology",
+    "doi": "https://doi.org/10.3389/fgene.2019.00214",
+    "year": 2019,
+    "citation_count": 232,
+    "openalex_url": "https://openalex.org/W2922701384",
+    "first_pdf_url": "https://www.frontiersin.org/articles/10.3389/fgene.2019.00214/pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2121923468",
+    "title": "From Bioinformatics to Computational Biology",
+    "doi": "https://doi.org/10.1101/gr.155500",
+    "year": 2000,
+    "citation_count": 38,
+    "openalex_url": "https://openalex.org/W2121923468",
+    "first_pdf_url": "https://genome.cshlp.org/content/10/9/1277.full.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4292261062",
+    "title": "Signal Processing. Speech and Audio Processing",
+    "doi": "https://doi.org/10.1109/iwssip55020.2022.9854416",
+    "year": 2022,
+    "citation_count": 0,
+    "openalex_url": "https://openalex.org/W4292261062",
+    "first_pdf_url": "https://ieeexplore.ieee.org/ielx7/9854388/9854389/09854416.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4210644156",
+    "title": "Main Track: Speech and Audio Processing",
+    "doi": "https://doi.org/10.1109/iwssip48289.2020.9145083",
+    "year": 2020,
+    "citation_count": 0,
+    "openalex_url": "https://openalex.org/W4210644156",
+    "first_pdf_url": "https://ieeexplore.ieee.org/ielx7/9138148/9145030/09145083.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W7132824984",
+    "title": "Real-Time Speech and Audio Processing for Mobile Applications",
+    "doi": "https://doi.org/10.63282/3050-9246.ijetcsit-v7i1p117",
+    "year": 2026,
+    "citation_count": 0,
+    "openalex_url": "https://openalex.org/W7132824984",
+    "first_pdf_url": "https://ijetcsit.org/index.php/ijetcsit/article/download/567/508",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4308480316",
+    "title": "Editorial Editorial of Special Issue on Self-Supervised Learning for Speech and Audio Processing",
+    "doi": "https://doi.org/10.1109/jstsp.2022.3205434",
+    "year": 2022,
+    "citation_count": 2,
+    "openalex_url": "https://openalex.org/W4308480316",
+    "first_pdf_url": "https://ieeexplore.ieee.org/ielx7/4200690/9923627/09923629.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2137781744",
+    "title": "AFFECTIVE COMPUTING FOR GAME DESIGN",
+    "doi": "",
+    "year": 2008,
+    "citation_count": 83,
+    "openalex_url": "https://openalex.org/W2137781744",
+    "first_pdf_url": "https://works.bepress.com/eva_hudlicka/1",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W1885777359",
+    "title": "Review of affective computing in education/learning: Trends and challenges",
+    "doi": "https://doi.org/10.1111/bjet.12324",
+    "year": 2015,
+    "citation_count": 155,
+    "openalex_url": "https://openalex.org/W1885777359",
+    "first_pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/bjet.12324",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4389917421",
+    "title": "Affective Computing: Recent Advances, Challenges, and Future Trends",
+    "doi": "https://doi.org/10.34133/icomputing.0076",
+    "year": 2023,
+    "citation_count": 138,
+    "openalex_url": "https://openalex.org/W4389917421",
+    "first_pdf_url": "https://spj.science.org/doi/pdf/10.34133/icomputing.0076?download=true",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2294593309",
+    "title": "Affective Computing and the Impact of Gender and Age",
+    "doi": "https://doi.org/10.1371/journal.pone.0150584",
+    "year": 2016,
+    "citation_count": 70,
+    "openalex_url": "https://openalex.org/W2294593309",
+    "first_pdf_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0150584&type=printable",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4389954642",
+    "title": "Are AI safety and AI ethics memetic rivals?",
+    "doi": "https://doi.org/10.31234/osf.io/3rpwt",
+    "year": 2023,
+    "citation_count": 1,
+    "openalex_url": "https://openalex.org/W4389954642",
+    "first_pdf_url": "https://osf.io/3rpwt/download",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4280564798",
+    "title": "Applying ethics to AI in the workplace: the design of a scorecard for Australian workplace health and safety",
+    "doi": "https://doi.org/10.1007/s00146-022-01460-9",
+    "year": 2022,
+    "citation_count": 56,
+    "openalex_url": "https://openalex.org/W4280564798",
+    "first_pdf_url": "https://link.springer.com/content/pdf/10.1007/s00146-022-01460-9.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4405197060",
+    "title": "Ethics and Safety in AI Fine-Tuning",
+    "doi": "https://doi.org/10.60087/jaigs.v1i1.275",
+    "year": 2024,
+    "citation_count": 2,
+    "openalex_url": "https://openalex.org/W4405197060",
+    "first_pdf_url": "https://ojs.boulibrary.com/index.php/JAIGS/article/download/275/215",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4414719217",
+    "title": "Disentangling AI Alignment: A Structured Taxonomy Beyond Safety and Ethics",
+    "doi": "https://doi.org/10.1007/978-3-032-01377-4_8",
     "year": 2025,
     "citation_count": 4,
-    "openalex_url": "https://openalex.org/W4412886939",
-    "first_pdf_url": "https://aclanthology.org/2025.acl-industry.33.pdf",
+    "openalex_url": "https://openalex.org/W4414719217",
+    "first_pdf_url": "https://link.springer.com/content/pdf/10.1007/978-3-032-01377-4_8.pdf",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W4392051461",
+    "title": "Computational Linguistics",
+    "doi": "https://doi.org/10.31695/ijasre.2024.1.1",
+    "year": 2024,
+    "citation_count": 313,
+    "openalex_url": "https://openalex.org/W4392051461",
+    "first_pdf_url": "https://ijasre.net/index.php/ijasre/article/download/1765/2104/3164",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2007709031",
+    "title": "Computational linguistics in 1990",
+    "doi": "https://doi.org/10.3115/992507.992531",
+    "year": 1990,
+    "citation_count": 1243,
+    "openalex_url": "https://openalex.org/W2007709031",
+    "first_pdf_url": "https://dl.acm.org/doi/pdf/10.3115/992507.992531",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2141766660",
+    "title": "Inter-Coder Agreement for Computational Linguistics",
+    "doi": "https://doi.org/10.1162/coli.07-034-r2",
+    "year": 2008,
+    "citation_count": 1661,
+    "openalex_url": "https://openalex.org/W2141766660",
+    "first_pdf_url": "http://www.mitpressjournals.org/doi/pdf/10.1162/coli.07-034-R2",
+    "source": "openalex",
+    "locations": null
+}
+
+
+{
+    "paper_id": "https://openalex.org/W2180877453",
+    "title": "Computational Linguistics and Deep Learning",
+    "doi": "https://doi.org/10.1162/coli_a_00239",
+    "year": 2015,
+    "citation_count": 246,
+    "openalex_url": "https://openalex.org/W2180877453",
+    "first_pdf_url": "https://direct.mit.edu/coli/article-pdf/41/4/701/1807114/coli_a_00239.pdf",
     "source": "openalex",
     "locations": null
 }

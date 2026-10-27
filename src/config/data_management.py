@@ -8,7 +8,7 @@ from src.rag_scripts.data_ingestion.paper_db import PaperDB
 from src.rag_scripts.inference.retrievers.bm25 import RetrieverBM25
 from src.rag_scripts.inference.retrievers.dense import DenseRetriever
 from src.rag_scripts.inference.retrievers.hybrid import HybridRetriver
-
+from src.rag_scripts.inference.retrievers.reranker import Reranker
 @dataclass
 class DataManager: 
     '''
@@ -25,7 +25,7 @@ class DataManager:
     retriever_dense_class_section_aware_chunking: DenseRetriever
     retriever_hybrid_class_baseline_chunking: HybridRetriver
     retriever_hybrid_class_section_aware_chunking: HybridRetriver
-
+    reranker: Reranker
     
 
 '''
@@ -42,7 +42,7 @@ data_manager = DataManager(paperdb_class=PaperDB(),
                             retriever_dense_class_baseline_chunking = DenseRetriever('Dense_Baseline'), 
                             retriever_dense_class_section_aware_chunking= DenseRetriever('Dense_SectionAware'), 
                             retriever_hybrid_class_baseline_chunking= HybridRetriver(mode= 'baseline'), 
-                            retriever_hybrid_class_section_aware_chunking= HybridRetriver(mode='section_aware')
-                            ) # this empty reference will eventually be written over in app_start.py 
+                            retriever_hybrid_class_section_aware_chunking= HybridRetriver(mode='section_aware'),
+                            reranker= Reranker()) # this empty reference will eventually be written over in app_start.py 
 
 

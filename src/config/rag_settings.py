@@ -20,11 +20,12 @@ class RAGSettings(BaseSettings):
     chunk_size: int = 1500
     chunk_overlap: int= 200 
 
-    retrival_k : int = 5 # retrieval count 
+    retrival_k : int = 25 # retrieval count 
 
     rrf_constant: int = 60 
 
-    cutoff_k: int = 50 
+    cutoff_k: int = 500 
+    crossencoder_cutoff_k: int= 50  
 
     model_config = SettingsConfigDict(
         frozen= False,

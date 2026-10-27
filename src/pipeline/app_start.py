@@ -23,6 +23,7 @@ from src.evaluation.queries import EvaluationQueries
 from src.evaluation.metrics import RetreivalMetrics
 
 from tqdm import tqdm 
+from collections import defaultdict
 
 
 # FIXME redo and maybe split this class so that ingestion and retrieval can be grabbed by api.py 
@@ -115,7 +116,7 @@ class AppStart(ABCDriver):
         data_manager.retrieverbm25_class_section_aware_chunking.save_retriever()
         data_manager.retriever_dense_class_baseline_chunking.save_retriever()
         data_manager.retriever_dense_class_section_aware_chunking.save_retriever()
-        # nothgin to close for hybrid retrievers 
+        # nothgin to close for hybrid retrievers or reranker
         # TODO: add more as needed 
         pass 
 
@@ -165,6 +166,11 @@ class AppStart(ABCDriver):
         # retrieved['section_aware_hybrid_retriever']= data_manager.retriever_hybrid_class_section_aware_chunking.retrieve(query)
         retrieved['baseline_hybrid_retriever']= data_manager.retriever_hybrid_class_baseline_chunking.retrieve_computed(retrieved['baseline_bm25'],retrieved['baseline_dense_retriever'] )
         retrieved['section_aware_hybrid_retriever']= data_manager.retriever_hybrid_class_section_aware_chunking.retrieve_computed(retrieved['section_aware_bm25'], retrieved['section_aware_dense_retriever'])
+
+        # hybrid reranker 
+        retrieved['baseline_hybrid_reranker']= data_manager.reranker.retrieve_computed(query, retrieved['baseline_hybrid_retriever'] )
+        retrieved['section_aware_hybrid_reranker']= data_manager.reranker.retrieve_computed(query, retrieved['section_aware_hybrid_retriever'])
+
         
         # TODO: add more retrievers as implemented 
         # TODO check that retrievers exist  
@@ -175,21 +181,19 @@ class AppStart(ABCDriver):
         '''
         applies the evaulation queries to retriever 
         returns scores 
-        # TODO: connection to api
+        # DONE: connection to api
         '''
-        # res final = {'baseline bm25': {recall at k: avg score, mmr: avg core}, 'section aware bm25': ... }
-        # res = {'baseline bm25': {recall at k: score, mmr: core}, 'section aware bm25': ... }
-        # res2 = {query 1: res, query 2: res ... }
-        
-        # {recall at k: score, mmr: core} returned by metrics 
-        
-        res = {'baseline_bm25': {'r@k': 0.0, 'mrr':0.0}, 
-               'section_aware_bm25': {'r@k': 0.0, 'mrr':0.0}, 
-               'baseline_dense_retriever':{'r@k': 0.0, 'mrr':0.0} , 
-               'section_aware_dense_retriever':{'r@k': 0.0, 'mrr':0.0} , 
-               'baseline_hybrid_retriever':{'r@k': 0.0, 'mrr':0.0}  , 
-               'section_aware_hybrid_retriever': {'r@k': 0.0, 'mrr':0.0}, 
-               } # FIXME ..... 
+        # NOTE example res given below, will be changed as more evals and retrievers are added 
+        # res = {'baseline_bm25': {'r@k': 0.0, 'mrr':0.0}, 
+        #        'section_aware_bm25': {'r@k': 0.0, 'mrr':0.0}, 
+        #        'baseline_dense_retriever':{'r@k': 0.0, 'mrr':0.0} , 
+        #        'section_aware_dense_retriever':{'r@k': 0.0, 'mrr':0.0} , 
+        #        'baseline_hybrid_retriever':{'r@k': 0.0, 'mrr':0.0}  , 
+        #        'section_aware_hybrid_retriever': {'r@k': 0.0, 'mrr':0.0}, 
+        #        'baseline_hybrid_reranker':{'r@k': 0.0, 'mrr':0.0}  , 
+        #         'section_aware_hybrid_reranker': {'r@k': 0.0, 'mrr':0.0}, 
+        #        } 
+        res = defaultdict(lambda: defaultdict(lambda: 0.0))
         
         '''
         for query in queries: 
@@ -209,6 +213,7 @@ class AppStart(ABCDriver):
             # the response has each retriever info, ex: baseline bm25, section aware bm25 
             for retriever_type, response in responses.items(): 
                 # do scoring, returns from: {reacall at k : ..., mmr: .... }
+                res[retriever_type]['s@k'] = res[retriever_type]['s@k'] + RetreivalMetrics.success_at_k(query, response)
                 res[retriever_type]['r@k'] = res[retriever_type]['r@k'] + RetreivalMetrics.recall_at_k(query, response)
                 res[retriever_type]['mrr'] = res[retriever_type]['mrr'] + RetreivalMetrics.mrr(query, response)
 
