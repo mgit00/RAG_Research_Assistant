@@ -33,6 +33,9 @@ class EvaluationQuery(BaseModel):
 
     note: str| None = None 
 
+    model_config = {"frozen": True} # allows dict to use this class object as key, cannot modify after init of class 
+    
+
 class EvaluationQueries(BaseModel): 
     def load_queries(self) -> list[EvaluationQuery]: 
         return self.queries

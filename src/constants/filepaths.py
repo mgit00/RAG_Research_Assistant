@@ -29,4 +29,5 @@ class FilePaths(str,Enum): # inherit str to make environment string parsing erro
     SECTION_AWARE_CHUNKS = 'data/section_chunks'
     SECTION_AWARE_CHUNKS_READABLE = 'data/section_chunks/readable'
 
+    RETRIEVER_RESPONSES = 'retrievers/responses' # /eval_query_responses.jsonl
     RETRIEVERS= 'retrievers' 

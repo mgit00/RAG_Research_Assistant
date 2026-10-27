@@ -181,6 +181,7 @@ def retrieval_query( request: Request, query: str = "how do humans differ from L
     return res 
 
 
+# TODO: split this function into 2 
 @app.post('/retrieval/evaluation_querying')
 def evaluate_queries(request: Request): 
     '''
