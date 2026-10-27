@@ -141,7 +141,7 @@ class PaperDB:
         
         
     # DONE: read db 
-    def read_db(self) -> None:
+    def read_db(self) -> list:
         '''
         read db and print all existing values to terminal
         ''' 
@@ -150,15 +150,15 @@ class PaperDB:
 
         cursor = self.connection.cursor()
 
-        selecting = f"""SELECT paper_id, title FROM {self.db_name}"""
+        selecting = f"""SELECT paper_id, title, status FROM {self.db_name}"""
         cursor.execute(selecting)
         selected = cursor.fetchall()
 
-        for paper in selected: 
-            print(paper)
+        # for paper in selected: 
+        #     print(paper)
 
         cursor.close()
-        return 
+        return selected
 
 
     # DONE: search for single paper 

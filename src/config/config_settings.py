@@ -28,6 +28,7 @@ class ConfigSettings(BaseSettings):
 
     # embedding model 
     embedding_model_name: str = "sentence-transformers/all-MiniLM-L6-v2"
+    crossencoder_model_name: str= "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
     # fastapi 
     host: Literal[ "127.0.0.1", "0.0.0.0" ] = Field( 

@@ -87,6 +87,16 @@ def update_rag_settings(payload: UpdateSettings):
     return get_rag_settings() 
 
 
+@app.get('/ingestion/get_paper_corpus')
+def ingestion_get_paper_corpus(): 
+    data_manager.paperdb_class.open_db()
+    # data_manager.paperdb_class.get_table() 
+
+    res = data_manager.paperdb_class.read_db()
+
+    data_manager.paperdb_class.close_db()
+    return res 
+        
 
 
 # FIXME, figure out how to deal with muli users, error from threads: sqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. 
@@ -99,6 +109,12 @@ def ingestion_grow_paper_corpus( request: Request, queries: list[str] = [ # fixm
                 "vector databases",
                 "LLM agents",
                 "RAG evaluation",
+                # 'global warming', 
+                # 'ozone', 
+                # 'deforestation', 
+                # 'reforestation', 
+                # 'extinction', 
+                # 'species change'
             ]):
     '''
     given a list of queries, get the associated documents 
@@ -147,7 +163,7 @@ def ingestion_chunk_corpus_retriever_update(request:Request):
 
 
 @app.post('/retrieval/querying')
-def retrieval_query( request: Request, query: str =  "how do humans differ from LMs when creating content?"): 
+def retrieval_query( request: Request, query: str = "how do humans differ from LMs when creating content?"): 
     '''
     given a query, return the top associated chunk from each retriever
     ''' 

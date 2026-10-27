@@ -5,8 +5,9 @@
 src_redo/src/.env.example
 data/
 WORKFLOW.md
+RESULTS.md
 *.pkl
-retrievers/
+/retrievers/
 
 
 
