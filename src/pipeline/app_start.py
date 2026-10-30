@@ -18,14 +18,14 @@ from src.config.rag_settings import rag_settings
 
 # retrieval 
 from src.schemas.ingestion_basemodel import Chunk
-from src.evaluation.queries import EvaluationQueries
+from src.evaluation.queries import EvaluationQueries, EvaluationQuery
 
 # import uvicorn
 from src.evaluation.metrics import RetreivalMetrics
 
 from tqdm import tqdm 
 from collections import defaultdict
-import json
+import pickle
 
 
 # FIXME redo and maybe split this class so that ingestion and retrieval can be grabbed by api.py 
@@ -179,57 +179,57 @@ class AppStart(ABCDriver):
 
         return retrieved
 
-    # TODO make this function deprecated, replace with more efficint pipeline 
-    def evaluation_retrieval(self) -> dict[str, dict[str,float]]: 
-        '''
-        applies the evaulation queries to retriever 
-        returns scores 
-        # DONE: connection to api
-        '''
-        # NOTE example res given below, will be changed as more evals and retrievers are added 
-        # res = {'baseline_bm25': {'r@k': 0.0, 'mrr':0.0}, 
-        #        'section_aware_bm25': {'r@k': 0.0, 'mrr':0.0}, 
-        #        'baseline_dense_retriever':{'r@k': 0.0, 'mrr':0.0} , 
-        #        'section_aware_dense_retriever':{'r@k': 0.0, 'mrr':0.0} , 
-        #        'baseline_hybrid_retriever':{'r@k': 0.0, 'mrr':0.0}  , 
-        #        'section_aware_hybrid_retriever': {'r@k': 0.0, 'mrr':0.0}, 
-        #        'baseline_hybrid_reranker':{'r@k': 0.0, 'mrr':0.0}  , 
-        #         'section_aware_hybrid_reranker': {'r@k': 0.0, 'mrr':0.0}, 
-        #        } 
-        res = defaultdict(lambda: defaultdict(lambda: 0.0))
+    # DONE make this function deprecated, replace with more efficint pipeline 
+    # def evaluation_retrieval(self) -> dict[str, dict[str,float]]: 
+    #     '''
+    #     applies the evaulation queries to retriever 
+    #     returns scores 
+    #     # DONE: connection to api
+    #     '''
+    #     # NOTE example res given below, will be changed as more evals and retrievers are added 
+    #     # res = {'baseline_bm25': {'r@k': 0.0, 'mrr':0.0}, 
+    #     #        'section_aware_bm25': {'r@k': 0.0, 'mrr':0.0}, 
+    #     #        'baseline_dense_retriever':{'r@k': 0.0, 'mrr':0.0} , 
+    #     #        'section_aware_dense_retriever':{'r@k': 0.0, 'mrr':0.0} , 
+    #     #        'baseline_hybrid_retriever':{'r@k': 0.0, 'mrr':0.0}  , 
+    #     #        'section_aware_hybrid_retriever': {'r@k': 0.0, 'mrr':0.0}, 
+    #     #        'baseline_hybrid_reranker':{'r@k': 0.0, 'mrr':0.0}  , 
+    #     #         'section_aware_hybrid_reranker': {'r@k': 0.0, 'mrr':0.0}, 
+    #     #        } 
+    #     res = defaultdict(lambda: defaultdict(lambda: 0.0))
         
-        '''
-        for query in queries: 
-            get the response from each retriever 
-            for retriever response in retreiver set: 
-                score the query <- 0 multiple scores 
+    #     '''
+    #     for query in queries: 
+    #         get the response from each retriever 
+    #         for retriever response in retreiver set: 
+    #             score the query <- 0 multiple scores 
 
-                # score attribites: score, retiever, score type 
-        '''
-        # grab evaluation queries 
-        queries= EvaluationQueries().load_queries()
+    #             # score attribites: score, retiever, score type 
+    #     '''
+    #     # grab evaluation queries 
+    #     queries= EvaluationQueries().load_queries()
 
-        # FIXME pre make the embeddings so that score is faster to calculate 
+    #     # FIXME pre make the embeddings so that score is faster to calculate 
 
-        for query in tqdm(queries, desc= 'Evaluating queries'): 
-            responses = self.retrieval_phase(query.query)
-            # the response has each retriever info, ex: baseline bm25, section aware bm25 
-            for retriever_type, response in responses.items(): 
-                # do scoring, returns from: {reacall at k : ..., mmr: .... }
-                res[retriever_type]['s@k'] = res[retriever_type]['s@k'] + RetreivalMetrics.success_at_k(query, response)
-                res[retriever_type]['r@k'] = res[retriever_type]['r@k'] + RetreivalMetrics.recall_at_k(query, response)
-                res[retriever_type]['mrr'] = res[retriever_type]['mrr'] + RetreivalMetrics.mrr(query, response)
+    #     for query in tqdm(queries, desc= 'Evaluating queries'): 
+    #         responses = self.retrieval_phase(query.query)
+    #         # the response has each retriever info, ex: baseline bm25, section aware bm25 
+    #         for retriever_type, response in responses.items(): 
+    #             # do scoring, returns from: {reacall at k : ..., mmr: .... }
+    #             res[retriever_type]['s@k'] = res[retriever_type]['s@k'] + RetreivalMetrics.success_at_k(query, response)
+    #             res[retriever_type]['r@k'] = res[retriever_type]['r@k'] + RetreivalMetrics.recall_at_k(query, response)
+    #             res[retriever_type]['mrr'] = res[retriever_type]['mrr'] + RetreivalMetrics.mrr(query, response)
 
-        # take the averages 
-        for k1, v1 in res.items(): 
-            for k2, v2 in v1.items(): 
-                res[k1][k2] = v2 / len(queries)
+    #     # take the averages 
+    #     for k1, v1 in res.items(): 
+    #         for k2, v2 in v1.items(): 
+    #             res[k1][k2] = v2 / len(queries)
 
                 
-        return res 
+    #     return res 
 
-    # TODO make eval query pipeline that pre computes the embeddings to save time 
-    def eval_query_retrieval(self): # -> list of query objects with the retriever responses, save this to disk to be read easily 
+    # DONE make eval query pipeline that pre computes the resposes/embeddings to save time 
+    def eval_query_retrieval(self) -> None: # list of query objects with the retriever responses, save this to disk to be read easily 
         '''
         generates the emebddings for the query evals and wraps them with the retriver response
         doesn't compute scores yet 
@@ -246,7 +246,7 @@ class AppStart(ABCDriver):
         #                 'section_aware_dense_retriever': list of sorted scored chunks
         #                 } }
     
-        res = {} # dict of keys= query object, values = dict of retriever responses 
+        res = {} #  dict of keys= query object, values = dict of retriever responses 
             # note that each retriever response is cutoff_k length 
 
         # grab evaluation queries 
@@ -255,15 +255,16 @@ class AppStart(ABCDriver):
         # for each query, get the retriever responses 
         for query in tqdm(queries, desc= 'Evaluating queries'):
             responses = self.retrieval_phase(query.query)
-            res[query] = responses 
+            res[frozenset(query.model_dump().items())] = responses 
 
         # save set of query to retriever responses 
-        with open(f'{FilePaths.RETRIEVER_RESPONSES}/eval_query_responses.jsonl', 'w', encoding = 'utf-8') as file: # write wipes exisitng info, otherwise use append 'a'
-            file.write(json.dumps(res, indent = 4) )
-        pass 
+        with open(f'{FilePaths.RETRIEVER_RESPONSES}/eval_query_responses.pkl', 'wb') as file: 
+            pickle.dump(res, file) 
+        self.logger.debug('evaluation queries responses saved to disk at eval_query_responses.pkl') 
+        return  
 
-    # TODO make function which can score the pre computed retreiver responses 
-    def score_eval_queries(self): # -> list of scored 
+    # DONE make function which can score the pre computed retreiver responses 
+    def score_eval_queries(self) -> dict[str, dict[str,float]]: # list of scores
         '''
         takes in the retriever responses from disk and computes the scores 
         '''
@@ -279,14 +280,14 @@ class AppStart(ABCDriver):
         #        } 
 
         # load in the file 
-        with open(f'{FilePaths.RETRIEVER_RESPONSES}/eval_query_responses.jsonl', 'r' ) as file: 
-            # laod file as dictionary 
-            query_responses  = json.load(file) 
-
+        with open(f'{FilePaths.RETRIEVER_RESPONSES}/eval_query_responses.pkl', 'rb') as file: 
+                # laod file as dictionary 
+                query_responses = pickle.load(file)
+      
         res = defaultdict(lambda: defaultdict(lambda: 0.0))
         # pass through scoring metrics 
-        for query in query_responses: 
-            responses = query_responses[query]
+        for query, responses in query_responses.items(): 
+            query= EvaluationQuery(**dict(query))
             # the response has each retriever info, ex: baseline bm25, section aware bm25 
             for retriever_type, response in responses.items(): 
                 # do scoring, returns from: {reacall at k : ..., mmr: .... }
@@ -297,12 +298,12 @@ class AppStart(ABCDriver):
         # take the averages 
         for k1, v1 in res.items(): 
             for k2, v2 in v1.items(): 
-                res[k1][k2] = v2 / len(res)
+                res[k1][k2] = v2 / len(query_responses)
 
         return res 
 
 
-        pass 
+         
 
 # QUERIES= [
 #             "retrieval augmented generation",

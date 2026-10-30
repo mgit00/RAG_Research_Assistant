@@ -101,20 +101,14 @@ def ingestion_get_paper_corpus():
 
 # FIXME, figure out how to deal with muli users, error from threads: sqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. 
 @app.post('/ingestion/grow_paper_corpus')
-def ingestion_grow_paper_corpus( request: Request, queries: list[str] = [ # fixme can remove request 
+def ingestion_grow_paper_corpus( queries: list[str] = [
                 "retrieval augmented generation",
                 "large language models",
                 "transformers",
                 "text embeddings",
                 "vector databases",
                 "LLM agents",
-                "RAG evaluation",
-                # 'global warming', 
-                # 'ozone', 
-                # 'deforestation', 
-                # 'reforestation', 
-                # 'extinction', 
-                # 'species change'
+                "RAG evaluation"
             ]):
     '''
     given a list of queries, get the associated documents 
@@ -152,14 +146,6 @@ def ingestion_chunk_corpus_retriever_update(request:Request):
 
     return 'chunks created and used to update retrievers'
 
-# @app.post('/ingestion/update_retrievers')
-# def ingestion_update_retrievers(): 
-#     '''
-#     pass all the text chunks to each of the retrievers
-#     '''
-#     pass 
-# # TODO 
-
 
 
 @app.post('/retrieval/querying')
@@ -181,16 +167,40 @@ def retrieval_query( request: Request, query: str = "how do humans differ from L
     return res 
 
 
-# TODO: split this function into 2 
-@app.post('/retrieval/evaluation_querying')
-def evaluate_queries(request: Request): 
+# # DONE: split this function into 2 
+# @app.post('/retrieval/evaluation_querying')
+# def evaluate_queries(request: Request): 
+#     '''
+#     return the scoring for the retrievers from the evaluation queries 
+#     '''
+#     app_start = request.app.state.app_start_instance 
+#     res = app_start.evaluation_retrieval()
+#     return res 
+
+@app.post('/evaluation/form_retriever_responses')
+def evaluation_form_retriever_responses(request: Request): 
     '''
-    return the scoring for the retrievers from the evaluation queries 
+    calling this saves the retriever responses in disk for the evaluation queries 
+    this should be called to form the reranker embeddings for the eval queries 
+    as a result, call after each update to the retrievers 
     '''
-    app_start = request.app.state.app_start_instance 
-    res = app_start.evaluation_retrieval()
+    app_start = request.app.state.app_start_instance
+
+    app_start.eval_query_retrieval() # saves info to disk 
+    return 'eval_query_responses saved, can call score_eval_responses for scores'
+
+@app.post('/evaluation/score_eval_responses')
+def evaluation_score_eval_responses(request: Request): 
+    '''
+    calling this returns retriever scores
+    seperating the function like this allows for easy changes to k when computing scores
+    no need to reembed query-retriever responses in reranker each time k is changes 
+    '''
+    app_start = request.app.state.app_start_instance
+
+    res = app_start.score_eval_queries()
     return res 
-    
+
 
 
 # --- 

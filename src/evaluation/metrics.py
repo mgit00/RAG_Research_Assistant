@@ -18,7 +18,7 @@ class RetreivalMetrics:
         '''
         return sum(scores)/ len(scores)
 
-
+    # FIXME deal with duplicates .... 
     @staticmethod 
     def recall_at_k(eval_query: EvaluationQuery, results_metadata: list[tuple[float, Chunk] ]) -> float: 
         ''' 
