@@ -1,5 +1,4 @@
 from fastapi import FastAPI, Request
-from fastapi.testclient import TestClient
 
 
 from src.config.rag_settings import rag_settings
@@ -204,8 +203,6 @@ def evaluation_score_eval_responses(request: Request):
     return res 
 
 
-
-client = TestClient(app)
 
 #---- 
 

@@ -26,7 +26,7 @@ class DenseRetriever:
     '''
     def __init__(self, retriever_name:str) -> None:
         self.logger = logging.getLogger('main_logger')
-        self.retriever_file = f'{FilePaths.RETRIEVERS}/{retriever_name}.pkl'
+        self.retriever_file = f'{FilePaths.RETRIEVERS.value}/{retriever_name}.pkl'
         self.retriever_name = retriever_name
 
         self.current_bundle= None

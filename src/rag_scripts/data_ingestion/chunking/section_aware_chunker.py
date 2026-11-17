@@ -127,8 +127,8 @@ class SectionAwareChunker:
 
         # save chunks now 
         self.baseline_chunker.save_chunks(chunks = all_chunks, 
-                                          path = FilePaths.SECTION_AWARE_CHUNKS, 
-                                          readable_path=FilePaths.SECTION_AWARE_CHUNKS_READABLE)
+                                          path = FilePaths.SECTION_AWARE_CHUNKS.value, 
+                                          readable_path=FilePaths.SECTION_AWARE_CHUNKS_READABLE.value)
         return all_chunks 
 
     def get_sections(self, full_text_unsplit: str) -> list[tuple[str, str]]: 

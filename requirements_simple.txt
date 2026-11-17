@@ -14,7 +14,7 @@ click
 datasets
 dill
 exceptiongroup
-faiss
+# faiss
 fastapi
 filelock
 frozenlist
@@ -28,9 +28,9 @@ iniconfig
 Jinja2
 joblib
 MarkupSafe
-mkl-fft
-mkl-random
-mkl-service
+# mkl-fft
+# mkl-random
+# mkl-service
 mpmath
 multidict
 multiprocess
