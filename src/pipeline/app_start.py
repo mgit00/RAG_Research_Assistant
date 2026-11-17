@@ -258,7 +258,7 @@ class AppStart(ABCDriver):
             res[frozenset(query.model_dump().items())] = responses 
 
         # save set of query to retriever responses 
-        with open(f'{FilePaths.RETRIEVER_RESPONSES}/eval_query_responses.pkl', 'wb') as file: 
+        with open(f'{FilePaths.RETRIEVER_RESPONSES.value}/eval_query_responses.pkl', 'wb') as file: 
             pickle.dump(res, file) 
         self.logger.debug('evaluation queries responses saved to disk at eval_query_responses.pkl') 
         return  
@@ -280,7 +280,7 @@ class AppStart(ABCDriver):
         #        } 
 
         # load in the file 
-        with open(f'{FilePaths.RETRIEVER_RESPONSES}/eval_query_responses.pkl', 'rb') as file: 
+        with open(f'{FilePaths.RETRIEVER_RESPONSES.value}/eval_query_responses.pkl', 'rb') as file: 
                 # laod file as dictionary 
                 query_responses = pickle.load(file)
       

@@ -21,10 +21,22 @@ def testing():
     print("GET Status:", get_response.status_code)
     print("GET JSON:", get_response.json())
 
-    print('post ingestion')
-    update_retrievers = client.post('/ingestion/chunk_corpus_retriever_update')
+    # print('post ingestion')
+    # update_retrievers = client.post('/ingestion/chunk_corpus_retriever_update')
+    # print("GET Status:", update_retrievers.status_code)
+    # print("GET JSON:", update_retrievers.json())
+
+    update_retrievers = client.post('/evaluation/form_retriever_responses')
     print("GET Status:", update_retrievers.status_code)
     print("GET JSON:", update_retrievers.json())
+
+
+    update_retrievers = client.post('/evaluation/score_eval_responses')
+    print("GET Status:", update_retrievers.status_code)
+    print("GET JSON:", update_retrievers.json())
+
+
+
 
 testing ()
 
