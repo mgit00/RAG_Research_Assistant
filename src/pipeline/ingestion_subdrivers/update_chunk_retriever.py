@@ -32,7 +32,7 @@ class UpdateChunkRetriever(ABCDriver):
         folder = Path(FilePaths.PROCESSED_PDFS.value)
         files = list(folder.glob('*.jsonl'))
 
-        for path in files: 
+        for path in files:  
             with open(path, 'r' ) as file: 
                 # laod file as dictionary 
                 data_dict = json.load(file) 
@@ -41,7 +41,7 @@ class UpdateChunkRetriever(ABCDriver):
                 documents.append(document)
 
 
-
+            
 
         # DONE: split the fulltext based on chunking 
         chunks_methods= self.chunk_text(documents)
