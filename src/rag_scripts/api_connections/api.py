@@ -1,4 +1,6 @@
 from fastapi import FastAPI, Request
+from fastapi.testclient import TestClient
+
 
 from src.config.rag_settings import rag_settings
 from src.schemas.payload import UpdateSettings
@@ -204,6 +206,22 @@ def evaluation_score_eval_responses(request: Request):
 
 
 # --- 
+
+
+
+### TODO testing below 
+client = TestClient(app)
+print('get health')
+get_response = client.get("/")
+print("GET Status:", get_response.status_code)
+print("GET JSON:", get_response.json())
+
+print('post ingestion')
+# update_retrievers = client.post('/ingestion/chunk_corpus_retriever_update')
+# print("GET Status:", update_retrievers.status_code)
+# print("GET JSON:", update_retrievers.json())
+
+
 
 # uvicorn src.utils.api:app 
 # python -m uvicorn src.rag_scripts.api_connections.api:app --port 8000 --reload
