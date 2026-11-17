@@ -42,6 +42,7 @@ class UpdateChunkRetriever(ABCDriver):
 
 
 
+
         # DONE: split the fulltext based on chunking 
         chunks_methods= self.chunk_text(documents)
         self.logger.info(f'full texts are chunked in various implemented methods')
