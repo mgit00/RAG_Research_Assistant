@@ -108,7 +108,8 @@ class SectionAwareChunker:
                 chunk_instance = Chunk(
                                 chunk_id = f'{document.paper_id.split("/")[-1]}_{i}' , 
                                 chunk_index = i, 
-                                text_chunk= f'{chunk}',# fixme text_chunk= f'section: {section} /n content: {chunk}', 
+                                text_chunk= f'section: {section} /n content: {chunk}', 
+                                # text_chunk= f'{chunk}',# fixme 
                 
                                 # section metadata 
                                 section= section, 
