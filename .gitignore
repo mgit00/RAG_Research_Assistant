@@ -4,7 +4,7 @@
 *.env
 src_redo/src/.env.example
 data/
-!data/processed
+#!data/processed
 WORKFLOW.md
 RESULTS.md
 *.pkl
