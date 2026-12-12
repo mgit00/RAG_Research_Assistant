@@ -28,10 +28,16 @@ class EvaluationQuery(BaseModel):
     category: Categories  # no default values for this class 
     difficulty: Difficulty 
 
-    relevant_paper: list[str] = Field(default_factory=list )
-    relevant_chunks: list[str] = Field(default_factory= list) # field is good practice, especially for basesettings
+    # relevant_paper: list[str] = Field(default_factory=list )
+    # relevant_chunks: list[str] = Field(default_factory= list) # field is good practice, especially for basesettings
+    # want to use as dict key, so use tuples rather than lists 
+    relevant_paper: tuple[str, ... ]
+    relevant_chunks: tuple[str, ...] = tuple([])
 
     note: str| None = None 
+
+    model_config = {"frozen": True} # allows dict to use this class object as key, cannot modify after init of class 
+    
 
 class EvaluationQueries(BaseModel): 
     def load_queries(self) -> list[EvaluationQuery]: 
@@ -46,7 +52,7 @@ class EvaluationQueries(BaseModel):
             query="What problem does Active Retrieval Augmented Generation aim to solve?",
             category=Categories.FACT,
             difficulty=Difficulty.EASY,
-            relevant_paper=["https://openalex.org/W4389519118"],
+            relevant_paper=tuple(["https://openalex.org/W4389519118"]),
             note="Identify the research motivation and the limitations of conventional retrieval-augmented generation."
         ),
         EvaluationQuery(
@@ -54,7 +60,7 @@ class EvaluationQueries(BaseModel):
             query="How does active retrieval determine when additional external information should be retrieved during generation?",
             category=Categories.CONCEPT,
             difficulty=Difficulty.MEDIUM,
-            relevant_paper=["https://openalex.org/W4389519118"],
+            relevant_paper=tuple(["https://openalex.org/W4389519118"]),
             note="Explain the retrieval decision process and its relationship to ongoing generation."
         ),
         EvaluationQuery(
@@ -62,7 +68,7 @@ class EvaluationQueries(BaseModel):
             query="How does active retrieval differ from retrieving a fixed set of documents before generating an answer?",
             category=Categories.COMPARE,
             difficulty=Difficulty.MEDIUM,
-            relevant_paper=["https://openalex.org/W4389519118"],
+            relevant_paper=tuple(["https://openalex.org/W4389519118"]),
             note="Compare retrieval timing, adaptability, and the interaction between retrieval and generation."
         ),
         EvaluationQuery(
@@ -70,10 +76,10 @@ class EvaluationQueries(BaseModel):
             query="Under what circumstances can repeated retrieval improve answer quality, and what trade-offs can it introduce?",
             category=Categories.CONCEPT,
             difficulty=Difficulty.HARD,
-            relevant_paper=[
+            relevant_paper=tuple([
                 "https://openalex.org/W4389519118",
                 "https://openalex.org/W4402670290"
-            ],
+            ]),
             note="Synthesize the potential benefits and costs of adaptive retrieval, grounding claims in the papers."
         ),
 
@@ -85,7 +91,7 @@ class EvaluationQueries(BaseModel):
             query="What datasets, tasks, and evaluation metrics are used to benchmark retrieval-augmented generation for medicine?",
             category=Categories.FACT,
             difficulty=Difficulty.MEDIUM,
-            relevant_paper=["https://openalex.org/W4402670290"],
+            relevant_paper=tuple(["https://openalex.org/W4402670290"]),
             note="Extract the specific datasets, benchmark tasks, and metrics reported in the paper."
         ),
         EvaluationQuery(
@@ -93,7 +99,7 @@ class EvaluationQueries(BaseModel):
             query="Why does evaluating medical RAG require attention to factual correctness, evidence quality, and domain-specific knowledge?",
             category=Categories.CONCEPT,
             difficulty=Difficulty.MEDIUM,
-            relevant_paper=["https://openalex.org/W4402670290"],
+            relevant_paper=tuple(["https://openalex.org/W4402670290"]),
             note="Explain the importance of reliable evidence and medical-domain evaluation."
         ),
         EvaluationQuery(
@@ -101,10 +107,10 @@ class EvaluationQueries(BaseModel):
             query="How does the evaluation of medical RAG systems differ from the evaluation of general-purpose RAG systems?",
             category=Categories.COMPARE,
             difficulty=Difficulty.HARD,
-            relevant_paper=[
+            relevant_paper=tuple([
                 "https://openalex.org/W4402670290",
                 "https://openalex.org/W4389519118"
-            ],
+            ]),
             note="Compare domain-specific evaluation requirements with general retrieval and generation considerations."
         ),
         EvaluationQuery(
@@ -112,10 +118,10 @@ class EvaluationQueries(BaseModel):
             query="Why might a medical RAG system generate an incorrect answer even when its retriever returns relevant documents?",
             category=Categories.CONCEPT,
             difficulty=Difficulty.HARD,
-            relevant_paper=[
+            relevant_paper=tuple([
                 "https://openalex.org/W4402670290",
                 "https://openalex.org/W4389519118"
-            ],
+            ]),
             note="Analyze potential failures in evidence interpretation, context use, and answer generation."
         ),
 
@@ -127,7 +133,7 @@ class EvaluationQueries(BaseModel):
             query="What are the principal architectural and training approaches used to develop large language models?",
             category=Categories.FACT,
             difficulty=Difficulty.EASY,
-            relevant_paper=["https://openalex.org/W4362515116"],
+            relevant_paper=tuple(["https://openalex.org/W4362515116"]),
             note="Retrieve the architectures, training stages, and methods discussed in the survey."
         ),
         EvaluationQuery(
@@ -135,7 +141,7 @@ class EvaluationQueries(BaseModel):
             query="Why does scaling model parameters and training data not automatically guarantee reliable language model outputs?",
             category=Categories.CONCEPT,
             difficulty=Difficulty.MEDIUM,
-            relevant_paper=["https://openalex.org/W4362515116"],
+            relevant_paper=tuple(["https://openalex.org/W4362515116"]),
             note="Explain limitations associated with knowledge, reasoning, and reliability."
         ),
         EvaluationQuery(
@@ -143,7 +149,7 @@ class EvaluationQueries(BaseModel):
             query="How do pre-training and instruction fine-tuning differ in their objectives and contributions to LLM behavior?",
             category=Categories.COMPARE,
             difficulty=Difficulty.MEDIUM,
-            relevant_paper=["https://openalex.org/W4362515116"],
+            relevant_paper=tuple(["https://openalex.org/W4362515116"]),
             note="Compare the purposes and effects of different training stages."
         ),
         EvaluationQuery(
@@ -151,10 +157,10 @@ class EvaluationQueries(BaseModel):
             query="How can retrieval augmentation address limitations of knowledge stored in language model parameters, and what limitations remain?",
             category=Categories.CONCEPT,
             difficulty=Difficulty.HARD,
-            relevant_paper=[
+            relevant_paper=tuple([
                 "https://openalex.org/W4362515116",
                 "https://openalex.org/W4389519118"
-            ],
+            ]),
             note="Synthesize parametric knowledge limitations and retrieval-based approaches to external knowledge access."
         ),
 
@@ -166,7 +172,7 @@ class EvaluationQueries(BaseModel):
             query="What major categories of evaluation methods and benchmarks for large language models are discussed in the survey?",
             category=Categories.FACT,
             difficulty=Difficulty.EASY,
-            relevant_paper=["https://openalex.org/W4391136507"],
+            relevant_paper=tuple(["https://openalex.org/W4391136507"]),
             note="Identify the evaluation categories, benchmark types, and capabilities assessed."
         ),
         EvaluationQuery(
@@ -174,7 +180,7 @@ class EvaluationQueries(BaseModel):
             query="Why is it difficult to design a benchmark that comprehensively measures the capabilities of an LLM?",
             category=Categories.CONCEPT,
             difficulty=Difficulty.MEDIUM,
-            relevant_paper=["https://openalex.org/W4391136507"],
+            relevant_paper=tuple(["https://openalex.org/W4391136507"]),
             note="Explain challenges involving task diversity, benchmark validity, and evolving model capabilities."
         ),
         EvaluationQuery(
@@ -182,7 +188,7 @@ class EvaluationQueries(BaseModel):
             query="How do automated LLM evaluation methods differ from human evaluation in terms of scalability, reliability, and judgment quality?",
             category=Categories.COMPARE,
             difficulty=Difficulty.HARD,
-            relevant_paper=["https://openalex.org/W4391136507"],
+            relevant_paper=tuple(["https://openalex.org/W4391136507"]),
             note="Compare evaluator types and the strengths and limitations described in the survey."
         ),
         EvaluationQuery(
@@ -190,10 +196,10 @@ class EvaluationQueries(BaseModel):
             query="How should LLM evaluation account for data contamination, benchmark saturation, and differences between test performance and real-world usefulness?",
             category=Categories.CONCEPT,
             difficulty=Difficulty.HARD,
-            relevant_paper=[
+            relevant_paper=tuple([
                 "https://openalex.org/W4391136507",
                 "https://openalex.org/W4362515116"
-            ],
+            ]),
             note="Synthesize threats to evaluation validity and their implications for interpreting model performance."
         ),
 
@@ -205,7 +211,7 @@ class EvaluationQueries(BaseModel):
             query="What are the main architectural components of the Swin Transformer?",
             category=Categories.FACT,
             difficulty=Difficulty.EASY,
-            relevant_paper=["https://openalex.org/W3138516171"],
+            relevant_paper=tuple(["https://openalex.org/W3138516171"]),
             note="Identify the hierarchical architecture, window-based attention, and shifted-window mechanism."
         ),
         EvaluationQuery(
@@ -213,7 +219,7 @@ class EvaluationQueries(BaseModel):
             query="Why does the Swin Transformer use shifted windows rather than restricting attention to fixed, non-overlapping windows?",
             category=Categories.CONCEPT,
             difficulty=Difficulty.MEDIUM,
-            relevant_paper=["https://openalex.org/W3138516171"],
+            relevant_paper=tuple(["https://openalex.org/W3138516171"]),
             note="Explain how shifted windows enable information exchange across neighboring windows."
         ),
         EvaluationQuery(
@@ -221,7 +227,7 @@ class EvaluationQueries(BaseModel):
             query="How does the Swin Transformer's hierarchical representation differ from the global self-attention approach used in a standard Vision Transformer?",
             category=Categories.COMPARE,
             difficulty=Difficulty.HARD,
-            relevant_paper=["https://openalex.org/W3138516171"],
+            relevant_paper=tuple(["https://openalex.org/W3138516171"]),
             note="Compare multiscale feature construction, attention scope, and computational considerations."
         ),
         EvaluationQuery(
@@ -229,7 +235,7 @@ class EvaluationQueries(BaseModel):
             query="How do window-based attention and hierarchical feature maps help make transformer architectures practical for vision tasks?",
             category=Categories.CONCEPT,
             difficulty=Difficulty.MEDIUM,
-            relevant_paper=["https://openalex.org/W3138516171"],
+            relevant_paper=tuple(["https://openalex.org/W3138516171"]),
             note="Explain the relationship between attention complexity, feature hierarchy, and visual recognition."
         ),
 
@@ -241,7 +247,7 @@ class EvaluationQueries(BaseModel):
             query="What is the purpose of MTEB, and which types of text embedding tasks does it evaluate?",
             category=Categories.FACT,
             difficulty=Difficulty.EASY,
-            relevant_paper=["https://openalex.org/W4386576685"],
+            relevant_paper=tuple(["https://openalex.org/W4386576685"]),
             note="Retrieve the benchmark's purpose, task categories, and evaluation scope."
         ),
         EvaluationQuery(
@@ -249,7 +255,7 @@ class EvaluationQueries(BaseModel):
             query="Why can a text embedding model perform well on semantic similarity while performing poorly on retrieval or clustering?",
             category=Categories.CONCEPT,
             difficulty=Difficulty.MEDIUM,
-            relevant_paper=["https://openalex.org/W4386576685"],
+            relevant_paper=tuple(["https://openalex.org/W4386576685"]),
             note="Explain task-specific performance and why one metric may not represent general embedding quality."
         ),
         EvaluationQuery(
@@ -257,7 +263,7 @@ class EvaluationQueries(BaseModel):
             query="How does evaluating embeddings across multiple task categories differ from evaluating them on a single retrieval benchmark?",
             category=Categories.COMPARE,
             difficulty=Difficulty.MEDIUM,
-            relevant_paper=["https://openalex.org/W4386576685"],
+            relevant_paper=tuple(["https://openalex.org/W4386576685"]),
             note="Compare broad benchmark coverage with task-specific assessment."
         ),
         EvaluationQuery(
@@ -265,10 +271,10 @@ class EvaluationQueries(BaseModel):
             query="How should MTEB results be interpreted when selecting an embedding model for a particular RAG application?",
             category=Categories.CONCEPT,
             difficulty=Difficulty.HARD,
-            relevant_paper=[
+            relevant_paper=tuple([
                 "https://openalex.org/W4386576685",
                 "https://openalex.org/W4389519118"
-            ],
+            ]),
             note="Connect embedding benchmark results with the needs of a specific retrieval pipeline."
         ),
 
@@ -280,7 +286,7 @@ class EvaluationQueries(BaseModel):
             query="What is the central idea behind spherical text embedding?",
             category=Categories.FACT,
             difficulty=Difficulty.EASY,
-            relevant_paper=["https://openalex.org/W2971324494"],
+            relevant_paper=tuple(["https://openalex.org/W2971324494"]),
             note="Retrieve the proposed representation and its key geometric assumptions."
         ),
         EvaluationQuery(
@@ -288,7 +294,7 @@ class EvaluationQueries(BaseModel):
             query="Why can the geometric distribution of text embeddings influence similarity comparisons and retrieval outcomes?",
             category=Categories.CONCEPT,
             difficulty=Difficulty.MEDIUM,
-            relevant_paper=["https://openalex.org/W2971324494"],
+            relevant_paper=tuple(["https://openalex.org/W2971324494"]),
             note="Explain how embedding geometry relates to similarity measurement."
         ),
         EvaluationQuery(
@@ -296,7 +302,7 @@ class EvaluationQueries(BaseModel):
             query="How does spherical text embedding differ from conventional text embedding approaches in its treatment of representation geometry?",
             category=Categories.COMPARE,
             difficulty=Difficulty.HARD,
-            relevant_paper=["https://openalex.org/W2971324494"],
+            relevant_paper=tuple(["https://openalex.org/W2971324494"]),
             note="Compare geometric assumptions, similarity structure, and the implications described by the authors."
         ),
 
@@ -308,10 +314,10 @@ class EvaluationQueries(BaseModel):
             query="What is a vector database, and what core operations does it support?",
             category=Categories.FACT,
             difficulty=Difficulty.EASY,
-            relevant_paper=[
+            relevant_paper=tuple([
                 "https://openalex.org/W4402548504",
                 "https://openalex.org/W4400641571"
-            ],
+            ]),
             note="Identify the purpose, data representation, and principal operations of vector databases."
         ),
         EvaluationQuery(
@@ -319,10 +325,10 @@ class EvaluationQueries(BaseModel):
             query="Why are approximate nearest-neighbor search and specialized vector indexes important for large-scale retrieval?",
             category=Categories.CONCEPT,
             difficulty=Difficulty.MEDIUM,
-            relevant_paper=[
+            relevant_paper=tuple([
                 "https://openalex.org/W4402548504",
                 "https://openalex.org/W4400641571"
-            ],
+            ]),
             note="Explain the trade-offs between search efficiency, scalability, and retrieval accuracy."
         ),
         EvaluationQuery(
@@ -330,10 +336,10 @@ class EvaluationQueries(BaseModel):
             query="How do vector database systems differ in their indexing methods, query processing, and scalability strategies?",
             category=Categories.COMPARE,
             difficulty=Difficulty.HARD,
-            relevant_paper=[
+            relevant_paper=tuple([
                 "https://openalex.org/W4402548504",
                 "https://openalex.org/W4400641571"
-            ],
+            ]),
             note="Synthesize system design differences discussed in the overview and management-system survey."
         ),
         EvaluationQuery(
@@ -341,12 +347,12 @@ class EvaluationQueries(BaseModel):
             query="How do embedding model choice, similarity metrics, and vector index configuration interact to affect RAG retrieval quality?",
             category=Categories.CONCEPT,
             difficulty=Difficulty.HARD,
-            relevant_paper=[
+            relevant_paper=tuple([
                 "https://openalex.org/W4402548504",
                 "https://openalex.org/W4400641571",
                 "https://openalex.org/W4386576685",
                 "https://openalex.org/W2971324494"
-            ],
+            ]),
             note="Integrate evidence about embedding quality, representation geometry, and database retrieval configuration."
         ),
 
@@ -358,7 +364,7 @@ class EvaluationQueries(BaseModel):
             query="What educational applications and capabilities of LLM agents are discussed in the survey?",
             category=Categories.FACT,
             difficulty=Difficulty.EASY,
-            relevant_paper=["https://openalex.org/W4416033994"],
+            relevant_paper=tuple(["https://openalex.org/W4416033994"]),
             note="Identify the educational use cases, agent roles, and capabilities described in the paper."
         ),
         EvaluationQuery(
@@ -366,7 +372,7 @@ class EvaluationQueries(BaseModel):
             query="Why can LLM agents support more interactive educational experiences than systems that only generate static responses?",
             category=Categories.CONCEPT,
             difficulty=Difficulty.MEDIUM,
-            relevant_paper=["https://openalex.org/W4416033994"],
+            relevant_paper=tuple(["https://openalex.org/W4416033994"]),
             note="Explain how interaction, adaptation, and task-oriented behavior may support learning."
         ),
         EvaluationQuery(
@@ -374,7 +380,7 @@ class EvaluationQueries(BaseModel):
             query="How do tutoring-oriented LLM agents differ from agents designed to support educational administration or content creation?",
             category=Categories.COMPARE,
             difficulty=Difficulty.MEDIUM,
-            relevant_paper=["https://openalex.org/W4416033994"],
+            relevant_paper=tuple(["https://openalex.org/W4416033994"]),
             note="Compare educational roles, intended users, and task requirements described in the survey."
         ),
         EvaluationQuery(
@@ -382,7 +388,7 @@ class EvaluationQueries(BaseModel):
             query="What challenges arise when evaluating the effectiveness, reliability, and safety of LLM agents in educational settings?",
             category=Categories.FACT,
             difficulty=Difficulty.HARD,
-            relevant_paper=["https://openalex.org/W4416033994"],
+            relevant_paper=tuple(["https://openalex.org/W4416033994"]),
             note="Retrieve the evaluation challenges and limitations identified in the paper."
         ),
 
@@ -394,7 +400,7 @@ class EvaluationQueries(BaseModel):
             query="What is the central approach used by ExpeL to help LLM agents learn from experience?",
             category=Categories.FACT,
             difficulty=Difficulty.EASY,
-            relevant_paper=["https://openalex.org/W4393160747"],
+            relevant_paper=tuple(["https://openalex.org/W4393160747"]),
             note="Identify the proposed learning approach and its main components."
         ),
         EvaluationQuery(
@@ -402,7 +408,7 @@ class EvaluationQueries(BaseModel):
             query="Why can retaining and reusing information from previous tasks improve an LLM agent's future performance?",
             category=Categories.CONCEPT,
             difficulty=Difficulty.MEDIUM,
-            relevant_paper=["https://openalex.org/W4393160747"],
+            relevant_paper=tuple(["https://openalex.org/W4393160747"]),
             note="Explain how accumulated experience can inform subsequent decisions and actions."
         ),
         EvaluationQuery(
@@ -410,7 +416,7 @@ class EvaluationQueries(BaseModel):
             query="How does experiential learning in ExpeL differ from relying only on a fixed pretrained language model?",
             category=Categories.COMPARE,
             difficulty=Difficulty.MEDIUM,
-            relevant_paper=["https://openalex.org/W4393160747"],
+            relevant_paper=tuple(["https://openalex.org/W4393160747"]),
             note="Compare experience-based adaptation with behavior determined by pretrained parameters alone."
         ),
 
@@ -422,7 +428,7 @@ class EvaluationQueries(BaseModel):
             query="What functionality does InspectorRAGet provide for inspecting and evaluating RAG systems?",
             category=Categories.FACT,
             difficulty=Difficulty.EASY,
-            relevant_paper=["https://openalex.org/W4396243791"],
+            relevant_paper=tuple(["https://openalex.org/W4396243791"]),
             note="Identify the platform's main features and intended evaluation workflow."
         ),
         EvaluationQuery(
@@ -430,11 +436,11 @@ class EvaluationQueries(BaseModel):
             query="How can introspection into individual RAG pipeline stages help diagnose errors that an end-to-end answer score cannot explain?",
             category=Categories.COMPARE,
             difficulty=Difficulty.HARD,
-            relevant_paper=[
+            relevant_paper=tuple([
                 "https://openalex.org/W4396243791",
                 "https://openalex.org/W4389519118",
                 "https://openalex.org/W4402670290"
-            ],
+            ]),
             note="Compare pipeline-level diagnosis with final-answer evaluation, connecting retrieval behavior to downstream answer quality."
         ),
     ]

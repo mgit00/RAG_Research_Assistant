@@ -59,8 +59,8 @@ class BaselineChunker:
 
         return chunk_list
 
-    def save_chunks(self, chunks: list[Chunk], path: str= FilePaths.CHUNKS, 
-                    readable_path: str = FilePaths.CHUNKS_READABLE) -> None: 
+    def save_chunks(self, chunks: list[Chunk], path: str= FilePaths.CHUNKS.value, 
+                    readable_path: str = FilePaths.CHUNKS_READABLE.value) -> None: 
         ''' saves list of chunks to directory'''
         for chunk in chunks: 
             write_json_dict(info = chunk.model_dump(), 

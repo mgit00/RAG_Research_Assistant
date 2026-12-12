@@ -33,7 +33,7 @@ class RetrieverBM25:
         ranker to be made at initialization 
         '''
         self.logger = logging.getLogger('main_logger')
-        self.retriever_file = f'{FilePaths.RETRIEVERS}/{retriever_name}.pkl'
+        self.retriever_file = f'{FilePaths.RETRIEVERS.value}/{retriever_name}.pkl'
 
         self.current_bundle= None # init later in get_init_retriever() in app_start.py
 
