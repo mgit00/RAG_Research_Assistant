@@ -116,7 +116,7 @@ class RetrieverBM25:
         # bind scores to chunk instance (scores, chunk instance)
         sorted_chunks = sorted(
             zip(scores, self.current_bundle.chunks_metadata), # score, associated row from table
-            key= lambda x: x[0], reverse= True )
+            key= lambda x: x[0], reverse= True ) 
 
         # cut off all entries beyond cutoff value in rag settings 
             # this will lighten the load for computing scores 
