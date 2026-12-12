@@ -38,11 +38,6 @@ class HybridRetriver:
 
     # TODO: make this faster by saving the results from the other 2 retrievers and passsing it in 
         # reduces tokenization and embedding cost 
-
-    # TODO: retrieve
-    # def retrieve(self, query: str) -> list[tuple[float, Chunk]]: 
-    #     pass 
-
     def retrieve_computed(self,
                           baseline: list[tuple[float, Chunk]], 
                         section_aware: list[tuple[float, Chunk]] 

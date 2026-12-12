@@ -19,23 +19,3 @@ def get_embeddings(text_chunks: list[str]  ) :
     return embeddings 
 
 
-
-
-# from src.schemas.ingestion_basemodel import Chunk 
-
-# import json 
-# from pathlib import Path 
-
-# path= Path('data/chunks/W4362515116_0.jsonl')
-
-# with open(path, 'r' ) as file: 
-#     # laod file as dictionary 
-#     data_dict = json.load(file) 
-#     # convert to document object for ease 
-#     chunk = Chunk(**data_dict)
-
-# load in example chunk first 
-# print(chunk)
-
-# python -m src.rag_scripts.inference.embeddings
-

@@ -109,7 +109,7 @@ class SectionAwareChunker:
                                 chunk_id = f'{document.paper_id.split("/")[-1]}_{i}' , 
                                 chunk_index = i, 
                                 text_chunk= f'section: {section} /n content: {chunk}', 
-                                # text_chunk= f'{chunk}',# fixme 
+                                # text_chunk= f'{chunk}',
                 
                                 # section metadata 
                                 section= section, 
@@ -172,7 +172,7 @@ class SectionAwareChunker:
         # # check regex pattern matching 
         # matching = self.pattern.match(line)
         # if matching: 
-        #     self.logger.warning(f'section made {matching.groups()}') # FIXME comment out, can improve chunker 
+        #     self.logger.warning(f'section made {matching.groups()}')
         #     return matching.groups()[1] # groups, not group- this gives entire string 
         # NOTE improved heading checker below: 
 
@@ -216,7 +216,7 @@ class SectionAwareChunker:
                 return None
             
             ### 
-            self.logger.warning(f'section made {matching.groups()}') # FIXME comment out, can improve chunker 
+            self.logger.warning(f'section made {matching.groups()}') 
             return matching.groups()[1] # groups, not group- this gives entire string 
 
         return None 

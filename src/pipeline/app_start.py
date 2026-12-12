@@ -75,9 +75,9 @@ class AppStart(ABCDriver):
     # DONE: create open_data_manager for lifecycle where seen_papers db and retrievers are placed into working memory at start 
     def open_data_manager(self) -> None: 
         '''
-        # TODO: can peridocically call close_data_manager, open_data_manager to sync working data model to disk data 
         this opens all the datamodels which will be used during code 
         use the data_manager instance to do all adjustments 
+        # can peridocically call close_data_manager, open_data_manager to sync working data model to disk data 
         '''
         # data_management.py, data_manager alreaded established connections to data holders  
         # # open and get db table # NOTE done seperatedly for ingestion downloading phase only 
@@ -99,7 +99,6 @@ class AppStart(ABCDriver):
         # just initialize hybrid retriever, no need to get or make them 
         data_manager.retriever_hybrid_class_baseline_chunking.get_init_retriever(data_manager.retrieverbm25_class_baseline_chunking, data_manager.retriever_dense_class_baseline_chunking)
         data_manager.retriever_hybrid_class_section_aware_chunking.get_init_retriever(data_manager.retrieverbm25_class_section_aware_chunking, data_manager.retriever_dense_class_section_aware_chunking)
-        #TODO: add more as needed 
         
         pass 
 
@@ -119,28 +118,15 @@ class AppStart(ABCDriver):
         data_manager.retriever_dense_class_baseline_chunking.save_retriever()
         data_manager.retriever_dense_class_section_aware_chunking.save_retriever()
         # nothgin to close for hybrid retrievers or reranker
-        # TODO: add more as needed 
         pass 
 
-    # TODO: figure out how to easily periodically save the updated data files so that work is not lost if rag crashes during code 
-    # def periodical_updates(self): 
-        # pass 
+ 
 
 
-    # ### main internal code controllers ---- 
-    # ### FIXME not used anymore 
-    # def api_spinup(self) -> None: 
-    #     '''
-    #     create the endpoint that the user can use to interact with the application
-    #     careful with calling this function 
-    #     uvicorn.run() is a blocking call, code pauses here forever until the server stops
-    #         running other background things while the server runs is not possible unless threading is used 
-    #         FIXME learn more about threading.Thread or multiprocessing.Process 
 
     #     # TODO: when it comes to dockerization, use CMD ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"] 
     #     '''
     #     self.logger.info(f'using fastapi host {config_settings.host} at port {config_settings.port} ')
-
     #     uvicorn.run(
     #         'src.rag_scripts.api_connections.api:app', # NOTE: this format requires that this file be called from src. ... as py module 
     #         host = config_settings.host, 
@@ -150,7 +136,6 @@ class AppStart(ABCDriver):
 
 
         
-    # TODO: move retrievea phase and evaluation retrieval to its own class for ease 
     # DONE: retrieval phase 
     def retrieval_phase(self, query: str) -> dict[str, list[tuple[float, Chunk]] ]: 
         ''' takes in query, and applies all defined retrievers to it'''
@@ -164,8 +149,6 @@ class AppStart(ABCDriver):
         retrieved['baseline_dense_retriever']= data_manager.retriever_dense_class_baseline_chunking.retrieve(query)
         retrieved['section_aware_dense_retriever']= data_manager.retriever_dense_class_section_aware_chunking.retrieve(query)
         # hybrid retrievers 
-        # retrieved['baseline_hybrid_retriever']= data_manager.retriever_hybrid_class_baseline_chunking.retrieve(query)
-        # retrieved['section_aware_hybrid_retriever']= data_manager.retriever_hybrid_class_section_aware_chunking.retrieve(query)
         retrieved['baseline_hybrid_retriever']= data_manager.retriever_hybrid_class_baseline_chunking.retrieve_computed(retrieved['baseline_bm25'],retrieved['baseline_dense_retriever'] )
         retrieved['section_aware_hybrid_retriever']= data_manager.retriever_hybrid_class_section_aware_chunking.retrieve_computed(retrieved['section_aware_bm25'], retrieved['section_aware_dense_retriever'])
 
@@ -173,61 +156,14 @@ class AppStart(ABCDriver):
         retrieved['baseline_hybrid_reranker']= data_manager.reranker.retrieve_computed(query, retrieved['baseline_hybrid_retriever'] )
         retrieved['section_aware_hybrid_reranker']= data_manager.reranker.retrieve_computed(query, retrieved['section_aware_hybrid_retriever'])
 
-        
-        # TODO: add more retrievers as implemented 
-        # TODO check that retrievers exist  
-
         return retrieved
 
-    # DONE make this function deprecated, replace with more efficint pipeline 
-    # def evaluation_retrieval(self) -> dict[str, dict[str,float]]: 
-    #     '''
-    #     applies the evaulation queries to retriever 
-    #     returns scores 
-    #     # DONE: connection to api
-    #     '''
-    #     # NOTE example res given below, will be changed as more evals and retrievers are added 
-    #     # res = {'baseline_bm25': {'r@k': 0.0, 'mrr':0.0}, 
-    #     #        'section_aware_bm25': {'r@k': 0.0, 'mrr':0.0}, 
-    #     #        'baseline_dense_retriever':{'r@k': 0.0, 'mrr':0.0} , 
-    #     #        'section_aware_dense_retriever':{'r@k': 0.0, 'mrr':0.0} , 
-    #     #        'baseline_hybrid_retriever':{'r@k': 0.0, 'mrr':0.0}  , 
-    #     #        'section_aware_hybrid_retriever': {'r@k': 0.0, 'mrr':0.0}, 
-    #     #        'baseline_hybrid_reranker':{'r@k': 0.0, 'mrr':0.0}  , 
-    #     #         'section_aware_hybrid_reranker': {'r@k': 0.0, 'mrr':0.0}, 
-    #     #        } 
-    #     res = defaultdict(lambda: defaultdict(lambda: 0.0))
-        
-    #     '''
-    #     for query in queries: 
-    #         get the response from each retriever 
-    #         for retriever response in retreiver set: 
-    #             score the query <- 0 multiple scores 
 
-    #             # score attribites: score, retiever, score type 
-    #     '''
-    #     # grab evaluation queries 
-    #     queries= EvaluationQueries().load_queries()
-
-    #     # FIXME pre make the embeddings so that score is faster to calculate 
-
-    #     for query in tqdm(queries, desc= 'Evaluating queries'): 
-    #         responses = self.retrieval_phase(query.query)
-    #         # the response has each retriever info, ex: baseline bm25, section aware bm25 
-    #         for retriever_type, response in responses.items(): 
-    #             # do scoring, returns from: {reacall at k : ..., mmr: .... }
-    #             res[retriever_type]['s@k'] = res[retriever_type]['s@k'] + RetreivalMetrics.success_at_k(query, response)
-    #             res[retriever_type]['r@k'] = res[retriever_type]['r@k'] + RetreivalMetrics.recall_at_k(query, response)
-    #             res[retriever_type]['mrr'] = res[retriever_type]['mrr'] + RetreivalMetrics.mrr(query, response)
-
-    #     # take the averages 
-    #     for k1, v1 in res.items(): 
-    #         for k2, v2 in v1.items(): 
-    #             res[k1][k2] = v2 / len(queries)
-
-                
-    #     return res 
-
+    # evaluation step is split into 2 
+        # getting the retrival responses for each query 
+        # scoring the responses 
+    # this allows for easy changes to k without having to do entire retrival step 
+    
     # DONE make eval query pipeline that pre computes the resposes/embeddings to save time 
     def eval_query_retrieval(self) -> None: # list of query objects with the retriever responses, save this to disk to be read easily 
         '''
@@ -262,6 +198,7 @@ class AppStart(ABCDriver):
             pickle.dump(res, file) 
         self.logger.debug('evaluation queries responses saved to disk at eval_query_responses.pkl') 
         return  
+    
 
     # DONE make function which can score the pre computed retreiver responses 
     def score_eval_queries(self) -> dict[str, dict[str,float]]: # list of scores

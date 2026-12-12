@@ -19,5 +19,5 @@ class Tokenizer:
         list_words = re.findall(r"\b\w+\b", text) # /b word boundary, /w+ 1+ alphanumeric char 
         return list_words
 
-    # TODO: do complex tokenizer 
+    # can add complex tokenizer if wanted 
     # def complex()
