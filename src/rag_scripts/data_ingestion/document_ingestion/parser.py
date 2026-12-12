@@ -6,7 +6,6 @@ from src.schemas.ingestion_basemodel import ParsedText
 from src.constants.filepaths import FilePaths
 
 
-
 from pydantic import validate_call 
 from pathlib import Path 
 from pypdf import PdfReader

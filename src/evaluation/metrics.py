@@ -18,7 +18,6 @@ class RetreivalMetrics:
         '''
         return sum(scores)/ len(scores)
 
-    # FIXME deal with duplicates .... 
     @staticmethod 
     def recall_at_k(eval_query: EvaluationQuery, results_metadata: list[tuple[float, Chunk] ]) -> float: 
         ''' 
@@ -54,7 +53,6 @@ class RetreivalMetrics:
         return 0 
 
     
-    # TODO: success at 5 is above, change to recall at 5: all relevant papers in top 5 / relevant papers 
 
     @staticmethod
     def mrr(eval_query: EvaluationQuery, results_metadata: list[tuple[float, Chunk] ]) -> float: 
@@ -73,12 +71,4 @@ class RetreivalMetrics:
             # return 1/ (score_raw+ 1) # for indexing, also prevents div by 0 error  
         
         return max (scores)
-        # return 0 # the paper is past the cutoff_k point, score 0 
-        # raise ValueError(f'evaluation query paper {eval_query.model_dump()} not in corpus')
-
-         
-
-
-
-    # TODO: precision at k : out of the K documents retrieved, how many are actually relevant
-        # if you retrieve 5 docs and 2 are useful = Precision@5 is 40%
+       

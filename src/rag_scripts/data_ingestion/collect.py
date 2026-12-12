@@ -90,7 +90,7 @@ class Collect:
         each set of queries overwrites this
         as a result, the papers.jsonl file is more of a working storage of papers 
         full history of papers to be found in live and dead letter queue 
-        # FIXME: letter queue '''
+        '''
         with open(self.papers_filepath, 'w', encoding = 'utf-8') as file: # write wipes exisitng info, otherwise use append 'a'
             for paper in all_papers: 
                 file.write(json.dumps(paper.__dict__, indent = 4) + '\n\n\n')

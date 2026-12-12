@@ -5,7 +5,6 @@ import logging
 from src.constants.filepaths import FilePaths 
 from src.schemas.db_basemodel import SeenPapersInfo
 
-# TODO: integrate with the code lifecycle manager 
 '''
 manger start up calls
     open df 
@@ -57,7 +56,7 @@ class PaperDB:
             return 
         # connection doesn't exist, so create it 
         self.connection = sqlite3.connect(f'{FilePaths.SEEN_PAPERS}/seen_papers.db', 
-                                          check_same_thread=False) # FIXME can address later on for multi user interactions 
+                                          check_same_thread=False) # TODO can address later on for multi user interactions 
         return 
 
     def close_db(self): 
@@ -100,7 +99,6 @@ class PaperDB:
         return 
         
 
-    # TODO: insert paper 
     def batch_insert_papers(self, papers: list[SeenPapersInfo]): 
         '''
         does batch update for seen papers 

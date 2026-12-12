@@ -1,5 +1,5 @@
 from fastapi import FastAPI, Request
-
+from typing import Literal
 
 from src.config.rag_settings import rag_settings
 from src.schemas.payload import UpdateSettings
@@ -21,7 +21,6 @@ async def rag_lifespan(app: FastAPI):
     # from calling open_data_manager with this, the data_manager is bound to this thread 
 
     app_start.run_driver()
-    # CALL ap.open_data_manager() done through run_driver 
 
     # assign AppStart object to app.state so that functions can call it 
     app.state.app_start_instance= app_start 
@@ -29,11 +28,9 @@ async def rag_lifespan(app: FastAPI):
     # spin up api 
     yield 
 
-    # app_start.close_driver() # close db
+    app_start.close_driver() # close db
 
     print('lifespan closing ')
-
-# TODO: add command to update corpus 
 
 
 
@@ -60,35 +57,68 @@ def check_health():
     }
     return  info 
 
-@app.get('/get_settings')
-def get_rag_settings(): 
-    settings= rag_settings.model_dump()
-    return settings
 
-
-
-@app.patch('/update_settings')
-def update_rag_settings(payload: UpdateSettings): 
-    ''' 
-    this updates the rag settings basemodel 
+@app.get('/manage_settings')
+def manage_rag_settings(action: Literal['view_settings', 'update_settings'], payload: UpdateSettings): 
     '''
-    # NOTE: keep the reference to rag_settings as defined by the rag_settings.py file 
-    # to do this, update the fields one by one 
-        # this can be done since frozen is false 
-    # otherwise, the settings will have to be re-initalized with the updated dict data 
+    This manages rag settings by allowing you to view the current settings or to update the current settings. 
+    '''
+
+    if action == 'view_settings':
+        ''' Displays current setttings for rag'''
+        settings= rag_settings.model_dump()
+        return settings
+
+    else: # update settings 
+        ''' 
+        This updates the rag settings basemodel. 
+        '''
+        # NOTE: keep the reference to rag_settings as defined by the rag_settings.py file 
+        # to do this, update the fields one by one 
+            # this can be done since frozen is false 
+        # otherwise, the settings will have to be re-initalized with the updated dict data 
+        
+        filtered_payload = payload.model_dump(exclude_unset=True )
+        # NOTE: exclude unset different than exlude none 
+            # if null is specified by user, then the payload model dump still includes it when exclude unset is kept true 
+            # if exlude none is used, then the key doesn't show up in model dump 
+
+        # write over current settings
+        for key, updated_value in filtered_payload.items(): 
+            setattr(rag_settings, key, updated_value) # same as rag_settings.key= updated value 
     
-    filtered_payload = payload.model_dump(exclude_unset=True )
-    # NOTE: exclude unset different than exlude none 
-        # if null is specified by user, then the payload model dump still includes it when exclude unset is kept true 
-        # if exlude none is used, then the key doesn't show up in model dump 
-
-    for key, updated_value in filtered_payload.items(): 
-        setattr(rag_settings, key, updated_value) # same as rag_settings.key= updated value 
-
-    return get_rag_settings() 
+        return rag_settings.model_dump()
 
 
-@app.get('/ingestion/get_paper_corpus')
+
+# @app.get('/get_settings')
+# def get_rag_settings(): 
+#     ''' Displays current setttings for rag'''
+#     settings= rag_settings.model_dump()
+#     return settings
+
+# @app.patch('/update_settings')
+# def update_rag_settings(payload: UpdateSettings): 
+    # ''' 
+    # This updates the rag settings basemodel. 
+    # '''
+    # # NOTE: keep the reference to rag_settings as defined by the rag_settings.py file 
+    # # to do this, update the fields one by one 
+    #     # this can be done since frozen is false 
+    # # otherwise, the settings will have to be re-initalized with the updated dict data 
+    
+    # filtered_payload = payload.model_dump(exclude_unset=True )
+    # # NOTE: exclude unset different than exlude none 
+    #     # if null is specified by user, then the payload model dump still includes it when exclude unset is kept true 
+    #     # if exlude none is used, then the key doesn't show up in model dump 
+
+    # for key, updated_value in filtered_payload.items(): 
+    #     setattr(rag_settings, key, updated_value) # same as rag_settings.key= updated value 
+
+    # return get_rag_settings() 
+
+
+@app.get('peek/see_paper_corpus')
 def ingestion_get_paper_corpus(): 
     data_manager.paperdb_class.open_db()
     # data_manager.paperdb_class.get_table() 
@@ -101,7 +131,7 @@ def ingestion_get_paper_corpus():
 
 
 # FIXME, figure out how to deal with muli users, error from threads: sqlite3.ProgrammingError: SQLite objects created in a thread can only be used in that same thread. 
-@app.post('/ingestion/grow_paper_corpus')
+@app.post('/ingestion/grow_corpus')
 def ingestion_grow_paper_corpus( queries: list[str] = [
                 "retrieval augmented generation",
                 "large language models",
@@ -112,9 +142,9 @@ def ingestion_grow_paper_corpus( queries: list[str] = [
                 "RAG evaluation"
             ]):
     '''
-    given a list of queries, get the associated documents 
-    the papers will be downloaded, parsed, and quality checked to make the full text documents 
-    return the list of newly made document ids to user 
+    Give a list of queries. 
+    Then, the associated research papers will be taken from OpenAlex, downloaded, parsed, and quality checked to create the RAG documents. 
+    The newly made documents will be displayed/returned here. 
     '''
     # open and get db table 
     data_manager.paperdb_class.open_db()
@@ -134,11 +164,11 @@ def ingestion_grow_paper_corpus( queries: list[str] = [
     return 'ingestion phase complete, the following papers were added to corpus', res 
 
 
-@app.post('/ingestion/chunk_corpus_retriever_update')
+@app.post('/ingestion/update_retrievers')
 def ingestion_chunk_corpus_retriever_update(request:Request): 
     '''
-    chunk the entire corpus and save to disk
-    clear out file first .... 
+    This function updates the retrievers with the corpus of documents. 
+    In the process, the entire corpus is chunked and save to disk. 
     '''
     UpdateChunkRetriever().run_driver()
 
@@ -168,34 +198,26 @@ def retrieval_query( request: Request, query: str = "how do humans differ from L
     return res 
 
 
-# # DONE: split this function into 2 
-# @app.post('/retrieval/evaluation_querying')
-# def evaluate_queries(request: Request): 
-#     '''
-#     return the scoring for the retrievers from the evaluation queries 
-#     '''
-#     app_start = request.app.state.app_start_instance 
-#     res = app_start.evaluation_retrieval()
-#     return res 
 
-@app.post('/evaluation/form_retriever_responses')
+@app.post('/evaluation/establish_retriever responses')
 def evaluation_form_retriever_responses(request: Request): 
     '''
-    calling this saves the retriever responses in disk for the evaluation queries 
-    this should be called to form the reranker embeddings for the eval queries 
-    as a result, call after each update to the retrievers 
+    Calling this saves the retriever responses in disk for the evaluation queries . 
+    This should be called to form the reranker embeddings for the eval queries. 
+    As a result, this should be called after an update to the retriever. 
     '''
     app_start = request.app.state.app_start_instance
 
     app_start.eval_query_retrieval() # saves info to disk 
     return 'eval_query_responses saved, can call score_eval_responses for scores'
 
+
 @app.post('/evaluation/score_eval_responses')
 def evaluation_score_eval_responses(request: Request): 
     '''
-    calling this returns retriever scores
-    seperating the function like this allows for easy changes to k when computing scores
-    no need to reembed query-retriever responses in reranker each time k is changes 
+    Calling this computed and returns retriever scores. 
+    Seperating the function like this allows for easy changes to k when computing scores. 
+    No need to reembed query-retriever responses in reranker each time k is changes. 
     '''
     app_start = request.app.state.app_start_instance
 
