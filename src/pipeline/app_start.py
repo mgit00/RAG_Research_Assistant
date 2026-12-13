@@ -62,7 +62,7 @@ class AppStart(ABCDriver):
         # NOTE only done here for code development, lifespan is now used for api  
 
     
-    def close_driver(self) -> None: 
+    def close_driver(self) -> None:
         '''
         this closes up the code lifecycle 
         '''
