@@ -1,8 +1,10 @@
 
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Depends
 from typing import Literal
 from scripts.main import Main 
+from scripts.config.rag_settings import rag_settings
+from scripts.utils.schemas import UpdateSettings
 
 from contextlib import asynccontextmanager
 
@@ -55,6 +57,42 @@ def check_health():
     }
     return  info 
 
+
+
+
+@app.post('/manage_settings')
+def manage_rag_settings(action: Literal['view_settings', 'update_settings'], payload: UpdateSettings= Depends() ): 
+    '''
+    This manages rag settings by allowing you to view the current settings or to update the current settings. 
+    '''
+
+    if action == 'view_settings':
+        ''' Displays current setttings for rag'''
+        settings= rag_settings.model_dump()
+        return settings
+
+    else: # update settings 
+        ''' 
+        This updates the rag settings basemodel. 
+        '''
+        # NOTE: keep the reference to rag_settings as defined by the rag_settings.py file 
+        # to do this, update the fields one by one 
+            # this can be done since frozen is false 
+        # otherwise, the settings will have to be re-initalized with the updated dict data 
+        
+        filtered_payload = payload.model_dump(exclude_unset=True )
+        # NOTE: exclude unset different than exlude none 
+            # if null is specified by user, then the payload model dump still includes it when exclude unset is kept true 
+            # if exlude none is used, then the key doesn't show up in model dump 
+
+        # write over current settings
+        for key, updated_value in filtered_payload.items(): 
+            setattr(rag_settings, key, updated_value) # same as rag_settings.key= updated value 
+    
+        return rag_settings.model_dump()
+
+
+
 @app.post('/grow_corpus/')
 def growing_corpus(request: Request, queries: list['str'] = [ "retrieval augmented generation" ] ): 
     '''
@@ -100,7 +138,7 @@ def retrieval_query( request: Request, query: str = "how do humans differ from L
    
     return res 
 
-@app.post('/evaluation/establish_retriever responses')
+@app.post('/evaluation/establish_retriever_responses')
 def evaluation_form_retriever_responses(request: Request): 
     '''
     Calling this saves the retriever responses in disk for the evaluation queries . 

@@ -16,9 +16,9 @@ class RAGSettings(BaseSettings):
     '''
 
     response_count: int = 2 # default openalex api response count 
-    
-    chunk_size: int = 1500
-    chunk_overlap: int= 200 
+
+    chunk_size: int = 200
+    chunk_overlap: int= 20 
 
     retrival_k : int = 25 # retrieval count 
 
@@ -27,14 +27,15 @@ class RAGSettings(BaseSettings):
     cutoff_k: int = 500 
     crossencoder_cutoff_k: int= 50  
 
-    model_config = SettingsConfigDict(
-        frozen= False,
-        env_nested_delimiter = '__', 
-        env_file='.env.settings', 
-        env_file_encoding='utf-8', 
-        extra='ignore', # set to allow if wanted 
-        validate_assignment=True # force validatation when a field is updated, good for api updates 
-    )
+
+    # model_config = SettingsConfigDict(
+    #     frozen= False,
+    #     env_nested_delimiter = '__', 
+    #     env_file='.env.settings', 
+    #     env_file_encoding='utf-8', 
+    #     extra='ignore', # set to allow if wanted 
+    #     validate_assignment=True # force validatation when a field is updated, good for api updates 
+    # )
 
 
 

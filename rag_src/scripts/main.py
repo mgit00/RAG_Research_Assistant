@@ -63,12 +63,14 @@ class Main:
         the info is added to papertable as 'queried'
         '''
         collect = Collect()
-        collected= collect.driver(queries)
+        collected= collect.driver(queries) 
+        # collect.other_driver() # can be used to best augment data with good papers 
 
         paper_table_queried= paper_table_instance.status_search(status='queried')
         if not paper_table_queried: 
-            print('OpenAlex papers were already processed into corpus, no meaningful update with this query') 
-            return 
+            res = 'OpenAlex papers were already processed into corpus, no meaningful update with this query'
+            print(res) 
+            return res
 
         for val in paper_table_queried: 
             print('paper table items with status queried', val)
@@ -95,7 +97,7 @@ class Main:
             or quality checked 
         '''
         processing = Processing()
-        processing.driver()
+        processing.driver() 
         # this has taken paper_table.status = 'queried' and placed into full text processing 
             # then, the  paper_table.status is updated to 'successful_document' or 'failed_document' 
         

@@ -1,7 +1,7 @@
 '''
 this parses and extracts text from the downloaded pdf 
 ''' 
-from scripts.config import config_settings
+from scripts.config.config_settings import config_settings
 from scripts.utils.schemas import ParsedText
 
 

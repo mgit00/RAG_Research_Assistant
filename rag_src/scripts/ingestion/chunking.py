@@ -6,7 +6,6 @@ this involvs the usage of another db chunk_table
 import logging
 import json 
 from tqdm import tqdm 
-from collections import defaultdict 
 
 from scripts.utils.schemas import Chunk, Document
 from scripts.data_management.paper_db import paper_table_instance
@@ -14,8 +13,7 @@ from scripts.data_management.chunk_db import chunk_table_instance
 from scripts.utils.constants import FilePaths
 from scripts.ingestion.chunkers.baseline_chunker import BaselineChunker 
 from scripts.ingestion.chunkers.section_aware_chunker import SectionAwareChunker 
-
-# from scripts.ingestion.b
+from scripts.config.rag_settings import rag_settings
 
 class Chunking: 
     def __init__(self) -> None:
@@ -60,8 +58,8 @@ class Chunking:
             ON paper_table.paper_id = chunk_table.paper_id
         WHERE chunk_table.paper_id IS NULL
             AND paper_table.status = 'successful_document' 
-        LIMIT 10 
-        """ # FIXME limit 
+        LIMIT {rag_settings.limit_chunking} 
+        """ 
 
         chunk_unseen_papers = cursor.execute(command).fetchall() # fetchall for rows rather than cursor object 
 

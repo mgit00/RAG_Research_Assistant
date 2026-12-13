@@ -108,6 +108,32 @@ class Collect:
         paper_table_instance.batch_insert_queried_papers(all_papers)
         return 
 
+
+
+    '''
+    collect the original papers.jsonl which are associated with the eval query
+    this acts as baseline
+    '''
+    def other_driver(self ) -> list[OpenAlexPaper]: # saves to self.papers_filepath 
+        ''' 
+        this takes the baseline papers for the eval
+        '''
+        all_papers = []
+
+        filename = 'data/metadata/papers.jsonl'
+        with open(filename, "r", encoding="utf-8") as file:
+            all_papers = [
+                OpenAlexPaper.model_validate_json(block)
+                for block in file.read().strip().split("\n\n\n")
+                if block.strip()
+                ]
+
+
+        self.write_collected_papers(all_papers) # save metadata/papers.jsonl to disk 
+        self.add_collected_papers_db(all_papers) # save the paper queries to the disk 
+        
+        return all_papers
+
         
 
 

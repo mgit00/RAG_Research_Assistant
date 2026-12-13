@@ -12,7 +12,7 @@ from scripts.utils.schemas import OpenAlexPaper, Document
 from scripts.ingestion.steps.downloader import Downloader
 from scripts.ingestion.steps.parser import Parser
 from scripts.ingestion.steps.quality import Quality
-
+from scripts.config.rag_settings import rag_settings
 
 class Processing: 
     '''
@@ -54,7 +54,7 @@ class Processing:
         # get the rows which are of status queried 
         command = f"""SELECT * FROM {paper_table_instance.db_name}
                 WHERE status = 'queried'
-                LIMIT 10 """ # FIXME add limit 
+                LIMIT {rag_settings.limit_processing} """ 
 
         queried = cursor.execute(command).fetchall() # fetchall for rows rather than cursor object 
         cursor.close()

@@ -16,16 +16,21 @@ class RAGSettings(BaseSettings):
     '''
 
     response_count: int = 2 # default openalex api response count 
-    
-    chunk_size: int = 1500
-    chunk_overlap: int= 200 
+
+    limit_processing: int = 10 
+    limit_chunking: int = 10 
+    limit_retriver_updates : int= 10 
+
+    chunk_size: int = 200
+    chunk_overlap: int= 20 
 
     retrival_k : int = 25 # retrieval count 
 
     rrf_constant: int = 60 
 
     cutoff_k: int = 500 
-    crossencoder_cutoff_k: int= 50  
+    crossencoder_cutoff_k: int= 25  # was 50, but bc section_aware_hybrid_retriever already achieves well with k= 20, this can be reduced 
+        # this reduces latency by half 
 
     model_config = SettingsConfigDict(
         frozen= False,

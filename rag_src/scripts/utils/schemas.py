@@ -107,6 +107,35 @@ class DenseRetrieverBundle(BaseModel):
     model_config = ConfigDict(arbitrary_types_allowed=True)
 
 
+'''
+api
+'''
+
+class UpdateSettings(BaseModel): 
+    '''
+    new info, which is used to mutate config_settings
+    '''
+    model_config = {
+        "extra": "forbid"  # can use ingnore too, this ensures extra junk keys are silently discarded
+        # forbid raises error 
+    }
+
+    response_count: int = 2
+    limit_processing: int = 10 
+    limit_chunking: int = 10 
+    limit_retriver_updates : int= 10 
+
+    chunk_size: int = 200
+    chunk_overlap: int= 20 
+
+    retrival_k : int = 25 # retrieval count 
+
+    rrf_constant: int = 60 
+
+    cutoff_k: int = 500 
+    crossencoder_cutoff_k: int= 20
+
+
 
 ###----
 

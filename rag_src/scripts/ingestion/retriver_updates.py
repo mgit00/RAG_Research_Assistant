@@ -3,6 +3,7 @@ import logging
 from scripts.utils.schemas import Chunk 
 from scripts.data_management.chunk_db import chunk_table_instance 
 from scripts.ingestion.retrievers.retriever_manager import retriever_manager
+from scripts.config.rag_settings import rag_settings
 
 class RetriverUpdates: 
     '''
@@ -35,7 +36,7 @@ class RetriverUpdates:
         # get the rows which are of status queried 
         command = f"""SELECT * FROM {chunk_table_instance.db_name}
                 WHERE status = 'chunked' 
-                LIMIT 20 """ # FIXME add limit 
+                LIMIT {rag_settings.limit_retriver_updates} """ 
 
         queried = cursor.execute(command).fetchall() # fetchall for rows rather than cursor object 
         cursor.close()
