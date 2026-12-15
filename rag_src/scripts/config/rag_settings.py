@@ -24,6 +24,7 @@ class RAGSettings(BaseSettings):
     chunk_size: int = 200
     chunk_overlap: int= 20 
 
+    response_k : int = 1 
     retrival_k : int = 25 # retrieval count 
 
     rrf_constant: int = 60 
@@ -32,14 +33,14 @@ class RAGSettings(BaseSettings):
     crossencoder_cutoff_k: int= 25  # was 50, but bc section_aware_hybrid_retriever already achieves well with k= 20, this can be reduced 
         # this reduces latency by half 
 
-    model_config = SettingsConfigDict(
-        frozen= False,
-        env_nested_delimiter = '__', 
-        env_file='.env.settings', 
-        env_file_encoding='utf-8', 
-        extra='ignore', # set to allow if wanted 
-        validate_assignment=True # force validatation when a field is updated, good for api updates 
-    )
+    # model_config = SettingsConfigDict(
+    #     frozen= False,
+    #     env_nested_delimiter = '__', 
+    #     env_file='.env.settings', 
+    #     env_file_encoding='utf-8', 
+    #     extra='ignore', # set to allow if wanted 
+    #     validate_assignment=True # force validatation when a field is updated, good for api updates 
+    # )
 
 
 

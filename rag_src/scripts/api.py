@@ -8,7 +8,10 @@ from scripts.utils.schemas import UpdateSettings
 
 from contextlib import asynccontextmanager
 
+from openai import OpenAI
+from scripts.config.config_settings import config_settings
 
+client = OpenAI(api_key= config_settings.openai_api_key)
 
 
 
@@ -122,21 +125,54 @@ def corpus_ingestion_steps(request: Request, ingestion_step: Literal['processing
     return res 
 
 @app.post('/retrival/')
-def retrieval_query( request: Request, query: str = "how do humans differ from LMs when creating content?"): 
+def retrieval_query( request: Request,
+                    model:Literal['bm25', 
+                                    'dense_retriever', 
+                                    'hybrid_retriever', 
+                                    'hybrid_reranker'], 
+                    chunking_method : Literal['baseline', 'section_aware'], 
+                    query: str = "how do humans differ from LMs when creating content?"): 
     '''
     This takes a user's question and retrieves the answer. 
     ''' 
 
     all_retrievers_output = request.app.state.main.retrieval_phase(query)
 
-    # NOTE: can also do top k results posted 
-    res= {} # retriever name with top chunk result 
+    # # NOTE: can also do top k results posted 
+    # res= {} # retriever name with top chunk result 
 
-    for retriever_name, result in all_retrievers_output.items():
-        res[retriever_name] = f'top response is: {result[0][1].text_chunk} from paper {result[0][1].paper_id} '
-        # for r in result: print(r[0], r[1].text_chunk[:50]) # for top k printing 
+    # for retriever_name, result in all_retrievers_output.items():
+    #     res[retriever_name] = f'top response is: {result[0][1].text_chunk} from paper {result[0][1].paper_id} '
+    #     # for r in result: print(r[0], r[1].text_chunk[:50]) # for top k printing 
    
-    return res 
+    # return res 
+
+    retrived_chunk = all_retrievers_output[f'{chunking_method}_{model}'][0][1] # first chunk 
+    
+
+
+    prompt = (
+        "You are a helpful assistant. Answer the user's question using ONLY "
+        "the provided context below. Do not make up facts."
+    )
+
+    # 3. Combine context and query in the user message
+    my_message = f"Context:\n{retrived_chunk.text_chunk}\n\nQuestion: {query}"
+
+    # 4. Call the OpenAI API
+    res = client.chat.completions.create(
+        model="gpt-6-luna",
+        temperature=config_settings.temperature,  # Low temperature keeps answers factual and grounded
+        messages=[
+            {"role": "system", "content": prompt},
+            {"role": "user", "content": my_message},
+        ],
+    )
+
+    return f'{retrived_chunk.title} ({retrived_chunk.year}, cited {retrived_chunk.citation_count} times): {res.choices[0].message.content}' 
+
+
+
 
 @app.post('/evaluation/establish_retriever_responses')
 def evaluation_form_retriever_responses(request: Request): 

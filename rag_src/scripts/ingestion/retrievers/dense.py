@@ -120,6 +120,7 @@ class DenseRetriever:
             zip(scores, self.current_bundle.chunks_metadata), 
             key= lambda x: x[0], 
             reverse = True )
+
         
         # cut off all entries beyond cutoff value in rag settings 
             # this will lighten the load for computing scores 

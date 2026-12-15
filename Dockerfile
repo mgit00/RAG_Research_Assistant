@@ -15,6 +15,8 @@ COPY ./rag_src/requirements.txt /rag_src/requirements.txt
     # --no-cache-dir since no need to cache inside 
     # pip install will be run once in the container, so keeping cache is taking uncessary space 
     # prevents bloated image 
+# lightweight CPU-only PyTorch first (~200 MB instead of ~2.5 GB)
+RUN pip install --no-cache-dir torch --extra-index-url https://download.pytorch.org/whl/cpu
 RUN pip install --no-cache-dir -r /rag_src/requirements.txt # awslambdaric #  mangum 
     # awslambdaric (required so images run on AWS Lambda)
     # mangum so that the aws json can interact with fastapi 
@@ -42,4 +44,4 @@ EXPOSE 8000
 
 # # point to default handler 
 # CMD ['src.api.api_handle'r]
-CMD ["python", "-m", "rag_src.startup"] 
+CMD ["python", "-m", "scripts.startup"] 

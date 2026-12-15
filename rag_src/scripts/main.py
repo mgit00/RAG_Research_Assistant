@@ -160,19 +160,25 @@ class Main:
         retrieved = {} # key, list of sorted scored chunks 
         # baseline bm25 
         retrieved['baseline_bm25']= retriever_manager.retrieverbm25_class_baseline_chunking.retrieve(query)
+        # print('baseline bm25 done' )
         # section bm25 
         retrieved['section_aware_bm25']= retriever_manager.retrieverbm25_class_section_aware_chunking.retrieve(query)
+        # print('section aware bm25 done' )
         # dense retrievers
         retrieved['baseline_dense_retriever']= retriever_manager.retriever_dense_class_baseline_chunking.retrieve(query)
+        # print('baseline dense done' )
         retrieved['section_aware_dense_retriever']= retriever_manager.retriever_dense_class_section_aware_chunking.retrieve(query)
+        # print('section aware dense done' )
         # hybrid retrievers 
         retrieved['baseline_hybrid_retriever']= retriever_manager.retriever_hybrid_class_baseline_chunking.retrieve_computed(retrieved['baseline_bm25'],retrieved['baseline_dense_retriever'] )
+        # print('baseline hybric done' )
         retrieved['section_aware_hybrid_retriever']= retriever_manager.retriever_hybrid_class_section_aware_chunking.retrieve_computed(retrieved['section_aware_bm25'], retrieved['section_aware_dense_retriever'])
-
+        # print('s a hybric done' )
         # hybrid reranker 
         retrieved['baseline_hybrid_reranker']= retriever_manager.reranker.retrieve_computed(query, retrieved['baseline_hybrid_retriever'] )
+        # print('baseline hybric reranker done' )
         retrieved['section_aware_hybrid_reranker']= retriever_manager.reranker.retrieve_computed(query, retrieved['section_aware_hybrid_retriever'])
-
+        # print(' s a hybric reranker done' )
         return retrieved
 
 

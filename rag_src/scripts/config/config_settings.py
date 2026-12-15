@@ -33,6 +33,10 @@ class ConfigSettings(BaseSettings):
     embedding_model_name: str = "sentence-transformers/all-MiniLM-L6-v2"
     crossencoder_model_name: str= "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
+    # api key 
+    openai_api_key: str 
+    temperature : float = 0.0
+
     # fastapi 
     host: Literal[ "127.0.0.1", "0.0.0.0" ] = Field( 
         default = "127.0.0.1", 
@@ -43,7 +47,7 @@ class ConfigSettings(BaseSettings):
 
     model_config = SettingsConfigDict(
         # env_nested_delimiter = '__', 
-        env_file=BASE_DIR/'.env', 
+        env_file='.env', 
         env_file_encoding='utf-8', 
         extra='ignore', 
     )
