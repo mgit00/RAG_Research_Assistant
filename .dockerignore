@@ -1,5 +1,5 @@
 # mine 
-*.env 
+# *.env 
 *.env.settings
 *.env.example
 #  don't include .env files in image

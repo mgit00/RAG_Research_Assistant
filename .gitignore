@@ -9,6 +9,8 @@ WORKFLOW.md
 RESULTS.md
 *.pkl
 /retrievers/
+*.pdf
+*.db
 
 
 
